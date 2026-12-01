@@ -266,3 +266,62 @@ export function kitchenVerdictLabel(verdict: string | null | undefined): string 
 
 /** The two ends of the idea-to-spec link. */
 export const KITCHEN_LINKS = { fromIdea: 'From a craving', toSpec: 'Became a recipe' } as const;
+
+const REPORT_BADGE_WORDS: Record<string, string> = {
+    go: 'Cook it',
+    'needs-clarification': 'Needs more info',
+    kill: 'Skip it',
+    verified: 'Tastes right',
+    failed: 'Still burnt',
+    partial: 'Still burnt',
+    'to fix': 'Still burnt',
+    valid: 'Still burnt',
+    applied: 'Needs a taste',
+    invalid: 'Not a mishap',
+};
+
+/** A bug or idea page's header badge in the kitchen, by the plain badge text; null keeps it plain. */
+export function kitchenReportBadge(badge: string | null | undefined): string | null {
+    return badge ? REPORT_BADGE_WORDS[badge.trim().toLowerCase()] ?? null : null;
+}
+
+const REPORT_ACTION_WORDS: Record<string, string> = {
+    'Create spec from this idea': 'Turn it into a recipe',
+    'Continue assessment': 'Keep mulling it over',
+    'Reopen from intake': 'Start from the napkin',
+    Research: 'Ask around',
+    'Define the problem': "Who's hungry?",
+    'Shape a concept': 'Sketch the dish',
+    Decide: 'Make it or skip it?',
+    'Fix bug': 'Fix the dish',
+    'Fix again': 'Fix it again',
+    'Test fix': 'Taste it again',
+    'Test again': 'Taste it again',
+};
+
+/** A bug or idea footer action in the kitchen, by its plain label; null keeps the plain one. */
+export function kitchenReportAction(label: string): string | null {
+    return REPORT_ACTION_WORDS[label] ?? null;
+}
+
+const STORY_STAGE_WORDS: Record<string, string> = {
+    Assess: 'What burned',
+    Fix: 'How we fixed it',
+    Test: 'How we tasted it',
+};
+
+/** The bug Story's step names in the kitchen. */
+export function kitchenStoryStage(stage: string): string | null {
+    return STORY_STAGE_WORDS[stage] ?? null;
+}
+
+const IDEA_HEADING_WORDS: Record<string, string> = {
+    'Specs made from this idea': KITCHEN_LINKS.toSpec,
+    'What is blocking': "What's blocking",
+    'Revisit trigger': 'Bring it back if',
+};
+
+/** An idea page's section heading in the kitchen. */
+export function kitchenIdeaHeading(plain: string): string | null {
+    return IDEA_HEADING_WORDS[plain] ?? null;
+}

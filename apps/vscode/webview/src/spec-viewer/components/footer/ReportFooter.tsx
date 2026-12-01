@@ -1,4 +1,5 @@
 import { navState } from '../../signals';
+import { kitchenReportAction } from 'speckit-viewer/core/kitchen';
 import type { VSCodeApi } from '../../types';
 
 declare const vscode: VSCodeApi;
@@ -9,10 +10,15 @@ export function ReportFooter() {
     if (actions.length === 0) return null;
     const primary = actions.find((a) => a.primary);
     const ordered = [...actions.filter((a) => a !== primary), ...(primary ? [primary] : [])];
+    const kitchen = navState.value?.skin === 'kitchen';
+    const word = (label: string) => (kitchen ? kitchenReportAction(label) : null);
+    const primaryWord = primary && word(primary.label);
 
     return (
         <footer class="actions">
-            {primary && <span class="footer-context">Next: {primary.label}</span>}
+            {primary && (
+                <span class="footer-context">{primaryWord ? `Next up: ${primaryWord}` : `Next: ${primary.label}`}</span>
+            )}
             <div class="actions-right">
                 {ordered.map((a) => (
                     <button
@@ -21,7 +27,12 @@ export function ReportFooter() {
                         class={a === primary ? 'primary' : 'secondary'}
                         onClick={() => vscode.postMessage({ type: 'reportAction', id: a.id })}
                     >
-                        {a.label}
+                        {word(a.label) ? (
+                            <>
+                                {word(a.label)}
+                                <span class="kitchen-plain">{a.label}</span>
+                            </>
+                        ) : a.label}
                     </button>
                 ))}
             </div>

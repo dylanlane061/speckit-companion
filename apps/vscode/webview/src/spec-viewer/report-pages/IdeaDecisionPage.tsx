@@ -1,6 +1,14 @@
 import type { IdeaClosing, IdeaDecision, LinkedSpec } from '../../../../src/features/reports/reportPageModel';
 import type { VSCodeApi } from '../types';
 import { Inline, Prose } from './fragments';
+import { navState } from '../signals';
+import { kitchenIdeaHeading } from 'speckit-viewer/core/kitchen';
+
+/** A section heading: in the kitchen the kitchen word with the plain one beside it. */
+function Heading({ id, plain }: { id: string; plain: string }) {
+    const word = navState.value?.skin === 'kitchen' ? kitchenIdeaHeading(plain) : null;
+    return <h2 id={id}>{word ? <>{word}<span class="kitchen-plain">{plain}</span></> : plain}</h2>;
+}
 
 const VERDICT_SENTENCE: Record<IdeaDecision['verdict'], string> = {
     go: 'Go.',
@@ -35,7 +43,7 @@ function Closing({ closing }: { closing: IdeaClosing }) {
         if (!closing.questions.length && !closing.revisit) return null;
         return (
             <>
-                <h2 id="what-is-blocking">What is blocking</h2>
+                <Heading id="what-is-blocking" plain="What is blocking" />
                 {closing.questions.length > 0 && (
                     <ul>
                         {closing.questions.map((question, index) => (
@@ -60,7 +68,7 @@ function Closing({ closing }: { closing: IdeaClosing }) {
     }
     return (
         <>
-            <h2 id="revisit-trigger">Revisit trigger</h2>
+            <Heading id="revisit-trigger" plain="Revisit trigger" />
             <Prose md={closing.trigger} />
         </>
     );
@@ -71,7 +79,7 @@ declare const vscode: VSCodeApi;
 function SpecsFromIdea({ specs }: { specs: LinkedSpec[] }) {
     return (
         <>
-            <h2 id="specs-from-this-idea">Specs made from this idea</h2>
+            <Heading id="specs-from-this-idea" plain="Specs made from this idea" />
             <ul class="rp-specs">
                 {specs.map(spec => (
                     <li key={spec.path}>

@@ -2,6 +2,8 @@ import type { BugEngineView, BugLead, BugMeta, BugReportName, BugStep, BugStepId
 import { Inline, Prose } from './fragments';
 import { safeUrl } from 'speckit-viewer/core/markdown/inline';
 import type { VSCodeApi } from '../types';
+import { navState } from '../signals';
+import { kitchenStoryStage } from 'speckit-viewer/core/kitchen';
 
 declare const vscode: VSCodeApi;
 
@@ -69,6 +71,11 @@ function Row({ name, path, word, tone, note }: { name?: string; path?: string; w
     );
 }
 
+/** In the kitchen the Story's steps read What burned, How we fixed it and How we tasted it. */
+function storyStage(stage: string): string {
+    return (navState.value?.skin === 'kitchen' ? kitchenStoryStage(stage) : null) ?? stage;
+}
+
 function Step({ step, nextAction }: { step: BugStep; nextAction?: string }) {
     const { anchor, title, stage, missing } = STEPS[step.id];
     const next = step.state === 'next';
@@ -77,7 +84,7 @@ function Step({ step, nextAction }: { step: BugStep; nextAction?: string }) {
         <li class={`rp-step rp-step--${next ? 'next' : 'done'}${step.old ? ' rp-step--old' : ''}`}>
             <span class="rp-step__mark" aria-hidden="true" />
             <span class="sr-only">{next ? 'Next:' : 'Done:'}</span>
-            {step.when ? <p class="rp-step__when">{`${stage} · ${step.when}${step.old ? ' · old' : ''}`}</p> : null}
+            {step.when ? <p class="rp-step__when">{`${storyStage(stage)} · ${step.when}${step.old ? ' · old' : ''}`}</p> : null}
             <h2 id={anchor}>{title}</h2>
             {next && isEmpty(step) && missing ? (
                 <p class="rp-next">

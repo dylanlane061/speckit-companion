@@ -1402,6 +1402,12 @@ var KITCHEN_SIZES = [
 function kitchenConvergeWord(tone) {
   return tone === "clean" ? "Matches the recipe" : "Back on the stove";
 }
+var KITCHEN_LINKS = { fromIdea: "From a craving", toSpec: "Became a recipe" };
+var IDEA_HEADING_WORDS = {
+  "Specs made from this idea": KITCHEN_LINKS.toSpec,
+  "What is blocking": "What's blocking",
+  "Revisit trigger": "Bring it back if"
+};
 
 // packages/viewer/src/view/components/OverviewDossier.tsx
 var inKitchen = () => navState.value?.skin === "kitchen";

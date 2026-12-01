@@ -1,7 +1,7 @@
 import { markdownHtml, navState, viewerState } from '../signals';
 import { onAction } from '../host';
 import { TITLE_PREFIX } from '../../core/specTitle';
-import { kitchenQuestionsLabel, kitchenStatusLabel } from '../../core/kitchen';
+import { kitchenQuestionsLabel, kitchenReportBadge, kitchenStatusLabel } from '../../core/kitchen';
 
 
 // Visible-label overrides for canonical status keys whose default
@@ -42,8 +42,8 @@ export function SpecHeader() {
     const hasTerminal = !!ns.hasTerminal;
     const openQuestions = vs?.openQuestions ?? 0;
     const kitchen = ns.skin === 'kitchen';
-    // A report's badge carries the report's own outcome; only a spec's lifecycle status has a kitchen word.
-    const kitchenBadge = kitchen && vs && !ns.report ? kitchenStatusLabel(vs.status) : null;
+    // A report's badge carries the report's own outcome, so it takes the report's kitchen word, not a lifecycle one.
+    const kitchenBadge = !kitchen ? null : ns.report ? kitchenReportBadge(badgeText) : vs ? kitchenStatusLabel(vs.status) : null;
     const questionsLabel = kitchen
         ? kitchenQuestionsLabel(openQuestions)
         : openQuestions === 1 ? '1 open question' : `${openQuestions} open questions`;
@@ -63,7 +63,7 @@ export function SpecHeader() {
             <div class="spec-header-row">
                 <div class="spec-header-main">
                     {title && (
-                        <h1 class="spec-header-title">
+                        <h1 class={kitchen && ns.report?.kind === 'idea' ? 'spec-header-title kitchen-hand' : 'spec-header-title'}>
                             {title}
                         </h1>
                     )}

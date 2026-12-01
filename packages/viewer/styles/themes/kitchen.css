@@ -947,3 +947,20 @@ body.sk-viewer[data-skin='kitchen'] {
 }
 
 .sk-viewer[data-skin='kitchen'] .kitchen-station .step-tab__percent { gap: 0; padding-left: 0; }
+
+/* Report page headings keep the plain name beside the kitchen one. */
+.sk-viewer[data-skin='kitchen'] #markdown-content h2 > .kitchen-plain {
+    display: inline;
+    margin-left: 10px;
+    color: var(--kitchen-ink-2);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Report footer buttons stack the plain label under the kitchen one, like the spec footer. */
+.sk-viewer[data-skin='kitchen'] .actions button:has(> .kitchen-plain) {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+}
