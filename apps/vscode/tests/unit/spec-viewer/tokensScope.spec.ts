@@ -77,6 +77,7 @@ describe('the theme files', () => {
         ['light.css', ['light.css', 'roles.css']],
         ['dark.css', ['dark.css', 'roles.css']],
         ['ap-ui.css', ['ap-ui.css', 'light.css', 'roles.css']],
+        ['kitchen.css', ['kitchen.css']],
     ])('%s sets every token the stylesheet reads', (_name, files) => {
         const set = new Set([...base, ...files.flatMap((f) => [...declared(theme(f))])]);
         expect([...readTokens].filter((token) => !set.has(token))).toEqual([]);

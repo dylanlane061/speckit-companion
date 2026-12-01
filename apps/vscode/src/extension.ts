@@ -277,6 +277,15 @@ export async function activate(context: vscode.ExtensionContext) {
         void specViewer.refreshOpenPanels();
     }));
 
+    // Switching the viewer skin re-dresses open panels without reopening them.
+    context.subscriptions.push(
+        vscode.workspace.onDidChangeConfiguration(e => {
+            if (!e.affectsConfiguration('speckit.viewer.skin')) return;
+            void specViewer.refreshOpenPanels();
+            void specViewer.refreshReportPanels();
+        }),
+    );
+
     // Set up file watchers
     setupFileWatchers(context, specExplorer, steeringExplorer, specViewer, outputChannel);
 

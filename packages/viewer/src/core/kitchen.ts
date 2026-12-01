@@ -1,0 +1,165 @@
+/**
+ * The Spec Kitchen skin's vocabulary and station pictures. KITCHEN.md at the repo root owns
+ * every word here; change the two together. Every lookup returns null for anything it does not
+ * know, so a caller always falls back to the plain label it already had.
+ */
+
+export type Skin = 'classic' | 'kitchen';
+
+export const SKINS: readonly Skin[] = ['classic', 'kitchen'];
+
+export function normalizeSkin(value: unknown): Skin {
+    return value === 'kitchen' ? 'kitchen' : 'classic';
+}
+
+/** The picture a station on the line draws for a document type. */
+export type StationArt =
+    | 'recipe' | 'cookbook' | 'bag' | 'pot' | 'magnifier'
+    | 'napkin' | 'bubbles' | 'plates' | 'sketch' | 'scale'
+    | 'smoke' | 'spatula' | 'spoon' | 'story' | 'card';
+
+interface StationWords {
+    kitchen: string;
+    running: string;
+    done: string;
+    art: StationArt;
+}
+
+const STATIONS: Record<string, StationWords> = {
+    spec: { kitchen: 'Recipe card', running: 'Writing the recipe', done: 'Recipe written', art: 'recipe' },
+    plan: { kitchen: 'Meal plan', running: 'Planning the meal', done: 'Meal planned', art: 'cookbook' },
+    tasks: { kitchen: 'Prep list', running: 'Prepping', done: 'Ready to cook', art: 'bag' },
+    implement: { kitchen: 'Cooking', running: "Cookin'", done: 'Out of the oven', art: 'pot' },
+    done: { kitchen: 'Cooking', running: "Cookin'", done: 'Out of the oven', art: 'pot' },
+    converge: { kitchen: 'Check it', running: 'Checking against the recipe', done: 'Matches the recipe', art: 'magnifier' },
+    story: { kitchen: 'What happened', running: 'Writing it up', done: 'Written up', art: 'story' },
+    assessment: { kitchen: 'Find what burned', running: 'Finding what burned', done: 'Found it', art: 'smoke' },
+    fix: { kitchen: 'Fix the dish', running: 'Fixing the dish', done: 'Fixed', art: 'spatula' },
+    test: { kitchen: 'Taste it again', running: 'Tasting it again', done: 'Tasted', art: 'spoon' },
+    intake: { kitchen: 'Jot it down', running: 'Jotting it down', done: 'Jotted down', art: 'napkin' },
+    research: { kitchen: 'Ask around', running: 'Asking around', done: 'Asked around', art: 'bubbles' },
+    problem: { kitchen: "Who's hungry?", running: "Finding who's hungry", done: 'Problem defined', art: 'plates' },
+    concept: { kitchen: 'Sketch the dish', running: 'Sketching the dish', done: 'Dish sketched', art: 'sketch' },
+    decision: { kitchen: 'Make it or skip it?', running: 'Deciding', done: 'Decided', art: 'scale' },
+};
+
+/** The kitchen name for a document on the rail, or null for a type the kitchen has no word for. */
+export function kitchenStepLabel(docType: string): string | null {
+    return STATIONS[docType]?.kitchen ?? null;
+}
+
+/** The picture a station draws; an unknown document type gets a plain card. */
+export function stationArt(docType: string): StationArt {
+    return STATIONS[docType]?.art ?? 'card';
+}
+
+export type StationState = 'current' | 'done' | 'in-flight' | 'locked' | null;
+
+/** The short line under a station's name: what it is doing, or what it finished. */
+export function stationStateText(docType: string, state: StationState): string | null {
+    const words = STATIONS[docType];
+    if (state === 'locked') return 'Waiting';
+    if (!words) return null;
+    if (state === 'in-flight') return words.running;
+    if (state === 'done') return words.done;
+    return null;
+}
+
+const STATUS_WORDS: Record<string, string> = {
+    draft: 'On a napkin',
+    specifying: 'Writing the recipe',
+    specified: 'Recipe written',
+    planning: 'Planning the meal',
+    planned: 'Meal planned',
+    tasking: 'Prepping',
+    'ready-to-implement': 'Ready to cook',
+    implementing: "Cookin'",
+    implemented: 'Out of the oven',
+    completed: 'Served',
+    archived: 'In the freezer',
+    active: 'On the stove',
+    'tasks-done': 'Ready to cook',
+};
+
+/** The kitchen word for a lifecycle status, or null. */
+export function kitchenStatusLabel(status: string | null | undefined): string | null {
+    return status ? STATUS_WORDS[status] ?? null : null;
+}
+
+const NEXT_STEP_WORDS: Record<string, string> = {
+    specification: 'Write the recipe',
+    specify: 'Write the recipe',
+    plan: 'Plan the meal',
+    tasks: 'Prep',
+    implement: 'Start cooking',
+    complete: 'Serve it',
+    approve: 'Looks good',
+};
+
+function countIn(label: string): number | null {
+    const match = /(\d+)/.exec(label);
+    return match ? Number(match[1]) : null;
+}
+
+/** The kitchen label for a footer action, by its catalogue id and the label the host gave it. */
+export function kitchenFooterLabel(id: string, label: string): string | null {
+    switch (id) {
+        case 'approve':
+        case 'start':
+            return NEXT_STEP_WORDS[label.trim().toLowerCase()] ?? null;
+        case 'complete':
+            return 'Serve it';
+        case 'reactivate':
+            return 'Reheat';
+        case 'archive':
+            return 'Put it in the freezer';
+        case 'regenerate':
+            return 'Remake';
+        case 'converge':
+            return /again/i.test(label) ? 'Check again' : 'Check against the recipe';
+        case 'refine': {
+            const n = countIn(label);
+            return n === null ? 'Stir in notes' : `Stir in ${n} note${n === 1 ? '' : 's'}`;
+        }
+        case 'implement-gaps': {
+            const n = countIn(label);
+            return n === null ? null : `Cook ${n} new task${n === 1 ? '' : 's'}`;
+        }
+        default:
+            return null;
+    }
+}
+
+/** The footer's one-line context, retold in the kitchen; null keeps the plain sentence. */
+export function kitchenFooterContext(context: string, forwardKitchenLabel?: string | null): string | null {
+    if (!context) return null;
+    if (/^Step running/i.test(context)) return 'Let it simmer. Buttons come back when this step is done.';
+    if (context === 'Run complete') return 'Served. Come and get it.';
+    if (/^Archived/i.test(context)) return 'In the freezer, read-only.';
+    const added = /^Converge added (\d+)/.exec(context);
+    if (added) {
+        const n = Number(added[1]);
+        return `Back on the stove: the check added ${n} task${n === 1 ? '' : 's'}.`;
+    }
+    if (/^Next: /.test(context) && forwardKitchenLabel) return `Next up: ${forwardKitchenLabel}`;
+    return null;
+}
+
+const RAIL_WORDS: Record<string, string> = { spec: 'The stove', bug: 'The line', idea: 'The line' };
+
+/** The heading above the rail's stations. */
+export function kitchenRailLabel(kind: string): string | null {
+    return RAIL_WORDS[kind] ?? null;
+}
+
+/** The Overview's kitchen name: "How it's going" until the spec is finished. */
+export function kitchenOverviewLabel(status: string | null | undefined): string {
+    return status === 'implemented' || status === 'completed' || status === 'archived'
+        ? 'How it turned out'
+        : "How it's going";
+}
+
+/** The open-questions button in the kitchen. */
+export function kitchenQuestionsLabel(count: number): string {
+    return count === 1 ? '1 question for the chef' : `${count} questions for the chef`;
+}

@@ -13,6 +13,7 @@ export { RunStrip } from './components/RunStrip';
 export { TimelineEvent, type TimelineEventProps } from './components/TimelineEvent';
 export { ElapsedTimer } from './components/ElapsedTimer';
 export { Badge, type BadgeVariant, type BadgeProps } from './components/Badge';
+export { KitchenArt, type KitchenArtProps, type KitchenArtState } from './components/KitchenArt';
 export { CommentsCard, type CommentsCardProps } from './components/cards/CommentsCard';
 export { ConcernsCard, type ConcernsCardProps } from './components/cards/ConcernsCard';
 export { FilesCard, type FilesCardProps } from './components/cards/FilesCard';

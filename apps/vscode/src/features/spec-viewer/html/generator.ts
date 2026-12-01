@@ -18,6 +18,7 @@ import type { InstallPrompt } from '../../../protocol/viewer';
 import { calculateWorkflowPhase, getDocTypeLabel } from '../phaseCalculation';
 import { SpecStatuses } from '../../../core/constants';
 import type { ViewerState } from '../../../core/types/specContext';
+import type { Skin } from 'speckit-viewer/core/kitchen';
 
 /**
  * Generate HTML for the webview
@@ -57,7 +58,8 @@ export function generateHtml(
     taskCounts?: NavState['taskCounts'],
     tasksMarkdown?: string,
     specTitle?: string | null,
-    viewerState?: ViewerState
+    viewerState?: ViewerState,
+    skin: Skin = 'classic'
 ): string {
     // Get URIs for resources
     const styleUri = webview.asWebviewUri(
@@ -121,6 +123,7 @@ export function generateHtml(
         filePath: currentFilePath ?? null,
         docTypeLabel: getDocTypeLabel(currentStep ?? currentDocType),
         activityPanelEnabled,
+        skin,
         installPrompt,
         titleFromHeading,
         specTitle: specTitle ?? null,
@@ -149,7 +152,7 @@ export function generateHtml(
     <link rel="stylesheet" href="${codiconCssUri}">
     <title>Spec: ${escapeHtml(specName)}</title>
 </head>
-<body class="sk-viewer" style="background: var(--vscode-editor-background, #1e1e1e);" data-spec-status="${specStatus}" data-spec-badge="${escapeHtml(badgeText || '')}"${readOnly ? ' data-read-only="true"' : ''}>
+<body class="sk-viewer" style="background: var(--vscode-editor-background, #1e1e1e);" data-spec-status="${specStatus}" data-spec-badge="${escapeHtml(badgeText || '')}" data-skin="${skin === 'kitchen' ? 'kitchen' : 'classic'}"${readOnly ? ' data-read-only="true"' : ''}>
     <div class="viewer-container" id="app-root"></div>
     <template id="initial-content" data-raw="${content ? encodeBase64Utf8(content) : ''}"></template>
     <script nonce="${nonce}">

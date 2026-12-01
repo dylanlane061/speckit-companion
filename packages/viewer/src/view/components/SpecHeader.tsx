@@ -1,6 +1,7 @@
 import { markdownHtml, navState, viewerState } from '../signals';
 import { onAction } from '../host';
 import { TITLE_PREFIX } from '../../core/specTitle';
+import { kitchenQuestionsLabel, kitchenStatusLabel } from '../../core/kitchen';
 
 
 // Visible-label overrides for canonical status keys whose default
@@ -40,6 +41,12 @@ export function SpecHeader() {
     const assistantName = ns.assistantName;
     const hasTerminal = !!ns.hasTerminal;
     const openQuestions = vs?.openQuestions ?? 0;
+    const kitchen = ns.skin === 'kitchen';
+    // A report's badge carries the report's own outcome; only a spec's lifecycle status has a kitchen word.
+    const kitchenBadge = kitchen && vs && !ns.report ? kitchenStatusLabel(vs.status) : null;
+    const questionsLabel = kitchen
+        ? kitchenQuestionsLabel(openQuestions)
+        : openQuestions === 1 ? '1 open question' : `${openQuestions} open questions`;
 
     // The folder slug is an id, not a title. The spec's own title leads on every tab, so the
     // header does not change with the open document; a spec without one names itself by the document.
@@ -67,7 +74,12 @@ export function SpecHeader() {
                                     class={`spec-badge${statusClass ? ` spec-badge--${statusClass}` : ''}`}
                                     title={ns.createdDate ? `${badgeText} · ${ns.createdDate}` : undefined}
                                 >
-                                    {badgeText}
+                                    {kitchenBadge ? (
+                                        <>
+                                            <span>{kitchenBadge}</span>
+                                            <span class="kitchen-plain">{badgeText}</span>
+                                        </>
+                                    ) : badgeText}
                                 </span>
                             )}
                             {idChip && idChip !== ns.branch && (
@@ -101,7 +113,7 @@ export function SpecHeader() {
                                     onClick={() => onAction({ type: 'clarify', command: 'speckit.clarify' })}
                                 >
                                     <span class="codicon codicon-comment-discussion" aria-hidden="true"></span>
-                                    {openQuestions === 1 ? '1 open question' : `${openQuestions} open questions`}
+                                    {questionsLabel}
                                 </button>
                             )}
                             {hasTerminal && (

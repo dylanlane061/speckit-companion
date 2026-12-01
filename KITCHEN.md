@@ -55,6 +55,23 @@ The kitchen adds flavor, never confusion. A kitchen word stays only if a develop
 
 Step buttons: Write the recipe (/specify), Plan the meal (/plan), Prep (/tasks), Start cooking (/implement), Check against the recipe (/converge).
 
+### Footer and rail
+
+| Kitchen | Plain term |
+| --- | --- |
+| Next up: (step button) | Next: (step) |
+| Looks good | Approve |
+| Serve it | Mark Completed |
+| Put it in the freezer | Archive |
+| Check again | Converge again |
+| Cook N new tasks | Implement N new tasks |
+| Let it simmer. Buttons come back when this step is done. | Step running, actions unlock when it settles |
+| Served. Come and get it. | Run complete |
+| Back on the stove: the check added N tasks. | Converge added N tasks |
+| The stove (spec rail), The line (bug and idea rail) | Pipeline, Reports, Stages |
+| N questions for the chef | N open questions |
+| What happened: Writing it up, Written up | Story |
+
 ### Statuses
 
 | Kitchen | Plain term | Color |
@@ -236,3 +253,25 @@ Motion rules:
 - Never animate errors, warnings or destructive confirms.
 - Respect reduced motion: every animation stops and shows its final frame.
 - Illustrations are decoration (`aria-hidden`); the label and the "What's happening" card carry the meaning.
+
+## How the skin is built
+
+The skin is one setting, `speckit.viewer.skin` (`classic` or `kitchen`, default `classic`), and every piece of it is additive: with the setting on classic, nothing renders differently. It is shaped so it could be offered upstream as a skin feature rather than carried as a fork.
+
+| Piece | Where |
+| --- | --- |
+| Vocabulary and station pictures: one lookup per label, null for anything unknown so the plain label stays | `packages/viewer/src/core/kitchen.ts` |
+| Palette, type, layout and every animation, scoped to `.sk-viewer[data-skin='kitchen']` | `packages/viewer/styles/themes/kitchen.css`, imported after the VS Code theme in `apps/vscode/webview/styles/spec-viewer.css` |
+| Station pictures (cold, lit, done) | `packages/viewer/src/view/components/KitchenArt.tsx` |
+| Rail stations, Overview label, rail heading | `StepTab.tsx`, `NavigationBar.tsx` in `packages/viewer/src/view/components/` |
+| Status badge and questions button | `SpecHeader.tsx` |
+| Footer buttons and context line | `apps/vscode/webview/src/spec-viewer/components/footer/CatalogFooter.tsx` (`Button` takes a `sublabel`) |
+| The setting, passed on every render and on change | `package.json`, `specViewerProvider.ts` (`readSkin`), `html/generator.ts` (`data-skin` on `<body>`), `extension.ts` |
+
+Rules for changing it:
+
+- A new kitchen word goes in `core/kitchen.ts` and in this file's vocabulary, never inline in a component.
+- A component asks `navState.value?.skin === 'kitchen'` and falls back to the classic markup; classic markup and class names stay exactly as upstream has them, so merges stay small.
+- Animations live only under `.kart[data-state='lit']`; a station that is waiting or done does not move.
+
+Not built yet: the Overview page, review margin notes, the Ideas and Bugs sidebar panes and the panel's labels, a dark "kitchen at night" palette, bundled Bricolage Grotesque and Kalam font files (the webview's content policy blocks Google Fonts, so system fallbacks show until the files are added), and the idea-to-spec handoff animation.

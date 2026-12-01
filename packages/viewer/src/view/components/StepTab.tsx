@@ -2,6 +2,8 @@ import type { SpecDocument, StalenessMap } from '../../contract';
 import { navState, viewerState } from '../signals';
 import { CONVERGE_STEP, IMPLEMENT_STEP, isConvergeInFlight, isStepInFlight } from '../../core/stepInFlight';
 import { ElapsedTimer } from './ElapsedTimer';
+import { KitchenArt, type KitchenArtState } from './KitchenArt';
+import { kitchenStepLabel, stationArt, stationStateText } from '../../core/kitchen';
 
 const DOC_TO_STEP: Record<string, string> = {
     spec: 'specify',
@@ -90,11 +92,15 @@ export function StepTab(props: StepTabProps) {
         canonicalState = 'current';
     }
 
+    const kitchen = navState.value?.skin === 'kitchen';
+    const kitchenName = kitchen ? kitchenStepLabel(phase) : null;
+
     const classes = [
         'step-tab',
         canonicalState,
         canonicalState !== 'current' && isViewing && 'current',
         isStale && 'stale',
+        kitchen && 'kitchen-station',
     ].filter(Boolean).join(' ');
 
     // The implement-step percentage is a live label (right-aligned, color-ramping)
@@ -115,6 +121,11 @@ export function StepTab(props: StepTabProps) {
     // `in-flight` (completion recorded or status settled), so a done step never
     // keeps the glyph.
     const showSyncGlyph = canonicalState === 'in-flight';
+
+    const kitchenState: KitchenArtState = canonicalState === 'in-flight' ? 'lit' : canonicalState === 'done' ? 'done' : 'cold';
+    // A tab standing in for a running implement or converge draws that step's station, not its own.
+    const kitchenPhase = hostsRunningImplement ? 'implement' : hostsRunningConverge ? 'converge' : phase;
+    const kitchenStateText = kitchen ? stationStateText(kitchenPhase, canonicalState) : null;
 
     const baseTooltip = STEP_TOOLTIPS[phase] ?? doc.label;
     const tooltip = isLocked
@@ -141,14 +152,27 @@ export function StepTab(props: StepTabProps) {
             disabled={!isClickable}
             onClick={() => isClickable && phase !== 'done' && onClick(phase)}
         >
-            {!showPercentLabel && (
-                <span class="step-status">
-                    {showSyncGlyph
-                        ? <span class="codicon codicon-sync step-status__sync" aria-hidden="true" />
-                        : statusIcon}
-                </span>
+            {kitchen ? (
+                <>
+                    <KitchenArt art={stationArt(kitchenPhase)} state={kitchenState} />
+                    <span class="kitchen-station__text">
+                        <span class="step-label">{kitchenName ?? doc.label}</span>
+                        {kitchenName && <span class="kitchen-plain">{doc.label}</span>}
+                        {kitchenStateText && <span class="kitchen-station__state">{kitchenStateText}</span>}
+                    </span>
+                </>
+            ) : (
+                <>
+                    {!showPercentLabel && (
+                        <span class="step-status">
+                            {showSyncGlyph
+                                ? <span class="codicon codicon-sync step-status__sync" aria-hidden="true" />
+                                : statusIcon}
+                        </span>
+                    )}
+                    <span class="step-label">{doc.label}</span>
+                </>
             )}
-            <span class="step-label">{doc.label}</span>
             {showPercentLabel && (
                 <span
                     class="step-tab__percent"

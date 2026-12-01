@@ -1,6 +1,8 @@
 import { useState } from 'preact/hooks';
 import { Button, type ButtonVariant } from '../../../shared/components/Button';
 import { Toast } from '../../../shared/components/Toast';
+import { kitchenFooterContext, kitchenFooterLabel } from 'speckit-viewer/core/kitchen';
+import { navState } from '../../signals';
 import type {
     EnhancementButton,
     SerializedFooterAction,
@@ -75,15 +77,22 @@ export function CatalogFooter({ vs, isActive, stepInFlight = false, enhancementB
     // on the footer's actual closure actions rather than the status string.
     const specClosureReady = visible.some((a) => a.id === 'complete' || a.id === 'reactivate');
 
-    const renderAction = (a: SerializedFooterAction) => (
-        <Button
-            key={a.id}
-            label={a.label}
-            variant={actionVariant(a.id)}
-            title={withScopeSuffix(a)}
-            onClick={sendFooter(a.id)}
-        />
-    );
+    const kitchen = navState.value?.skin === 'kitchen';
+    const kitchenLabelFor = (a: SerializedFooterAction) => (kitchen ? kitchenFooterLabel(a.id, a.label) : null);
+
+    const renderAction = (a: SerializedFooterAction) => {
+        const kitchenLabel = kitchenLabelFor(a);
+        return (
+            <Button
+                key={a.id}
+                label={kitchenLabel ?? a.label}
+                sublabel={kitchenLabel ? a.label : undefined}
+                variant={actionVariant(a.id)}
+                title={withScopeSuffix(a)}
+                onClick={sendFooter(a.id)}
+            />
+        );
+    };
 
     // Context line: one sentence naming the forward motion, derived from the
     // same catalog the buttons render from. Reactivate is NOT forward motion —
@@ -98,6 +107,7 @@ export function CatalogFooter({ vs, isActive, stepInFlight = false, enhancementB
     else if (openAdded > 0) context = `Converge added ${openAdded} task${openAdded === 1 ? '' : 's'}`;
     else if (settled) context = vs.status === 'archived' ? 'Archived, read-only' : 'Run complete';
     else if (forward) context = `Next: ${forward.label}`;
+    if (kitchen) context = kitchenFooterContext(context, forward ? kitchenLabelFor(forward) : null) ?? context;
 
     // Workflow-provided commands collapse into an "Other actions" menu.
     const showEnhancements = isActive && !specClosureReady && enhancementButtons.length > 0;
@@ -117,7 +127,7 @@ export function CatalogFooter({ vs, isActive, stepInFlight = false, enhancementB
                             aria-haspopup="menu"
                             onClick={() => setMenuOpen(!menuOpen)}
                         >
-                            Other actions
+                            {kitchen ? 'More actions' : 'Other actions'}
                         </button>
                         {menuOpen && (
                             <div class="action-menu" role="menu">

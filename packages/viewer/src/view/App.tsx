@@ -44,6 +44,13 @@ export function App() {
         document.body.dataset.hasSpecContext = has ? 'true' : 'false';
     }, [ns?.specContextName, ns?.badgeText]);
 
+    // The skin's stylesheet keys off the viewer root, which is <body> in the extension.
+    const skin = ns?.skin === 'kitchen' ? 'kitchen' : 'classic';
+    useEffect(() => {
+        const root = contentRef.current?.closest<HTMLElement>('.sk-viewer') ?? document.body;
+        root.dataset.skin = skin;
+    }, [skin]);
+
     const report = ns?.report;
 
     return (

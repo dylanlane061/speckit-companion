@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- **A Spec Kitchen skin for the viewer.** Set `speckit.viewer.skin` to `kitchen` for kitchen names over the plain terms and ==an animated picture for each step==. <!-- area: spec-viewer -->
+
 ## [0.42.0] - 2026-11-30
 
 The Workflow Builder is redesigned, and stock Spec Kit projects get the same board.

@@ -6,4 +6,5 @@
 
 @import 'viewer/viewer.css';
 @import 'viewer/themes/vscode.css';
+@import 'viewer/themes/kitchen.css';
 @import '_install-banner.css';

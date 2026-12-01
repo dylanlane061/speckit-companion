@@ -293,6 +293,8 @@ export interface NavState<Report = unknown> {
     docTypeLabel?: string | null;
     /** Whether the Activity toggle is shown (from `speckit.viewer.activityPanel` setting). */
     activityPanelEnabled?: boolean;
+    /** The look and wording the viewer wears (from `speckit.viewer.skin`); absent means classic. */
+    skin?: 'classic' | 'kitchen';
     /**
      * The landing the entry point asked for, when it asked. Set to `'document'`
      * by a tree click on a specific document; absent when the spec was opened as

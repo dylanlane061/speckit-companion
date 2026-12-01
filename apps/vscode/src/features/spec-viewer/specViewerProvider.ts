@@ -58,6 +58,7 @@ import type { CustomCommandConfig } from "../../core/types/config";
 import { deriveChangeRoot } from "../../core/specDirectoryResolver";
 import { resolveSpecDisplayName } from "../../core/utils/specDisplayName";
 import { specTitleOf } from "speckit-viewer/core/specTitle";
+import { normalizeSkin, type Skin } from "speckit-viewer/core/kitchen";
 import { readSpecContext, SPEC_CONTEXT_FILENAME, SpecContextParseError } from "../specs/specContextReader";
 import { writeSpecContext } from "../specs/specContextWriter";
 import { synthesizeCustomProgress, stepHasOutput } from "../specs/customWorkflowProgress";
@@ -191,6 +192,13 @@ export class SpecViewerProvider {
       .getConfiguration('speckit.viewer')
       .get<unknown>('activityPanel', true);
     return coerceLegacyBoolean(raw, true);
+  }
+
+  /** Read `speckit.viewer.skin`: the viewer's look and wording. Anything unknown is classic. */
+  private readSkin(): Skin {
+    return normalizeSkin(
+      vscode.workspace.getConfiguration('speckit.viewer').get<unknown>('skin', 'classic'),
+    );
   }
 
   /** The banner the Activity panel shows: install, update, or none. Installed, current projects get none. */
@@ -773,6 +781,11 @@ export class SpecViewerProvider {
       false,         // hasTerminal
       report?.actions ?? [],
       report ? { kind: report.kind, page, ...(report.badgeTone && { badgeTone: report.badgeTone }), ...(specs.length > 0 && { specs }) } : { kind: reportSet === "ideas" ? "idea" : "bug" },
+      undefined,     // taskCounts
+      undefined,     // tasksMarkdown
+      undefined,     // specTitle
+      undefined,     // viewerState
+      this.readSkin(),
     );
 
     this.outputChannel.appendLine(
@@ -921,6 +934,7 @@ export class SpecViewerProvider {
         doc?.type === CORE_DOCUMENTS.SPEC ? tasksContent : undefined,
         await this.readSpecTitle(doc, documents, content),
         viewerState,
+        this.readSkin(),
       );
 
       this.outputChannel.appendLine(
@@ -1287,6 +1301,7 @@ export class SpecViewerProvider {
       docTypeLabel: getDocTypeLabel(featureCtx?.currentStep ?? resolvedType),
       runRecovery: derived.runRecovery,
       activityPanelEnabled: this.readActivityPanelEnabled(),
+      skin: this.readSkin(),
       // Re-sent on every update like installPrompt: the webview replaces the
       // whole navState, so omitting this would drop a tree click's explicit
       // document request on the first content refresh after it opened.

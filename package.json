@@ -1325,6 +1325,21 @@
             "order": 7,
             "markdownDescription": "Show a per-spec Activity timeline in the viewer (steps, decisions, files touched). Requires the [companion spec-kit extension](https://github.com/alfredoperez/speckit-companion#install-the-spec-kit-extension)."
           },
+          "speckit.viewer.skin": {
+            "type": "string",
+            "enum": [
+              "classic",
+              "kitchen"
+            ],
+            "enumDescriptions": [
+              "The standard viewer.",
+              "Spec Kitchen: the same viewer told as a Southern kitchen, with kitchen words over the plain terms and a picture for each step."
+            ],
+            "default": "classic",
+            "scope": "window",
+            "order": 7,
+            "markdownDescription": "The look and wording of the spec viewer. `kitchen` is Spec Kitchen: every step and status gets a kitchen name with the plain term under it, and each step on the rail has its own animated picture."
+          },
           "speckit.telemetry": {
             "type": "boolean",
             "default": true,

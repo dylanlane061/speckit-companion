@@ -2,6 +2,7 @@ import type { SpecDocument } from '../../contract';
 import { navState, overviewAvailable, showingOverview, viewerMode, viewerState } from '../signals';
 import { StepTab } from './StepTab';
 import { onAction } from '../host';
+import { kitchenOverviewLabel, kitchenRailLabel } from '../../core/kitchen';
 
 
 const RAIL_LABELS = { spec: 'Pipeline', bug: 'Reports', idea: 'Stages' } as const;
@@ -81,6 +82,9 @@ export function NavigationBar() {
     }
 
     const recovery = ns.runRecovery;
+    const kitchen = ns.skin === 'kitchen';
+    const railKind = ns?.report?.kind ?? 'spec';
+    const railLabel = (kitchen ? kitchenRailLabel(railKind) : null) ?? RAIL_LABELS[railKind];
 
     // The Overview is a rail destination, so selecting it deselects every document.
     const hasOverview = overviewAvailable.value;
@@ -101,7 +105,12 @@ export function NavigationBar() {
                         }}
                     >
                         <span class="codicon codicon-book" aria-hidden="true" />
-                        Overview
+                        {kitchen ? (
+                            <span class="kitchen-station__text">
+                                <span>{kitchenOverviewLabel(viewerState.value?.status)}</span>
+                                <span class="kitchen-plain">Overview</span>
+                            </span>
+                        ) : 'Overview'}
                     </button>
                 </div>
             )}
@@ -142,7 +151,7 @@ export function NavigationBar() {
                 </div>
             )}
             <div class="rail-group">
-                <p class="rail-label">{RAIL_LABELS[ns?.report?.kind ?? 'spec']}</p>
+                <p class="rail-label">{railLabel}</p>
                 <div class="step-tabs">
                     {railDocs.map((doc, i) => {
                         const children = childrenFor(doc.type);
