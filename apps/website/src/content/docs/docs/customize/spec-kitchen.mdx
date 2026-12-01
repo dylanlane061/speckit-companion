@@ -17,7 +17,7 @@ Spec Kitchen is a skin for the viewer. The workflow, the files and the commands 
 
 Set **SpecKit › Viewer: Skin** to `kitchen` (the setting is listed on the [settings page](/docs/reference/configuration)). Open viewers change at once, without reopening.
 
-To flip back and forth without opening Settings, use the **Kitchen words** switch at the foot of the rail, the cup button in the Specs pane's title bar, or **SpecKit: Toggle Kitchen Words** from the Command Palette. Off is the standard viewer.
+To flip back and forth without opening Settings, use the **Kitchen words** switch at the foot of the rail or **SpecKit: Toggle Kitchen Words** from the Command Palette. Off is the standard viewer.
 
 ## How it reads
 
@@ -40,6 +40,24 @@ Buttons name the step they run underneath, such as **Plan the meal** over **Plan
   caption="Section names get a kitchen word too: Ingredients over Requirements."
 />
 
+Review comments become margin notes in handwriting: **Not stirred in yet** until you send them with **Stir in N notes**, then **Stirred in**.
+
+<DocFigure
+  src="live-kitchen-notes.png"
+  alt="A spec in Spec Kitchen with a review comment as a butter-yellow note in handwriting, marked Not stirred in yet over Pending, with Stir in, Edit and Delete. The footer offers Stir in 2 notes over Refine (2)."
+  caption="A margin note not stirred in yet, and the footer button that sends every pending note."
+/>
+
+## The sidebar
+
+The Specs, Ideas and Bugs panes are titled **Recipe box**, **Cravings** and **Kitchen mishaps**, and their groups read **On the stove**, **On the table**, **Still burnt**, **Mulling it over** and so on, with the plain group name beside each. A spec made from an idea says **From a craving**.
+
+<DocFigure
+  src="live-kitchen-sidebar.png"
+  alt="The SpecKit sidebar in Spec Kitchen: Recipe Box with On the stove (3) Active and On the table (3) Completed, Kitchen Mishaps with Still burnt (3) To fix, Tastes right (1) Verified and Not a mishap (1) Closed, and Cravings with Mulling it over (1) Assessing and Decided (6)."
+  caption="The three panes in the kitchen. VS Code draws the pane headers in its own style."
+/>
+
 ## The Overview
 
 The Overview reads **How it's going** while a spec runs and **How it turned out** once it's done. Per-phase timing becomes **Cook times**, the job size shows as Snack, Supper or Holiday feast, and the checks read **Taste-tested** when a command ran and **Took their word for it** when nothing did.
@@ -53,6 +71,12 @@ The Overview reads **How it's going** while a spec runs and **How it turned out*
 ## Bugs and ideas
 
 A bug's steps are **Find what burned**, **Fix the dish** and **Taste it again**, and its badge reads **Tastes right**, **Still burnt** or **Not a mishap**. An idea's steps run from **Jot it down** to **Make it or skip it?**, and the decision reads **Cook it**, **Needs more info** or **Skip it**. **Turn it into a recipe** on a go idea plays a short handoff, then opens Create Spec filled in from the idea.
+
+<DocFigure
+  src="live-kitchen-bug.png"
+  alt="A verified bug in Spec Kitchen. The badge reads Tastes right over VERIFIED. The rail shows What happened, Find what burned, Fix the dish and Taste it again, each done. The Story's steps read What burned and How we fixed it, and the footer offers Taste it again over Test again."
+  caption="A bug that was fixed and tasted again."
+/>
 
 ## Motion and contrast
 

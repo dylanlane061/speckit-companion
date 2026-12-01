@@ -277,7 +277,7 @@ The skin is one setting, `speckit.viewer.skin` (`classic` or `kitchen`, default 
 | Section headings in a document (Ingredients over Requirements): a `data-kitchen` attribute set after render, drawn by CSS, so the heading text that comment anchors and the contents read stays plain | `packages/viewer/src/view/App.tsx` |
 | Footer buttons and context line | `apps/vscode/webview/src/spec-viewer/components/footer/CatalogFooter.tsx` (`Button` takes a `sublabel`) |
 | Kitchen words switch on the rail; the `setSkin` message; the Toggle Kitchen Words command | `NavigationBar.tsx`, `messageHandlers.ts`, `apps/vscode/src/features/spec-viewer/skinSetting.ts` (writes where the value is set now, so a workspace value is never shadowed) |
-| Sidebar: Recipe box, Kitchen mishaps and Cravings as pane titles (`TreeView.title`, set only in the kitchen), kitchen group names with the plain one as the row description, Cook it / Needs more info / Skip it on decided ideas, From a craving on a spec made from an idea, and the Toggle Kitchen Words button in the Specs title bar while the kitchen is on. VS Code draws the pane header itself, so it title-cases the names and keeps its own fonts and colours | `specExplorerProvider.ts`, `processes/processPaneProvider.ts`, `ideas/ideasPane.ts`, `extension.ts`, `package.json` `view/title` |
+| Sidebar: Recipe box, Kitchen mishaps and Cravings as pane titles (`TreeView.title`, set only in the kitchen), kitchen group names with the plain one as the row description, Cook it / Needs more info / Skip it on decided ideas, and From a craving on a spec made from an idea. The Specs title bar has a fixed budget of six buttons (`manifest.test.ts`), so the toggle stays on the rail and in the Command Palette. VS Code draws the pane header itself, so it title-cases the names and keeps its own fonts and colours | `specExplorerProvider.ts`, `processes/processPaneProvider.ts`, `ideas/ideasPane.ts`, `extension.ts` |
 | Bug and idea pages: the report badge (Cook it, Tastes right, Still burnt...), the idea name in Kalam, kitchen footer actions over their plain labels, the Story's What burned / How we fixed it / How we tasted it, and the idea page's Became a recipe, What's blocking and Bring it back if | `SpecHeader.tsx`, `footer/ReportFooter.tsx`, `report-pages/BugStoryPage.tsx`, `report-pages/IdeaDecisionPage.tsx` |
 | Moments: a station that goes from lit to done lands once (its picture drops in and its check pops); a spec that becomes completed shows a cloche by the badge whose cover lifts while a bell swings. Both play only on the transition, never on a page that opens done, and the bell makes no sound | `KitchenMoments.tsx` (`useMoment`, `KitchenServed`), `StepTab.tsx`, `SpecHeader.tsx` |
 | The idea-to-spec handoff: Turn it into a recipe plays the napkin flying, turning into a recipe card and dropping into the recipe box, then sends the action as the card lands (1.2s), because Create Spec opens over the idea page. Reduced motion and classic send at once; a second click while it plays does nothing | `KitchenMoments.tsx` (`KitchenHandoff`), `footer/ReportFooter.tsx` |
@@ -310,7 +310,16 @@ The approved screens live in `content/design/kitchen/` as `.dc.html` design-tool
 
 ## Remaining work
 
-What is built: the setting, the vocabulary module, the theme, the station pictures on the rail (specs, bugs and ideas), the header badge and questions button, the Overview label, and the footer labels. Everything below is still to do, roughly in this order. Each item keeps classic untouched and every word in the vocabulary above.
+Items 1 to 12 below are built; "How the skin is built" says where each piece lives. Classic was checked pixel for pixel: every classic documentation image captured on this branch matches the same capture of the commit before the skin.
+
+Still open, each a choice rather than a gap in what is listed:
+
+- **The bold counter layout.** `Kitchen.dc.html`'s full-width line of stations above a butcher-block counter, with the "What's happening" card and the knob button, is not built; the viewer keeps `Main.dc.html`'s vertical rail, and the counter moment plays on the rail.
+- **Plain words in the kitchen look.** Off is the classic viewer; there is no mode that keeps the kitchen look with plain words.
+- **Became a recipe in the sidebar.** An idea row does not name the spec made from it (that needs an async scan); the idea page does.
+- **Create Spec** opens in its standard look after the handoff.
+
+Done items, for the record:
 
 1. **Verify what exists.** `npm ci`, the three check levels from `CLAUDE.md`, then F5 with `speckit.viewer.skin` set to `kitchen` on the demo fixtures in `specs/_0N_demo-*`. Run the regenerate steps the branch skipped: `npm run canvas:build`, `npm run mod:build`, `npm run clips:capture`, and commit their output. Fix anything that does not match the design references.
 2. **Fonts.** Bundle Bricolage Grotesque and Kalam (both SIL Open Font License) as `.woff2` files the webview can load under its content policy, with `@font-face` in `kitchen.css`, the `.vsix` packing rules from `CLAUDE.md`, and the licence files.
@@ -324,6 +333,8 @@ What is built: the setting, the vocabulary module, the theme, the station pictur
 10. **The idea-to-spec handoff animation** from `Idea.dc.html`, played when Create spec from this idea runs.
 11. **Dark mode**: a "kitchen at night" palette for dark VS Code themes, meeting the same contrast rules.
 12. **Site docs**: one page under `apps/website/src/content/docs/` explaining the skin, per the one-owner table.
+Not started:
+
 13. **Later, separately**: the Too big to patch? Write a recipe bug-to-spec proposal is new behaviour, not a skin; build it only after the skin is done, and keep it behind its own decision.
 
 Done means: classic renders exactly as upstream; every kitchen screen matches its design reference; `npm run test:all` passes; reduced motion stops every animation; and contrast meets WCAG AA in light and dark.

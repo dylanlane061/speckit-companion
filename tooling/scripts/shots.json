@@ -401,5 +401,40 @@
     {
       "to": "../alfredo-perez.dev/apps/web/docs/plans/series-screenshots/raw/27-plans-you-can-see/_full-plan-blocks-state-shows-screen.png"
     }
+  ],
+  "kitchen-recipe-card": [
+    {
+      "to": "docs/screenshots/live-kitchen-recipe-card.png"
+    }
+  ],
+  "kitchen-notes": [
+    {
+      "to": "docs/screenshots/live-kitchen-notes.png"
+    }
+  ],
+  "kitchen-overview": [
+    {
+      "to": "docs/screenshots/live-kitchen-overview.png"
+    }
+  ],
+  "kitchen-bug": [
+    {
+      "to": "docs/screenshots/live-kitchen-bug.png"
+    }
+  ],
+  "kitchen-idea": [
+    {
+      "to": "docs/screenshots/live-kitchen-idea.png"
+    }
+  ],
+  "kitchen-handoff": [
+    {
+      "to": "docs/screenshots/live-kitchen-handoff.png"
+    }
+  ],
+  "kitchen-sidebar": [
+    {
+      "to": "docs/screenshots/live-kitchen-sidebar.png"
+    }
   ]
 }
