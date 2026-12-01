@@ -454,11 +454,15 @@ body.sk-viewer[data-skin='kitchen'] {
 .sk-viewer[data-skin='kitchen'] .kart-flame.kart-f2 { animation-delay: -0.15s !important; }
 .sk-viewer[data-skin='kitchen'] .kart-flame.kart-f3 { animation-delay: -0.3s !important; }
 
+/* The done picture and its check pop in only as the step finishes (data-landed), never on a page that is just open. */
 .sk-viewer[data-skin='kitchen'] .kart-done,
 .sk-viewer[data-skin='kitchen'] .kart-check {
-    animation: kitchen-popin 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
     transform-box: fill-box;
     transform-origin: 50% 50%;
+}
+
+.sk-viewer[data-skin='kitchen'] .kart[data-landed='true'] .kart-done {
+    animation: kitchen-popin 0.35s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
 
 @keyframes kitchen-draw { 0% { stroke-dashoffset: 70; } 30% { stroke-dashoffset: 0; } 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 70; } }
@@ -963,4 +967,83 @@ body.sk-viewer[data-skin='kitchen'] {
     flex-direction: column;
     align-items: flex-start;
     line-height: 1.2;
+}
+
+/* ============================================
+   Moments: a finished step lands, a served spec lifts its cover
+   ============================================ */
+
+@keyframes kitchen-land {
+    from { transform: translateY(-30px) rotate(-8deg); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+@keyframes kitchen-lift {
+    0%, 25% { transform: none; opacity: 1; }
+    100% { transform: translate(18px, -26px) rotate(18deg); opacity: 0; }
+}
+
+@keyframes kitchen-ring {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-18deg); }
+    40% { transform: rotate(14deg); }
+    60% { transform: rotate(-9deg); }
+    80% { transform: rotate(5deg); }
+}
+
+@keyframes kitchen-served-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    12%, 85% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+}
+
+.sk-viewer[data-skin='kitchen'] .kart[data-landed='true'] .kart-svg {
+    animation: kitchen-land 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+.sk-viewer[data-skin='kitchen'] .kart[data-landed='true'] .kart-check {
+    animation: kitchen-popin 0.3s 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-served {
+    display: inline-flex;
+    align-items: flex-end;
+    height: 32px;
+    animation: kitchen-served-in 2.6s ease-out both;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-served svg {
+    height: 32px;
+    width: auto;
+    overflow: visible;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-served__lid {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: kitchen-lift 1.2s 0.3s ease-in both;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-served__bell {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: kitchen-ring 0.9s 0.9s ease-in-out both;
+}
+
+/* Reduced motion: every moment shows its final frame and nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+    .sk-viewer[data-skin='kitchen'] .kart[data-landed='true'] .kart-svg,
+    .sk-viewer[data-skin='kitchen'] .kart[data-landed='true'] .kart-check,
+    .sk-viewer[data-skin='kitchen'] .kitchen-served__bell {
+        animation: none;
+    }
+
+    .sk-viewer[data-skin='kitchen'] .kitchen-served {
+        animation: none;
+    }
+
+    .sk-viewer[data-skin='kitchen'] .kitchen-served__lid {
+        animation: none;
+        opacity: 0;
+    }
 }

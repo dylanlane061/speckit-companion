@@ -264,3 +264,23 @@ export const Kitchen: Story = {
         return <SpecHeader />;
     },
 };
+
+// Spec Kitchen: serving the spec lifts the cover and rings the bell once. The story serves it just after it opens.
+export const KitchenServedMoment: Story = {
+    name: 'Kitchen · served moment',
+    parameters: { skin: 'kitchen' },
+    render: () => {
+        navState.value = mockNavState({
+            skin: 'kitchen',
+            createdDate: 'Nov 30, 2026',
+            specContextName: 'Profile photo upload',
+            branch: '042-profile-photo',
+        });
+        const state = (status: string) => ({
+            status, activeStep: 'implement', steps: {}, pulse: null, highlights: [], activeSubstep: null, footer: [], history: [], stepHistory: {},
+        }) as never;
+        vs.value = state('implemented');
+        setTimeout(() => { vs.value = state('completed'); }, 400);
+        return <SpecHeader />;
+    },
+};

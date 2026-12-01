@@ -6,6 +6,8 @@ export type KitchenArtState = 'cold' | 'lit' | 'done';
 export interface KitchenArtProps {
     art: StationArt;
     state: KitchenArtState;
+    /** The step just finished: the picture lands once, then sits still. */
+    landed?: boolean;
 }
 
 const INK = '#1E1C1A';
@@ -302,9 +304,9 @@ function Picture({ art }: { art: StationArt }) {
 }
 
 /** A station's picture on the kitchen line. Decoration only: the label beside it carries the meaning. */
-export function KitchenArt({ art, state }: KitchenArtProps) {
+export function KitchenArt({ art, state, landed }: KitchenArtProps) {
     return (
-        <span class="kart" data-art={art} data-state={state} aria-hidden="true">
+        <span class="kart" data-art={art} data-state={state} data-landed={landed ? 'true' : undefined} aria-hidden="true">
             <svg class="kart-svg" viewBox="0 0 150 140" focusable="false">
                 <Picture art={art} />
             </svg>

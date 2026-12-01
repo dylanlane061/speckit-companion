@@ -3,6 +3,7 @@ import { navState, viewerState } from '../signals';
 import { CONVERGE_STEP, IMPLEMENT_STEP, isConvergeInFlight, isStepInFlight } from '../../core/stepInFlight';
 import { ElapsedTimer } from './ElapsedTimer';
 import { KitchenArt, type KitchenArtState } from './KitchenArt';
+import { useMoment } from './KitchenMoments';
 import { kitchenStepLabel, stationArt, stationStateText } from '../../core/kitchen';
 
 const DOC_TO_STEP: Record<string, string> = {
@@ -126,6 +127,8 @@ export function StepTab(props: StepTabProps) {
     // A tab standing in for a running implement or converge draws that step's station, not its own.
     const kitchenPhase = hostsRunningImplement ? 'implement' : hostsRunningConverge ? 'converge' : phase;
     const kitchenStateText = kitchen ? stationStateText(kitchenPhase, canonicalState) : null;
+    // A station that was lit and is now done lands on the counter once.
+    const landed = useMoment(kitchenState, s => s === 'lit', s => s === 'done', 1200, kitchen);
 
     const baseTooltip = STEP_TOOLTIPS[phase] ?? doc.label;
     const tooltip = isLocked
@@ -154,7 +157,7 @@ export function StepTab(props: StepTabProps) {
         >
             {kitchen ? (
                 <>
-                    <KitchenArt art={stationArt(kitchenPhase)} state={kitchenState} />
+                    <KitchenArt art={stationArt(kitchenPhase)} state={kitchenState} landed={landed} />
                     <span class="kitchen-station__text">
                         <span class="step-label">{kitchenName ?? doc.label}</span>
                         {kitchenName && <span class="kitchen-plain">{doc.label}</span>}

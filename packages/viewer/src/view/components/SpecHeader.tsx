@@ -2,6 +2,7 @@ import { markdownHtml, navState, viewerState } from '../signals';
 import { onAction } from '../host';
 import { TITLE_PREFIX } from '../../core/specTitle';
 import { kitchenQuestionsLabel, kitchenReportBadge, kitchenStatusLabel } from '../../core/kitchen';
+import { KitchenServed, useMoment } from './KitchenMoments';
 
 
 // Visible-label overrides for canonical status keys whose default
@@ -33,6 +34,8 @@ export function documentTitle(html: string): string | null {
 export function SpecHeader() {
     const ns = navState.value;
     const vs = viewerState.value;
+    // Serving the spec lifts the cover and rings the bell, once, only as it happens.
+    const served = useMoment(vs?.status, s => !!s && s !== 'completed', s => s === 'completed', 2600, ns?.skin === 'kitchen' && !ns?.report);
     if (!ns) return null;
 
     const badgeText = vs ? formatStatusLabel(vs.status) : ns.badgeText;
@@ -82,6 +85,7 @@ export function SpecHeader() {
                                     ) : badgeText}
                                 </span>
                             )}
+                            {served && <KitchenServed />}
                             {idChip && idChip !== ns.branch && (
                                 <span class="spec-header-id" title="Spec folder">{idChip}</span>
                             )}
