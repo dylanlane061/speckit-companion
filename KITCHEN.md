@@ -1,0 +1,238 @@
+# KITCHEN.md
+
+Spec Kitchen is this fork's skin for SpecKit Companion: the same spec-driven workflow, told as a Southern kitchen. This file is the source of truth for its wording and its look. Read it before changing any label, color, illustration or animation in the kitchen skin, and update it in the same change when a decision moves.
+
+The designs it came from: the [Spec Kitchen UI canvas](https://claude.ai/artifact/9dEwttycG2T4DsNU9xEreN) (screens and interactive prototypes) and the [kitchen glossary](https://claude.ai/artifact/QWXqwLr6M28CWNPdKUwkvs) (every option considered, plus the clarity audit).
+
+## The one rule
+
+The kitchen adds flavor, never confusion. A kitchen word stays only if a developer who has never seen the app would guess its meaning from the word alone. If it fails that test, use the plain Spec Kit term.
+
+## Wording rules
+
+1. **One meal, in order.** The pipeline reads as one meal: Recipe card, Meal plan, Prep, Cooking, Check against the recipe, Served. Every term sits on that line.
+2. **Literal over clever.** No phrase that needs cooking knowledge (mise en place, roux, farm to table), and none that implies the wrong thing (a slow cooker sounds slow).
+3. **One word, one meaning.** Taste means checking. Burner and station mean nothing (both retired). Batch means tasks done together. Before adding a word, search this file for it.
+4. **Fixed roles.** You are the chef. The AI assistant is the cook, and its parallel workers are line cooks. The user in a user story is the diner. There is no Grandma.
+5. **Don't pun everything.** Technical documents, utility controls, errors, warnings, destructive confirms and anything that touches GitHub keep their plain names.
+
+## How wording is shown
+
+- **Two-line labels.** The kitchen word on top, the plain term underneath in smaller type, everywhere a step, status or section name appears.
+- **Buttons name the real command.** The label is the kitchen action and the second line says what runs, such as "Plan the meal" over "Runs /plan".
+- **A "What's happening" card** explains the current state in plain language on every screen that has steps.
+- **A Kitchen words toggle** swaps every kitchen word back to the plain term. Screenshots for docs use plain words.
+- **Hover tells the truth.** Every themed label's tooltip gives the plain term.
+
+## Vocabulary
+
+### Specs
+
+| Kitchen | Plain term |
+| --- | --- |
+| Recipe box | Specs (the sidebar list) |
+| Recipe card | Spec, spec.md |
+| Ingredients | Requirements |
+| The diner's order | User story |
+| How it should taste | Acceptance scenarios |
+| Not on the menu | Non-goals |
+| Questions for the chef | Open questions |
+| House rules | Constitution |
+| Cook's handbook | Steering docs |
+| Meal plan | Plan, plan.md |
+| Prep list | Tasks, tasks.md |
+| Batch 1, Batch 2 | Wave 1, Wave 2 |
+| Phase 1: (plain name) | Task phase, plain wording |
+| Cooking, Cookin' | Implement |
+| Line cooks | Parallel workers |
+| Check against the recipe, Check it | Converge |
+| Set it and forget it | Auto |
+| Resume cooking | Resume |
+| Remake | Regenerate |
+| Reheat | Reactivate |
+| Health inspector | Doctor |
+| Peek in the oven | Status |
+
+Step buttons: Write the recipe (/specify), Plan the meal (/plan), Prep (/tasks), Start cooking (/implement), Check against the recipe (/converge).
+
+### Statuses
+
+| Kitchen | Plain term | Color |
+| --- | --- | --- |
+| On a napkin | Draft | Neutral |
+| Writing the recipe | Specifying | Running |
+| Recipe written | Specified | Done |
+| Planning the meal | Planning | Running |
+| Meal planned | Planned | Done |
+| Prepping | Creating tasks | Running |
+| Ready to cook | Tasks created | Done |
+| Cookin' | Implementing | Running |
+| Out of the oven | Implemented, not yet confirmed | Attention |
+| Served | Completed | Done |
+| In the freezer | Archived | Neutral |
+| Your move | Next step is ready | Attention |
+| Waiting | Not started | Neutral |
+
+Sidebar groups: On the stove (Active), On the table (Completed), In the freezer (Archived).
+
+### Review and overview
+
+| Kitchen | Plain term |
+| --- | --- |
+| Margin notes | Review comments |
+| Jot a note | Add comment |
+| Not stirred in yet | Pending comment |
+| Stirred in | Applied comment |
+| Stir in N notes | Refine (N) |
+| Answer them | Clarify |
+| How it's going, How it turned out | Overview (running, finished) |
+| Cook times | Per-phase timing |
+| Snack, Supper, Holiday feast | Sizing: simple, normal, oversized |
+| Kitchen boundaries | Expectations |
+| Leave it be | Must stay true |
+| Taste-tested | Verified: a command ran |
+| Took their word for it | Reported: nothing ran |
+| Gone cold | Out of date check |
+| Cook's calls | Decisions |
+| Every ingredient accounted for | Coverage |
+| Matches the recipe | Converged, nothing missing |
+| Back on the stove | Converge added tasks |
+
+### Ideas
+
+| Kitchen | Plain term |
+| --- | --- |
+| Cravings | Ideas (the sidebar list) |
+| Jot one down | Assess idea (+) |
+| Mulling it over | Assessing |
+| Decided | Decided |
+| Jot it down | Intake, intake.md |
+| Ask around | Research, research.md |
+| Who's hungry? | Problem (define), problem.md |
+| Sketch the dish | Concept (shape), concept.md |
+| Make it or skip it? | Decision, decision.md |
+| Cook it | go |
+| Needs more info | needs-clarification |
+| Skip it | kill |
+| Turn it into a recipe | Create spec from this idea |
+| Keep mulling it over | Continue assessment |
+| Start from the napkin | Reopen from intake |
+| What's blocking | What is blocking |
+| Bring it back if | Revisit trigger |
+| Became a recipe, From a craving | The idea-to-spec link, both directions |
+
+### Bugs
+
+| Kitchen | Plain term |
+| --- | --- |
+| Kitchen mishaps | Bugs (the sidebar list) |
+| Report one | Assess bug (+) |
+| Find what burned | Assess, assessment.md |
+| Fix the dish | Fix, fix.md |
+| Taste it again | Test, test.md |
+| What happened | Story |
+| What burned, How we fixed it, How we tasted it | The Story timeline steps |
+| Still burnt | To fix, or the fix did not hold |
+| Needs a taste | Waiting for a test |
+| Tastes right | Verified |
+| Not a mishap | Closed as invalid |
+| Fix it again, Assess again | Fix again, Assess again |
+
+Proposal, not in Companion today: when an assessment says the fix is large, offer **Too big to patch? Write a recipe**. It opens Create Spec filled in from the assessment, and the spec shows **From a mishap**.
+
+### Keep plain
+
+Research, Data model, Contracts and Quickstart (the plan's supporting documents), More actions, Create GitHub issues, Delete, Copy path, Filter, Sort, Refresh, settings, every error and warning, and the Workflow Builder's controls.
+
+### Retired, do not reintroduce
+
+| Retired | Why | Use instead |
+| --- | --- | --- |
+| Mise en place | Not common enough | Meal plan |
+| Prepping, Prepped (for the plan) | Clashed with the prep list | Planning the meal, Meal planned |
+| Main course, Courses | Implies an order of service | The diner's order |
+| Taste tests (for scenarios) | Taste is for checking | How it should taste |
+| Final taste, Golden brown | Taste again; golden is not a verdict | Check against the recipe, Matches the recipe |
+| Grandma, Ask Grandma | Unclear who she is; backwards roles | Questions for the chef, Answer them |
+| Cooling on the rack | Reads as not done | Out of the oven |
+| Slow cooker | Suggests slow | Set it and forget it |
+| Burner (for waves), Station, Making the roux | Overloaded or jargon | Batch, Phase |
+| On the side | Means served separately | Not stirred in yet |
+| Don't touch Grandma's pie | A joke to decode | Leave it be |
+| Farm to table | About sourcing, not tracing | Every ingredient accounted for |
+| Test batches, Pantry inventory | Wrong picture | Research, Data model |
+| Needs seasoning | Sounds like a small tweak | Needs more info |
+| More fixin's | Reads as fixes | More actions |
+
+## Visual direction
+
+A vintage Southern kitchen, not a cozy cliché: jadeite milk glass, cast iron, butcher block and index-card recipe cards. Avoid cream-and-terracotta, gingham everywhere, and emoji.
+
+### Palette
+
+| Role | Hex |
+| --- | --- |
+| Wall, page ground (jadeite) | #DCEBDF |
+| Tile grout lines | #EAF4EC |
+| Card paper | #FFFEFA |
+| Cast iron, the line of stations | #2B2926 |
+| Cast iron, active station | #3A3734 |
+| Ink | #2B2926 |
+| Secondary ink | #4D5A50 |
+| Deep green: links, toggles, lids | #2F5D3F |
+| Butcher block counter, edge | #C98F5A, #9C6A3D |
+| Index card rules, header rule | #D6E5F2, #E46A6A |
+| Handwriting ink | #2B4F8F |
+| Running (flame), glow | #F06A2B, #FFB27A |
+| Done | #3F8F5A |
+| Attention, your move | #F4D35E, #D9A33A |
+| Burnt, error | #C0392B |
+| Gas flame | #5B8DEF |
+
+Green, yellow and red mean status and nothing else. Flame orange means running. Secondary ink is for metadata only, and every pairing meets WCAG AA.
+
+### Type
+
+- **Bricolage Grotesque** for interface text and headings.
+- **Kalam** (handwriting) only for what a person wrote: idea names, margin notes, questions, napkins.
+- A monospace face only for code. Tabular numbers for IDs and times.
+- Sentence case everywhere. No all-caps labels.
+
+### Layout
+
+Every screen with steps has three parts, top to bottom:
+
+1. **The tile wall** with the title and a status pill (kitchen word over plain term).
+2. **The line**, a cast-iron strip with one station per step. Each station has an illustration, a knob and a two-line label.
+3. **The butcher-block counter**, where the current step's output lands, beside the "What's happening" card and the main button.
+
+Spec documents render as index cards: a dark top band, a red header rule and pale blue ruled lines.
+
+### Illustrations and motion
+
+Each step has its own picture with three states: cold (dimmed), running (animated) and done (still, with a green check). The knob turns when a step starts.
+
+| Step | Running animation | Done |
+| --- | --- | --- |
+| Recipe card (Specify) | A pencil writes the card line by line | Filled card |
+| Meal plan (Plan) | A cookbook's pages flip | Closed book, ribbon out |
+| Prep list (Tasks) | Ingredients drop into a grocery bag | Packed bag |
+| Cooking (Implement) | A pot on blue gas flames, steam and bubbles | Lidded pot |
+| Check it (Converge) | A magnifying glass scans and ticks each line | Green "matches" stamp |
+| Jot it down (Intake) | A light bulb glows over a napkin | Written napkin |
+| Ask around (Research) | Speech bubbles pop | Answered bubble |
+| Who's hungry? (Problem) | Diners rattle empty plates | Set plates |
+| Sketch the dish (Concept) | Three options sketched, one circled | Circled option |
+| Make it or skip it? (Decision) | A scale tips | Verdict badge: Cook it, Needs more info, Skip it |
+| Find what burned (Assess) | Smoke rises, a magnifying glass looks | Burnt spot circled |
+| Fix the dish (Fix) | A spatula scrapes the pan | Fresh food in the pan |
+| Taste it again (Test) | A spoon dips, a tick appears | Spoon resting; red X if still burnt |
+
+Handoffs are moments: when an idea becomes a spec, the napkin flies across the counter, turns into a recipe card and drops into the recipe box. Serving a spec lifts the cover off the plate and rings a bell.
+
+Motion rules:
+
+- Animate while something is running, and once when the state changes. Nothing moves on a screen that is waiting for you, except a soft pulse on the button that is your move.
+- Never animate errors, warnings or destructive confirms.
+- Respect reduced motion: every animation stops and shows its final frame.
+- Illustrations are decoration (`aria-hidden`); the label and the "What's happening" card carry the meaning.

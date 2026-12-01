@@ -26,6 +26,7 @@ Behaviour is documented by the code and its tests first. User-facing reference l
 - `.claude/skills/shots/` — screenshots and recordings of the real product, and the real-window and terminal checks.
 - `.claude/commands/changelog-entry.md` — the changelog voice and the shape of a release. `.claude/commands/publish.md` — the release checklist.
 - `THEME.md` — the marketing look (the site's Constellation colours, type, mascot and motifs) for anything promotional; `DESIGN.md` — the viewer's tokens and the taste rules for figures and captures.
+- `KITCHEN.md` — this fork's Spec Kitchen skin: its wording rules, vocabulary, palette, illustrations and motion. Read it before changing any kitchen label or visual.
 - `.claude/review-checklist.md` — webview/CSS correctness invariants review scans for (`.sr-only` vs `hidden`, ellipsis trio, Preact string styles, etc.).
 - `apps/speckit-extension/docs/` — the spec-kit extension's own notes: `node-model.md` (how commands are built from nodes), `publishing.md` (its release flow).
 - `apps/vscode/docs/telemetry.md` and `apps/website/docs/analytics.md` — the event catalogs and how to read them in PostHog.
