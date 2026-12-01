@@ -133,6 +133,36 @@ body.sk-viewer[data-skin='kitchen'] {
     padding: 22px 36px 36px;
 }
 
+/* Red header rule straight under the band, then pale blue lines like a ruled index card. */
+.sk-viewer[data-skin='kitchen'] .content-area #markdown-content:not([hidden]) {
+    background:
+        linear-gradient(var(--kitchen-red-rule) 0 0) top / 100% 2px no-repeat,
+        repeating-linear-gradient(transparent 0 31px, var(--kitchen-rule) 31px 32px) 0 14px,
+        var(--kitchen-paper);
+}
+
+/* A section with a kitchen name: the kitchen word, then the plain heading beside it in small type. */
+.sk-viewer[data-skin='kitchen'] #markdown-content h2[data-kitchen],
+.sk-viewer[data-skin='kitchen'] #markdown-content h3[data-kitchen] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--kitchen-ink-2);
+}
+
+.sk-viewer[data-skin='kitchen'] #markdown-content h2[data-kitchen]::before,
+.sk-viewer[data-skin='kitchen'] #markdown-content h3[data-kitchen]::before {
+    content: attr(data-kitchen);
+    color: var(--kitchen-ink);
+    font-weight: 750;
+}
+
+.sk-viewer[data-skin='kitchen'] #markdown-content h2[data-kitchen]::before { font-size: 24px; }
+.sk-viewer[data-skin='kitchen'] #markdown-content h3[data-kitchen]::before { font-size: 19px; }
+
 .sk-viewer[data-skin='kitchen'] #markdown-content h1 {
     border-bottom: 2px solid var(--kitchen-red-rule);
     padding-bottom: 8px;
@@ -265,6 +295,12 @@ body.sk-viewer[data-skin='kitchen'] {
 .sk-viewer[data-skin='kitchen'] .step-tab-group .step-child {
     color: var(--kitchen-on-iron-2);
     background: transparent;
+    font-family: var(--kitchen-font);
+    font-size: 13px;
+}
+
+.sk-viewer[data-skin='kitchen'] .step-tab-group .step-substeps {
+    padding-left: 66px;
 }
 
 .sk-viewer[data-skin='kitchen'] .step-tab-group .step-child:hover,

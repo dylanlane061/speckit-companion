@@ -5,6 +5,7 @@ import { ActivityPanel } from './components/ActivityPanel';
 import { ActivityErrorBoundary } from './components/ActivityErrorBoundary';
 import { markdownHtml, navState, showingOverview, specMoved, viewerState } from './signals';
 import { useViewerSlots } from './slots';
+import { kitchenSectionLabel } from '../core/kitchen';
 
 /** The viewer's shell: header, rail, document or Overview, table of contents. A host adds its own parts through `ViewerSlotsContext`. */
 export function App() {
@@ -50,6 +51,17 @@ export function App() {
         const root = contentRef.current?.closest<HTMLElement>('.sk-viewer') ?? document.body;
         root.dataset.skin = skin;
     }, [skin]);
+
+    // Kitchen section names ride on an attribute, so the heading's own text (comment anchors, the contents) stays plain.
+    useEffect(() => {
+        const root = contentRef.current;
+        if (!root) return;
+        root.querySelectorAll<HTMLElement>('h2, h3').forEach(heading => {
+            const word = skin === 'kitchen' ? kitchenSectionLabel(heading.textContent ?? '') : null;
+            if (word) heading.dataset.kitchen = word;
+            else delete heading.dataset.kitchen;
+        });
+    }, [html, skin]);
 
     const report = ns?.report;
 

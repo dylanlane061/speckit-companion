@@ -856,6 +856,68 @@ try {
         return 'rich-spec-stories, rich-spec-scenarios, rich-spec-tasks, rich-overview, rich-overview-verified, rich-sidebar-specs, rich-sidebar-bugs, rich-sidebar-ideas, rich-sidebar-steering';
     }, { needs: 'fixtures', shots: true });
 
+    await step('shot-kitchen', 'With speckit.viewer.skin on kitchen, every demo spec, the Overview, a bug and an idea wear Spec Kitchen', async () => {
+        for (const spec of ['_00_demo-specified', '_01_demo-planned', '_02_demo-tasked', '_03_demo-living']) {
+            if (!existsSync(join(built.project, 'specs', spec))) cpSync(join(EXTENSION, 'specs', spec), join(built.project, 'specs', spec), { recursive: true });
+        }
+        const settings = join(built.user, 'User', 'settings.json');
+        const before = readFileSync(settings, 'utf8');
+        const shots = [];
+        const skin = async (value) => {
+            writeFileSync(settings, JSON.stringify({ ...JSON.parse(before), 'speckit.viewer.skin': value }, null, 2));
+            await page.waitForTimeout(1500);
+        };
+        const kitchenOn = async () => webview().locator('body[data-skin="kitchen"] .kitchen-station').first().waitFor({ timeout: 15000 });
+        const take = async (name, target = 'editor') => {
+            await command('Notifications: Clear All Notifications').catch(() => undefined);
+            await page.waitForTimeout(900);
+            await capture(name, { target });
+            shots.push(name);
+        };
+        const openRow = async (paneTitle, group, name) => {
+            await clear();
+            if (group) {
+                const folder = await row(paneTitle, group);
+                if ((await folder.getAttribute('aria-expanded')) === 'false') await folder.click();
+            }
+            await (await row(paneTitle, name)).click();
+        };
+        await skin('kitchen');
+        try {
+            for (const [name, label] of [['specified', 'Demo — Specified'], ['planned', 'Demo — Planned'], ['tasked', 'Demo — Tasked'], ['living', 'Demo — Living Specs']]) {
+                await openRow('Specs', label === 'Demo — Living Specs' ? 'Completed' : 'Active', label);
+                await kitchenOn();
+                await take(`kitchen-${name}`);
+            }
+            await openRow('Specs', 'Active', 'Demo — Tasked');
+            await kitchenOn();
+            for (const [index, name] of [[0, 'recipe-card'], [1, 'meal-plan'], [2, 'prep-list']]) {
+                await webview().locator('.step-tab').nth(index).click();
+                await webview().locator('.step-tab[aria-current="page"]').nth(0).waitFor({ timeout: 15000 });
+                await take(`kitchen-${name}`);
+            }
+            await openRow('Specs', 'Completed', 'Profile photo upload');
+            await kitchenOn();
+            await take('kitchen-run-document');
+            const overview = webview().locator('.rail-overview').first();
+            if (await overview.isVisible().catch(() => false)) {
+                await overview.click();
+                await take('kitchen-overview');
+            }
+            await openRow('Bugs', null, 'cartTotal skips the first cart item');
+            await kitchenOn();
+            await take('kitchen-bug');
+            await openRow('Ideas', null, 'Saved filters');
+            await kitchenOn();
+            await take('kitchen-idea');
+            await take('kitchen-sidebar', 'sidebar');
+        } finally {
+            writeFileSync(settings, before);
+            await page.waitForTimeout(1000);
+        }
+        return shots.join(', ');
+    }, { needs: 'fixtures', shots: true });
+
     await step('shot-overview-regions', 'Each region of a finished run\'s Overview is on the page', async () => {
         await clear();
         const completed = await row('Specs', 'Completed');

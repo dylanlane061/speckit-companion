@@ -5,6 +5,7 @@ import {
     kitchenQuestionsLabel,
     kitchenRailLabel,
     kitchenStatusLabel,
+    kitchenSectionLabel,
     kitchenStepLabel,
     normalizeSkin,
     stationArt,
@@ -26,6 +27,12 @@ describe('kitchen skin', () => {
         it('names the pipeline as one meal, in order', () => {
             expect(['spec', 'plan', 'tasks', 'implement', 'converge'].map(kitchenStepLabel))
                 .toEqual(['Recipe card', 'Meal plan', 'Prep list', 'Cooking', 'Check it']);
+        });
+
+        it('knows the spec document by its step name too', () => {
+            expect(kitchenStepLabel('specify')).toBe('Recipe card');
+            expect(stationArt('specify')).toBe('recipe');
+            expect(stationStateText('specify', 'done')).toBe('Recipe written');
         });
 
         it('gives every step its own picture', () => {
@@ -116,5 +123,20 @@ describe('kitchen skin', () => {
             ...STATUSES.map(kitchenStatusLabel),
         ];
         for (const word of all) expect(retired.test(word ?? '')).toBe(false);
+    });
+
+    describe('section headings', () => {
+        it('names the spec sections from the vocabulary', () => {
+            expect(kitchenSectionLabel('Functional Requirements')).toBe('Ingredients');
+            expect(kitchenSectionLabel('User Story 1 - Pick a photo (Priority: P1)')).toBe("The diner's order");
+            expect(kitchenSectionLabel('Acceptance Scenarios')).toBe('How it should taste');
+            expect(kitchenSectionLabel('Out of Scope')).toBe('Not on the menu');
+            expect(kitchenSectionLabel('Open Questions')).toBe('Questions for the chef');
+        });
+
+        it('leaves every other heading plain', () => {
+            expect(kitchenSectionLabel('Summary')).toBeNull();
+            expect(kitchenSectionLabel('Research')).toBeNull();
+        });
     });
 });

@@ -265,6 +265,7 @@ The skin is one setting, `speckit.viewer.skin` (`classic` or `kitchen`, default 
 | Station pictures (cold, lit, done) | `packages/viewer/src/view/components/KitchenArt.tsx` |
 | Rail stations, Overview label, rail heading | `StepTab.tsx`, `NavigationBar.tsx` in `packages/viewer/src/view/components/` |
 | Status badge and questions button | `SpecHeader.tsx` |
+| Section headings in a document (Ingredients over Requirements): a `data-kitchen` attribute set after render, drawn by CSS, so the heading text that comment anchors and the contents read stays plain | `packages/viewer/src/view/App.tsx` |
 | Footer buttons and context line | `apps/vscode/webview/src/spec-viewer/components/footer/CatalogFooter.tsx` (`Button` takes a `sublabel`) |
 | The setting, passed on every render and on change | `package.json`, `specViewerProvider.ts` (`readSkin`), `html/generator.ts` (`data-skin` on `<body>`), `extension.ts` |
 

@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- **A Spec Kitchen skin for the viewer.** Set `speckit.viewer.skin` to `kitchen` for kitchen names over the plain terms and ==an animated picture for each step==. <!-- area: spec-viewer -->
+- **A Spec Kitchen skin for the viewer.** Set `speckit.viewer.skin` to `kitchen` for kitchen names over the plain terms and ==an animated picture for each step==. ([#1](https://github.com/dylanlane061/speckit-companion/pull/1)) <!-- area: spec-viewer -->
 
 ## [0.42.0] - 2026-11-30
 

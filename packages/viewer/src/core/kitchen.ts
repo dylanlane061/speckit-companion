@@ -25,8 +25,12 @@ interface StationWords {
     art: StationArt;
 }
 
+const RECIPE: StationWords = { kitchen: 'Recipe card', running: 'Writing the recipe', done: 'Recipe written', art: 'recipe' };
+
+// A workflow-driven scan names the spec document after its step (`specify`); older paths call it `spec`.
 const STATIONS: Record<string, StationWords> = {
-    spec: { kitchen: 'Recipe card', running: 'Writing the recipe', done: 'Recipe written', art: 'recipe' },
+    spec: RECIPE,
+    specify: RECIPE,
     plan: { kitchen: 'Meal plan', running: 'Planning the meal', done: 'Meal planned', art: 'cookbook' },
     tasks: { kitchen: 'Prep list', running: 'Prepping', done: 'Ready to cook', art: 'bag' },
     implement: { kitchen: 'Cooking', running: "Cookin'", done: 'Out of the oven', art: 'pot' },
@@ -162,4 +166,18 @@ export function kitchenOverviewLabel(status: string | null | undefined): string 
 /** The open-questions button in the kitchen. */
 export function kitchenQuestionsLabel(count: number): string {
     return count === 1 ? '1 question for the chef' : `${count} questions for the chef`;
+}
+
+const SECTION_WORDS: Array<[RegExp, string]> = [
+    [/^(functional\s+)?requirements\b/i, 'Ingredients'],
+    [/^user\s+(stor(y|ies)|scenarios)\b/i, "The diner's order"],
+    [/^acceptance\s+(scenarios|criteria)\b/i, 'How it should taste'],
+    [/^(non-goals|out\s+of\s+scope)\b/i, 'Not on the menu'],
+    [/^open\s+questions\b/i, 'Questions for the chef'],
+];
+
+/** The kitchen word for a document section heading, or null to leave the heading plain. */
+export function kitchenSectionLabel(heading: string): string | null {
+    const text = heading.replace(/^[\d.\s]+/, '').trim();
+    return SECTION_WORDS.find(([pattern]) => pattern.test(text))?.[1] ?? null;
 }
