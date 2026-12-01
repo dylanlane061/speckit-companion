@@ -242,3 +242,51 @@ export const NarrowPaneFold172: Story = {
         </div>
     ),
 };
+
+// ── Spec Kitchen ──
+// The same viewer told as a Southern kitchen: the stove of stations, the recipe card,
+// the Overview's cook times, and a lit station while implement runs.
+
+export const Kitchen392RecipeCard: Story = {
+    name: 'Kitchen · 392 · Recipe card',
+    parameters: { skin: 'kitchen' },
+    render: () => (
+        <InteractiveViewer ctx={ctx392} docs={docs392} initialDoc="spec" extraNav={{ skin: 'kitchen' }} vs={vsFromContext(ctx392, completedFooter)} />
+    ),
+};
+
+export const Kitchen392HowItTurnedOut: Story = {
+    name: 'Kitchen · 392 · How it turned out',
+    parameters: { skin: 'kitchen' },
+    render: () => (
+        <InteractiveViewer ctx={ctx392} docs={docs392} initialDoc="spec" view="overview" extraNav={{ skin: 'kitchen' }} vs={vsFromContext(ctx392, completedFooter)} />
+    ),
+};
+
+export const Kitchen172Cookin: Story = {
+    name: "Kitchen · 172 · Cookin' (in flight)",
+    parameters: { skin: 'kitchen' },
+    render: () => (
+        <InteractiveViewer
+            ctx={ctx172}
+            docs={docs172}
+            initialDoc="tasks"
+            view="document"
+            extraNav={{
+                skin: 'kitchen',
+                specStatus: 'implementing',
+                badgeText: 'IMPLEMENTING',
+                taskCompletionPercent: 66,
+                currentTask: 'T021',
+                stepHistory: midImplementStepHistory,
+            }}
+            vs={vsFromContext(ctx172, [], {
+                status: 'implementing',
+                pulse: 'implement',
+                steps: { specify: 'completed', plan: 'completed', tasks: 'completed', implement: 'in-progress' },
+                history: historyMidImplement,
+                stepHistory: midImplementStepHistory,
+            })}
+        />
+    ),
+};

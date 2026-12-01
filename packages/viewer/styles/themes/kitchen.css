@@ -922,3 +922,28 @@ body.sk-viewer[data-skin='kitchen'] {
 .sk-viewer[data-skin='kitchen'] #refine-submit-btn .kitchen-plain {
     color: inherit;
 }
+
+/* A station is a picture beside its words; live extras (percent, timer, badges) line up under the words. */
+.sk-viewer[data-skin='kitchen'] .step-tab.kitchen-station {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+}
+
+.sk-viewer[data-skin='kitchen'] .step-tab.kitchen-station > .kart {
+    grid-row: span 2;
+}
+
+.sk-viewer[data-skin='kitchen'] .step-tab.kitchen-station > :not(.kart):not(.kitchen-station__text) {
+    grid-column: 2;
+    justify-self: start;
+    margin: 0;
+}
+
+.sk-viewer[data-skin='kitchen'] .step-tab.kitchen-station .step-status__sync {
+    display: none;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-station .step-tab__percent { gap: 0; padding-left: 0; }

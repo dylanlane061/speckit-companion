@@ -275,11 +275,14 @@ The skin is one setting, `speckit.viewer.skin` (`classic` or `kitchen`, default 
 | Kitchen words switch on the rail; the `setSkin` message; the Toggle Kitchen Words command | `NavigationBar.tsx`, `messageHandlers.ts`, `apps/vscode/src/features/spec-viewer/skinSetting.ts` (writes where the value is set now, so a workspace value is never shadowed) |
 | The setting, passed on every render and on change | `package.json`, `specViewerProvider.ts` (`readSkin`), `html/generator.ts` (`data-skin` on `<body>`), `extension.ts` |
 
+Stories: every component the skin touches has a `Kitchen ·` story beside its classic ones (`parameters: { skin: 'kitchen' }` stamps the root, the render seeds `navState.skin`), and `Scenes/Teamboard Run` K1 to K3 feed `docs/screenshots/generated/kitchen-*.png` through `npm run clips:capture`. `desktop-check.mjs --shots` has a `shot-kitchen` step for the real window.
+
 Rules for changing it:
 
 - A new kitchen word goes in `core/kitchen.ts` and in this file's vocabulary, never inline in a component.
 - A component asks `navState.value?.skin === 'kitchen'` and falls back to the classic markup; classic markup and class names stay exactly as upstream has them, so merges stay small.
 - Animations live only under `.kart[data-state='lit']`; a station that is waiting or done does not move.
+- No prop or variable named `h` or `Fragment` in a kitchen component: Storybook's classic JSX transform injects both.
 
 ## Design references
 

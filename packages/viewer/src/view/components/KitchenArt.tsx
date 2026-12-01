@@ -39,10 +39,11 @@ function Egg({ cx = 58 }: { cx?: number }) {
     );
 }
 
-function Lined({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+// Not `h`: Storybook's classic JSX transform injects a factory by that name.
+function Lined({ x, y, w, height }: { x: number; y: number; w: number; height: number }) {
     return (
         <>
-            <rect x={x} y={y} width={w} height={h} rx="4" fill="#FFFEFA" stroke={INK} stroke-width="3" />
+            <rect x={x} y={y} width={w} height={height} rx="4" fill="#FFFEFA" stroke={INK} stroke-width="3" />
             <path d={`M${x} ${y + 14}h${w}`} stroke="#E46A6A" stroke-width="2" />
         </>
     );
@@ -53,7 +54,7 @@ function Picture({ art }: { art: StationArt }) {
         case 'recipe':
             return (
                 <>
-                    <Lined x={22} y={28} w={106} h={86} />
+                    <Lined x={22} y={28} w={106} height={86} />
                     <path d="M30 58h90M30 72h90M30 86h90M30 100h90" stroke="#D6E5F2" stroke-width="1.5" />
                     <path class="kart-done" d="M34 56h66M34 70h66M34 84h50M34 98h40" stroke="#2B4F8F" stroke-width="3" stroke-linecap="round" />
                     <g class="kart-live">
@@ -146,7 +147,7 @@ function Picture({ art }: { art: StationArt }) {
         case 'magnifier':
             return (
                 <>
-                    <Lined x={30} y={34} w={90} h={80} />
+                    <Lined x={30} y={34} w={90} height={80} />
                     <path d="M40 56h50M40 72h50M40 88h50" stroke="#2B4F8F" stroke-width="3" stroke-linecap="round" />
                     <g class="kart-live">
                         <path class="kart-tick" d="M96 56l4 4 8-9" stroke="#3F8F5A" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
@@ -291,7 +292,7 @@ function Picture({ art }: { art: StationArt }) {
         default:
             return (
                 <>
-                    <Lined x={30} y={30} w={90} h={84} />
+                    <Lined x={30} y={30} w={90} height={84} />
                     <path class="kart-draw kart-stay" d="M40 60h60" stroke="#2B4F8F" stroke-width="3" stroke-linecap="round" />
                     <path class="kart-draw kart-d2 kart-stay" d="M40 76h60" stroke="#2B4F8F" stroke-width="3" stroke-linecap="round" />
                     <path class="kart-draw kart-d3 kart-stay" d="M40 92h44" stroke="#2B4F8F" stroke-width="3" stroke-linecap="round" />

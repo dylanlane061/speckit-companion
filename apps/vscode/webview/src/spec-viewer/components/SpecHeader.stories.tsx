@@ -245,3 +245,22 @@ export const WithOpenQuestions: Story = {
         return <SpecHeader />;
     },
 };
+
+// Spec Kitchen: the status pill reads the kitchen word over the plain one.
+export const Kitchen: Story = {
+    name: 'Kitchen · status pill',
+    parameters: { skin: 'kitchen' },
+    decorators: [withStatus('planning')],
+    render: () => {
+        navState.value = mockNavState({
+            skin: 'kitchen',
+            specStatus: 'planning',
+            badgeText: 'PLANNING',
+            createdDate: 'Nov 30, 2026',
+            specContextName: 'Profile photo upload',
+            branch: '042-profile-photo',
+            docTypeLabel: 'Plan',
+        });
+        return <SpecHeader />;
+    },
+};

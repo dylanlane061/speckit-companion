@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/preact';
 import { InlineEditor } from './InlineEditor';
+import { navState } from '../signals';
 
 const meta: Meta<typeof InlineEditor> = {
     title: 'VS Code Extension/Spec Viewer/Inline editor',
@@ -77,6 +78,22 @@ export const RowMode: Story = {
         lineNum: 3,
         lineType: 'acceptance',
         scenarioContent: 'Given a user with valid credentials, When they submit the login form, Then they are redirected to the dashboard',
+        ...lineArgs,
+    },
+};
+
+// Spec Kitchen: Jot a note, written in handwriting.
+export const KitchenJotANote: Story = {
+    name: 'Kitchen · Jot a note',
+    parameters: { skin: 'kitchen' },
+    decorators: [(Story) => {
+        navState.value = { skin: 'kitchen' } as never;
+        return <div id="markdown-content"><Story /></div>;
+    }],
+    args: {
+        mode: 'line',
+        lineNum: 12,
+        lineType: 'paragraph',
         ...lineArgs,
     },
 };

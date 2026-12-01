@@ -589,3 +589,87 @@ export const A7bCompletedSpecRequirements: Story = {
         </CaptureFrame>
     ),
 };
+
+// ── Spec Kitchen · the same run with speckit.viewer.skin set to kitchen ──
+// The docs page for the skin shows these three: the recipe card's ingredients, the
+// meal plan on the stove, and how it turned out.
+
+export const K1KitchenIngredients: Story = {
+    name: 'K1 · Kitchen, the ingredients',
+    parameters: { skin: 'kitchen' },
+    render: () => (
+        <CaptureFrame>
+            <ScrollTo headingId="requirements">
+                <InteractiveViewer
+                    ctx={ctxSpecified}
+                    docs={teamboardDocs(teamboardTasks, 'specify')}
+                    initialDoc="spec"
+                    view="document"
+                    extraNav={{
+                        skin: 'kitchen',
+                        coreDocs: coreDocsFor('specify'),
+                        taskCompletionPercent: 0,
+                        workflowPhase: 'specify',
+                        badgeText: 'SPECIFIED',
+                    }}
+                    vs={vsFromContext(ctxSpecified, pauseFooter('Plan'), {
+                        steps: steps('completed', 'not-started', 'not-started', 'not-started'),
+                    })}
+                />
+            </ScrollTo>
+        </CaptureFrame>
+    ),
+};
+
+export const K2KitchenPlanOnTheStove: Story = {
+    name: 'K2 · Kitchen, planning the meal',
+    parameters: { skin: 'kitchen' },
+    render: () => (
+        <CaptureFrame at={PLANNING_AT}>
+            <InteractiveViewer
+                ctx={ctxPlanning}
+                docs={teamboardDocs(teamboardTasks, 'specify')}
+                initialDoc="spec"
+                view="document"
+                extraNav={{
+                    skin: 'kitchen',
+                    coreDocs: coreDocsFor('specify'),
+                    taskCompletionPercent: 0,
+                    workflowPhase: 'plan',
+                    specStatus: 'planning',
+                    badgeText: 'PLANNING',
+                    stepHistory: planningStepHistory,
+                }}
+                vs={vsFromContext(ctxPlanning, [], {
+                    status: 'planning',
+                    activeStep: 'plan',
+                    pulse: 'plan',
+                    steps: steps('completed', 'in-progress', 'not-started', 'not-started'),
+                    stepHistory: planningStepHistory,
+                })}
+            />
+        </CaptureFrame>
+    ),
+};
+
+export const K3KitchenHowItTurnedOut: Story = {
+    name: 'K3 · Kitchen, how it turned out',
+    parameters: { skin: 'kitchen' },
+    render: () => (
+        <CaptureFrame>
+            <InteractiveViewer
+                ctx={ctxCompleted}
+                docs={teamboardDocs(allTasksChecked, 'tasks')}
+                initialDoc="spec"
+                view="overview"
+                extraNav={{
+                    skin: 'kitchen',
+                    taskCompletionPercent: 100,
+                    workflowPhase: 'implement',
+                    badgeText: 'COMPLETED',
+                }}
+                vs={vsFromContext(ctxCompleted, completedFooter)}
+            />
+        </CaptureFrame>
+    ),
+};

@@ -323,3 +323,31 @@ export const TasksWithConvergeBadge: Story = {
 export const TasksWithConvergeBadgeStale: Story = {
     args: { ...base, doc: mockDoc('tasks', true, 'Tasks'), index: 2, currentDoc: 'tasks', convergeAdded: 1, stalenessMap: staleMap('tasks') },
 };
+
+// ── Spec Kitchen ─────────────────────────────────────────
+
+const kitchenRail = (render: () => JSX.Element) => () => {
+    navState.value = { skin: 'kitchen' } as never;
+    return <div class="doc-rail" style="max-width: 260px;"><div class="step-tabs">{render()}</div></div>;
+};
+
+// Every station state on the cast-iron line: done with its check, lit and moving, waiting.
+export const KitchenStations: Story = {
+    name: 'Kitchen · stations done, lit and waiting',
+    parameters: { skin: 'kitchen' },
+    render: kitchenRail(() => (
+        <>
+            <StepTab {...base} doc={mockDoc('specify', true, 'Specification')} currentDoc="plan" />
+            <StepTab
+                {...base}
+                index={1}
+                doc={mockDoc('plan', true, 'Plan')}
+                currentDoc="plan"
+                activeStep="plan"
+                currentStep="plan"
+                stepHistory={{ plan: { startedAt: new Date(Date.now() - 78_000).toISOString() } }}
+            />
+            <StepTab {...base} index={2} doc={mockDoc('tasks', false, 'Tasks')} currentDoc="plan" runningStepIndex={1} />
+        </>
+    )),
+};

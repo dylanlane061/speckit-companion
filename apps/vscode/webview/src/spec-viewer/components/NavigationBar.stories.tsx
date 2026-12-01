@@ -271,3 +271,27 @@ export const GsdSuperpowersWorkflow: Story = {
         return <NavigationBar />;
     },
 };
+
+// Spec Kitchen: the stove with its stations, related files under the meal plan, and the Kitchen words switch.
+export const Kitchen: Story = {
+    name: 'Kitchen · the stove and the Kitchen words switch',
+    parameters: { skin: 'kitchen' },
+    render: () => {
+        viewerState.value = {
+            status: 'planning', activeStep: 'plan', steps: {}, pulse: null,
+            highlights: ['specify'], activeSubstep: null, footer: [], history: [], stepHistory: {},
+            intent: 'Let a member set their own profile photo.',
+        } as never;
+        navState.value = mockNavState({
+            skin: 'kitchen',
+            coreDocs: [mockDoc('specify', true, 'Specification'), mockDoc('plan', true, 'Plan'), mockDoc('tasks', false, 'Tasks')],
+            relatedDocs: [mockRelatedDoc('research', 'plan', 'Research'), mockRelatedDoc('data-model', 'plan', 'Data model')],
+            currentDoc: 'plan',
+            workflowPhase: 'plan',
+            activeStep: 'plan',
+            currentStep: 'plan',
+            stepHistory: { specify: { startedAt: '2026-11-30T18:00:00Z', completedAt: '2026-11-30T18:02:04Z' }, plan: { startedAt: new Date(Date.now() - 78_000).toISOString() } },
+        });
+        return <NavigationBar />;
+    },
+};

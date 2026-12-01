@@ -17,6 +17,7 @@ import {
 import 'highlight.js/styles/github-dark.min.css';
 import '../packages/viewer/dist/styles/viewer.css';
 import '../packages/viewer/dist/styles/themes/vscode.css';
+import '../packages/viewer/dist/styles/themes/kitchen.css';
 import '../apps/vscode/webview/styles/_install-banner.css';
 // The builder panel rides the shared tokens rather than the viewer's owned
 // palette, so it needs both files to render the way the panel does.
@@ -114,6 +115,8 @@ const preview: Preview = {
             // so the class must live on <body>, not just the wrapper div.
             document.body.classList.remove('vscode-dark', 'vscode-light', 'vscode-high-contrast');
             document.body.classList.add('sk-viewer', theme.bodyClass);
+            // A story opts into Spec Kitchen with `parameters: { skin: 'kitchen' }`; its render seeds navState.skin too.
+            document.body.dataset.skin = context.parameters?.skin === 'kitchen' ? 'kitchen' : 'classic';
 
             // tokens.css declares its tokens on :root, and a custom property's
             // var(--vscode-*) resolves where the property is DECLARED — so the

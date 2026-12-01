@@ -94,6 +94,19 @@ const STORIES = [
         },
     },
     {
+        // The Spec Kitchen docs page: the same run with speckit.viewer.skin set to kitchen.
+        story: 'scenes-teamboard-run--k-1-kitchen-ingredients',
+        out: 'kitchen-ingredients.png',
+    },
+    {
+        story: 'scenes-teamboard-run--k-2-kitchen-plan-on-the-stove',
+        out: 'kitchen-plan-on-the-stove.png',
+    },
+    {
+        story: 'scenes-teamboard-run--k-3-kitchen-how-it-turned-out',
+        out: 'kitchen-how-it-turned-out.png',
+    },
+    {
         story: 'vs-code-extension-sidebar--b-4-full-sidebar',
         out: 'specs-sidebar.png',
     },

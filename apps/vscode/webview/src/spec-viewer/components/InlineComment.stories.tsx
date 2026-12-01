@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/preact";
 import { InlineComment } from "./InlineComment";
 import { InlineEditor } from './InlineEditor';
 import type { Refinement } from "../types";
+import { navState } from "../signals";
 
 const meta: Meta<typeof InlineComment> = {
   title: "VS Code Extension/Spec Viewer/Inline comment",
@@ -347,4 +348,21 @@ export const RowMode: Story = {
       onRefine={noop}
     />
   ),
+};
+
+// Spec Kitchen: a note not stirred in yet on butter paper, and one stirred in, struck through in green.
+export const KitchenMarginNotes: Story = {
+  name: "Kitchen · not stirred in yet and stirred in",
+  parameters: { skin: "kitchen" },
+  render: () => {
+    navState.value = { skin: "kitchen" } as never;
+    return (
+      <div id="markdown-content" style="max-width: 640px; display: grid; gap: 12px;">
+        <p>FR-001 A member can upload a JPG or PNG up to 5 MB from their profile page.</p>
+        <InlineComment refinement={refinement({ comment: "HEIC too. Every iPhone photo is HEIC." })} mode="line" onDelete={noop} onEdit={noop} onRefine={noop} />
+        <p>FR-003 A new photo replaces the old one, and the old file is deleted within 24 hours.</p>
+        <InlineComment refinement={refinement({ id: "ref-2", comment: "Say when the old file goes away.", status: "applied" })} mode="line" onDelete={noop} />
+      </div>
+    );
+  },
 };

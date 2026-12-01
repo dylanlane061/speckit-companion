@@ -272,3 +272,30 @@ export const CompletedByCleanConverge: Story = {
         return <FooterActions initialSpecStatus="completed" />;
     },
 };
+
+// ── Spec Kitchen ───────────────────────────────────────────────────────────
+// Kitchen labels with the command they run underneath, and Stir in 2 notes for the pending comments.
+
+export const KitchenPlannedWithNotes: Story = {
+    name: 'Kitchen · planned, two notes to stir in',
+    parameters: { skin: 'kitchen' },
+    render: () => {
+        navState.value = mockNavState({ specStatus: 'planned', skin: 'kitchen' });
+        viewerState.value = baseViewerState('planned', 'plan', pauseFooter('Tasks'));
+        return <FooterWithRefine status="planned" />;
+    },
+};
+
+export const KitchenServed: Story = {
+    name: 'Kitchen · served',
+    parameters: { skin: 'kitchen' },
+    render: () => {
+        navState.value = mockNavState({ specStatus: 'completed', skin: 'kitchen' });
+        viewerState.value = baseViewerState('completed', 'implement', [
+            { id: 'converge', label: 'Converge', scope: 'spec', tooltip: 'Check the code against the spec' },
+            { id: 'archive', label: 'Archive', scope: 'spec', tooltip: 'Archive this spec' },
+            { id: 'reactivate', label: 'Reactivate', scope: 'spec', tooltip: 'Reactivate archived spec' },
+        ]);
+        return <FooterActions initialSpecStatus="completed" />;
+    },
+};
