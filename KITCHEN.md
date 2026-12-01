@@ -262,6 +262,7 @@ The skin is one setting, `speckit.viewer.skin` (`classic` or `kitchen`, default 
 | --- | --- |
 | Vocabulary and station pictures: one lookup per label, null for anything unknown so the plain label stays | `packages/viewer/src/core/kitchen.ts` |
 | Palette, type, layout and every animation, scoped to `.sk-viewer[data-skin='kitchen']` | `packages/viewer/styles/themes/kitchen.css`, imported after the VS Code theme in `apps/vscode/webview/styles/spec-viewer.css` |
+| Fonts: Bricolage Grotesque and Kalam as latin `.woff2` with their OFL licences, copied to `dist/styles/fonts` by `scripts/build-css.mjs` and shipped by the `.vscodeignore` `!dist/webview/**/*.woff2` rule | `packages/viewer/styles/fonts/` |
 | Station pictures (cold, lit, done) | `packages/viewer/src/view/components/KitchenArt.tsx` |
 | Rail stations, Overview label, rail heading | `StepTab.tsx`, `NavigationBar.tsx` in `packages/viewer/src/view/components/` |
 | Status badge and questions button | `SpecHeader.tsx` |

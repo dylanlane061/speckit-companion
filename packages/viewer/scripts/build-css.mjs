@@ -45,6 +45,9 @@ export function buildCss() {
     mkdirSync(join(out, 'themes'), { recursive: true });
     writeFileSync(join(out, 'viewer.css'), sheet.toString());
     for (const name of readdirSync(join(src, 'themes'))) copyFileSync(join(src, 'themes', name), join(out, 'themes', name));
+    // The kitchen theme's faces, with their licences, beside the themes that load them.
+    mkdirSync(join(out, 'fonts'), { recursive: true });
+    for (const name of readdirSync(join(src, 'fonts'))) copyFileSync(join(src, 'fonts', name), join(out, 'fonts', name));
     // Code colours for the bundled highlighter, unscoped like the CDN sheet the webview used to load.
     mkdirSync(join(out, 'highlight'), { recursive: true });
     copyFileSync(require.resolve('highlight.js/styles/github-dark.min.css'), join(out, 'highlight', 'github-dark.css'));

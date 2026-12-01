@@ -4,6 +4,32 @@
  * owns the palette, the type and the motion rules; change them together.
  */
 
+/* Bricolage Grotesque and Kalam, both SIL Open Font License 1.1 (fonts/OFL-*.txt), bundled so the webview loads them under its content policy. */
+@font-face {
+    font-family: 'Bricolage Grotesque';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('../fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations'),
+        url('../fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Kalam';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('../fonts/kalam-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Kalam';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url('../fonts/kalam-latin-700-normal.woff2') format('woff2');
+}
+
 .sk-viewer[data-skin='kitchen'] {
     --kitchen-wall: #dcebdf;
     --kitchen-grout: #eaf4ec;

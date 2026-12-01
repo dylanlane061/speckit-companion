@@ -49,6 +49,8 @@ dist/**
 !dist/webview/**/*.js
 !dist/webview/**/*.css
 !dist/webview/**/*.ttf
+!dist/webview/**/*.woff2
+!dist/webview/**/OFL-*.txt
 docs/**
 webpack.config.js
 *.log
