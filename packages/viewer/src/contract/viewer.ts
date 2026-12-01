@@ -516,6 +516,11 @@ export type ViewerToExtensionMessage =
     | {
           type: 'openReadme';
       }
+    // The Kitchen words toggle: switches the viewer between Spec Kitchen and classic.
+    | {
+          type: 'setSkin';
+          skin: 'classic' | 'kitchen';
+      }
     | {
           type: 'dismissInstallBanner';
           /** The banner that was closed, so the right dismissal flag is written even if the gap has since changed. */

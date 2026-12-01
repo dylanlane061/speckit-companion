@@ -314,6 +314,21 @@ describe('Bug report panel', () => {
             expect(writeSpecContext).not.toHaveBeenCalled();
         });
 
+        it('takes the Kitchen words switch, which changes the viewer and not the report', async () => {
+            await provider.show(path.join(CART, 'fix.md'), { bug: true });
+            const update = jest.fn().mockResolvedValue(undefined);
+            (vscode.workspace.getConfiguration as jest.Mock).mockReturnValue({
+                get: jest.fn((_key: string, fallback?: unknown) => fallback),
+                inspect: jest.fn(() => undefined),
+                update,
+            });
+
+            await lastPanel().__receive({ type: 'setSkin', skin: 'kitchen' });
+
+            expect(droppedMessages()).toHaveLength(0);
+            expect(update).toHaveBeenCalledWith('skin', 'kitchen', vscode.ConfigurationTarget.Global);
+        });
+
         it('drops every run and lifecycle action', async () => {
             await provider.show(path.join(CART, 'fix.md'), { bug: true });
             const panel = lastPanel();

@@ -594,3 +594,66 @@ body.sk-viewer[data-skin='kitchen'] {
 .vscode-high-contrast .sk-viewer[data-skin='kitchen'] {
     background-image: none !important;
 }
+
+/* ============================================
+   Kitchen words: the switch at the foot of the rail
+   ============================================ */
+
+.sk-viewer[data-skin='kitchen'] .kitchen-words {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #eef6f0;
+    border: 1px solid #b9d3bf;
+    border-radius: 12px;
+    color: var(--kitchen-ink);
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-words__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-words__label {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-words .kitchen-plain {
+    color: var(--kitchen-ink-2);
+    opacity: 1;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-words__switch {
+    flex: none;
+    position: relative;
+    width: 50px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: var(--kitchen-green);
+    cursor: pointer;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-words__switch:focus-visible {
+    outline: 3px solid var(--kitchen-flame);
+    outline-offset: 2px;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-words__knob {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+}

@@ -21,7 +21,7 @@ The kitchen adds flavor, never confusion. A kitchen word stays only if a develop
 - **Two-line labels.** The kitchen word on top, the plain term underneath in smaller type, everywhere a step, status or section name appears.
 - **Buttons name the real command.** The label is the kitchen action and the second line says what runs, such as "Plan the meal" over "Runs /plan".
 - **A "What's happening" card** explains the current state in plain language on every screen that has steps.
-- **A Kitchen words toggle** swaps every kitchen word back to the plain term. Screenshots for docs use plain words.
+- **A Kitchen words toggle** swaps every kitchen word back to the plain term. Screenshots for docs use plain words. Off is the classic viewer itself (`speckit.viewer.skin` set to `classic`), so plain words never need a second copy of the vocabulary. The switch sits at the foot of the rail in the kitchen, and the SpecKit: Toggle Kitchen Words command flips it from anywhere, classic included.
 - **Hover tells the truth.** Every themed label's tooltip gives the plain term.
 
 ## Vocabulary
@@ -70,6 +70,7 @@ Step buttons: Write the recipe (/specify), Plan the meal (/plan), Prep (/tasks),
 | Back on the stove: the check added N tasks. | Converge added N tasks |
 | The stove (spec rail), The line (bug and idea rail) | Pipeline, Reports, Stages |
 | N questions for the chef | N open questions |
+| Kitchen words (Off shows plain Spec Kit terms) | The skin switch at the foot of the rail |
 | What happened: Writing it up, Written up | Story |
 
 ### Statuses
@@ -268,6 +269,7 @@ The skin is one setting, `speckit.viewer.skin` (`classic` or `kitchen`, default 
 | Status badge and questions button | `SpecHeader.tsx` |
 | Section headings in a document (Ingredients over Requirements): a `data-kitchen` attribute set after render, drawn by CSS, so the heading text that comment anchors and the contents read stays plain | `packages/viewer/src/view/App.tsx` |
 | Footer buttons and context line | `apps/vscode/webview/src/spec-viewer/components/footer/CatalogFooter.tsx` (`Button` takes a `sublabel`) |
+| Kitchen words switch on the rail; the `setSkin` message; the Toggle Kitchen Words command | `NavigationBar.tsx`, `messageHandlers.ts`, `apps/vscode/src/features/spec-viewer/skinSetting.ts` (writes where the value is set now, so a workspace value is never shadowed) |
 | The setting, passed on every render and on change | `package.json`, `specViewerProvider.ts` (`readSkin`), `html/generator.ts` (`data-skin` on `<body>`), `extension.ts` |
 
 Rules for changing it:

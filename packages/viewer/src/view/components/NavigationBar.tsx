@@ -2,7 +2,7 @@ import type { SpecDocument } from '../../contract';
 import { navState, overviewAvailable, showingOverview, viewerMode, viewerState } from '../signals';
 import { StepTab } from './StepTab';
 import { onAction } from '../host';
-import { kitchenOverviewLabel, kitchenRailLabel } from '../../core/kitchen';
+import { KITCHEN_WORDS_TOGGLE, kitchenOverviewLabel, kitchenRailLabel } from '../../core/kitchen';
 
 
 const RAIL_LABELS = { spec: 'Pipeline', bug: 'Reports', idea: 'Stages' } as const;
@@ -214,6 +214,25 @@ export function NavigationBar() {
                     </ul>
                 </div>
             ))}
+            {kitchen && (
+                <div class="kitchen-words">
+                    <span class="kitchen-words__text">
+                        <span class="kitchen-words__label" id="kitchen-words-label">{KITCHEN_WORDS_TOGGLE.label}</span>
+                        <span class="kitchen-plain">{KITCHEN_WORDS_TOGGLE.hint}</span>
+                    </span>
+                    <button
+                        type="button"
+                        class="kitchen-words__switch"
+                        role="switch"
+                        aria-checked="true"
+                        aria-labelledby="kitchen-words-label"
+                        title="Show the plain Spec Kit terms"
+                        onClick={() => onAction({ type: 'setSkin', skin: 'classic' })}
+                    >
+                        <span class="kitchen-words__knob" aria-hidden="true" />
+                    </button>
+                </div>
+            )}
         </nav>
     );
 }

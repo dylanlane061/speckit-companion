@@ -284,6 +284,11 @@
         "icon": "$(debug-restart)"
       },
       {
+        "command": "speckit.viewer.toggleKitchenWords",
+        "title": "Toggle Kitchen Words",
+        "category": "SpecKit"
+      },
+      {
         "command": "speckit.specs.resume",
         "title": "Resume",
         "category": "SpecKit",

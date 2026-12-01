@@ -911,6 +911,19 @@ try {
             await kitchenOn();
             await take('kitchen-idea');
             await take('kitchen-sidebar', 'sidebar');
+            // The Kitchen words switch writes the setting, and the palette command brings the kitchen back.
+            await webview().locator('.kitchen-words [role="switch"]').click({ timeout: 15000 }).catch(error => {
+                throw new Error(`no Kitchen words switch to click: ${String(error.message).split('\n')[0]}`);
+            });
+            await webview().locator('.sk-viewer[data-skin="classic"]').first().waitFor({ timeout: 15000 }).catch(() => {
+                throw new Error(`the switch did not turn the kitchen off; settings read ${JSON.parse(readFileSync(settings, 'utf8'))['speckit.viewer.skin']}`);
+            });
+            if (await webview().locator('.kitchen-words').count()) throw new Error('the classic viewer still shows the Kitchen words switch');
+            await command('SpecKit: Toggle Kitchen Words');
+            await kitchenOn().catch(() => {
+                throw new Error(`the Toggle Kitchen Words command did not bring the kitchen back; settings read ${JSON.parse(readFileSync(settings, 'utf8'))['speckit.viewer.skin']}`);
+            });
+            shots.push('switch and command both flip the skin');
         } finally {
             writeFileSync(settings, before);
             await page.waitForTimeout(1000);

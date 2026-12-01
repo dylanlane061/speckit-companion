@@ -58,6 +58,7 @@ import {
   removeComment as removeCommentFromCtx,
 } from "./reviewComments";
 import type { CoreDocumentType } from "./types";
+import { writeSkin } from "./skinSetting";
 import { isFeatureSpecFile } from "../specs/featureSpecPath";
 import { isSpecDocument } from "./utils";
 import { REPORT_SETS, readReportPanel } from "./reportPanels";
@@ -178,6 +179,9 @@ function buildHandlerMap(): DispatcherMap<ViewerToExtensionMessage, [string, Mes
     resumeRun: async (_msg, dir, _deps) => {
       await vscode.commands.executeCommand('speckit.specs.resume', { specPath: toWorkspaceRelativeSpecPath(dir) });
     },
+    setSkin: async (msg) => {
+      await writeSkin(msg.skin);
+    },
     setStatus: async (_msg, dir, _deps) => {
       await vscode.commands.executeCommand('speckit.specs.setStatus', { specPath: toWorkspaceRelativeSpecPath(dir) });
     },
@@ -230,6 +234,8 @@ const BUG_PANEL_MESSAGES: ReadonlySet<ViewerToExtensionMessage["type"]> = new Se
   "openFile",
   "editSource",
   "webviewError",
+  // The skin is a viewer preference, not a change to the report, so a read-only panel still takes it.
+  "setSkin",
   "reportAction",
   "reportAnswer",
 ]);

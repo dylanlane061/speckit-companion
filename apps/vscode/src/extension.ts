@@ -19,6 +19,7 @@ import { registerPipelineBuildCommands, rebuildIfLost } from './features/specs/p
 import { registerPipelineBuilderCommands } from './features/pipeline-builder/builderPanel';
 import { registerSpecEditorCommands } from './features/spec-editor';
 import { registerSpecViewerCommands, isSpecDocument } from './features/spec-viewer';
+import { toggleKitchenWords } from './features/spec-viewer/skinSetting';
 import { validateWorkflowsOnActivation, registerWorkflowConfigChangeListener } from './features/workflows';
 
 // SpecKit CLI integration
@@ -276,6 +277,10 @@ export async function activate(context: vscode.ExtensionContext) {
         specExplorer.refresh();
         void specViewer.refreshOpenPanels();
     }));
+
+    context.subscriptions.push(
+        vscode.commands.registerCommand('speckit.viewer.toggleKitchenWords', () => toggleKitchenWords()),
+    );
 
     // Switching the viewer skin re-dresses open panels without reopening them.
     context.subscriptions.push(

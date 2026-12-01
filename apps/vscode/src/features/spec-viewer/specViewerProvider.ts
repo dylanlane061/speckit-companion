@@ -58,7 +58,8 @@ import type { CustomCommandConfig } from "../../core/types/config";
 import { deriveChangeRoot } from "../../core/specDirectoryResolver";
 import { resolveSpecDisplayName } from "../../core/utils/specDisplayName";
 import { specTitleOf } from "speckit-viewer/core/specTitle";
-import { normalizeSkin, type Skin } from "speckit-viewer/core/kitchen";
+import type { Skin } from "speckit-viewer/core/kitchen";
+import { readSkin } from "./skinSetting";
 import { readSpecContext, SPEC_CONTEXT_FILENAME, SpecContextParseError } from "../specs/specContextReader";
 import { writeSpecContext } from "../specs/specContextWriter";
 import { synthesizeCustomProgress, stepHasOutput } from "../specs/customWorkflowProgress";
@@ -196,9 +197,7 @@ export class SpecViewerProvider {
 
   /** Read `speckit.viewer.skin`: the viewer's look and wording. Anything unknown is classic. */
   private readSkin(): Skin {
-    return normalizeSkin(
-      vscode.workspace.getConfiguration('speckit.viewer').get<unknown>('skin', 'classic'),
-    );
+    return readSkin();
   }
 
   /** The banner the Activity panel shows: install, update, or none. Installed, current projects get none. */

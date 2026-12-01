@@ -181,3 +181,6 @@ export function kitchenSectionLabel(heading: string): string | null {
     const text = heading.replace(/^[\d.\s]+/, '').trim();
     return SECTION_WORDS.find(([pattern]) => pattern.test(text))?.[1] ?? null;
 }
+
+/** The switch at the foot of the rail that swaps kitchen words for the plain viewer. */
+export const KITCHEN_WORDS_TOGGLE = { label: 'Kitchen words', hint: 'Off shows plain Spec Kit terms' } as const;
