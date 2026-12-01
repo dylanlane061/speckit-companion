@@ -107,6 +107,10 @@ const STORIES = [
         out: 'kitchen-how-it-turned-out.png',
     },
     {
+        story: 'scenes-teamboard-run--k-4-kitchen-at-night',
+        out: 'kitchen-at-night.png',
+    },
+    {
         story: 'vs-code-extension-sidebar--b-4-full-sidebar',
         out: 'specs-sidebar.png',
     },

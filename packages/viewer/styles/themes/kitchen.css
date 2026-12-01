@@ -54,6 +54,16 @@
     --kitchen-burnt: #c0392b;
     --kitchen-on-iron: #f7f3ea;
     --kitchen-on-iron-2: #bdb6ac;
+    --kitchen-on-cream: #2b2926;
+    --kitchen-line: #b9d3bf;
+    --kitchen-soft: #eef6f0;
+    --kitchen-soft-hover: #e3f0e6;
+    --kitchen-note: #fff4c9;
+    --kitchen-note-edge: #e6d7a1;
+    --kitchen-note-ink: #6b4a00;
+    --kitchen-stale: #fff4d6;
+    --kitchen-on-done-2: #e7f5eb;
+    --kitchen-shadow: rgb(43 41 38 / 12%);
     --kitchen-font: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
     --kitchen-hand-font: 'Kalam', 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive;
 
@@ -140,6 +150,81 @@
     font-family: var(--kitchen-font);
 }
 
+/* Kitchen at night: the same kitchen for dark and high-contrast VS Code themes. Every pairing meets WCAG AA. */
+.vscode-dark.sk-viewer[data-skin='kitchen'],
+.vscode-dark .sk-viewer[data-skin='kitchen'],
+.vscode-high-contrast.sk-viewer[data-skin='kitchen'],
+.vscode-high-contrast .sk-viewer[data-skin='kitchen'] {
+    --kitchen-wall: #17211b;
+    --kitchen-grout: #1f2c24;
+    --kitchen-paper: #1e2420;
+    --kitchen-iron: #0f0e0d;
+    --kitchen-iron-lit: #24221f;
+    --kitchen-iron-edge: #34312d;
+    --kitchen-ink: #eee8de;
+    --kitchen-ink-2: #b7c2b9;
+    --kitchen-green: #8fd1a3;
+    --kitchen-rule: #2a3640;
+    --kitchen-hand: #a9c4f5;
+    --kitchen-flame: #ff8a4c;
+    --kitchen-line: #3b5444;
+    --kitchen-soft: #223029;
+    --kitchen-soft-hover: #2a3a31;
+    --kitchen-note: #3a3320;
+    --kitchen-note-edge: #5a4e2c;
+    --kitchen-note-ink: #f4d35e;
+    --kitchen-stale: #3a3320;
+    --kitchen-shadow: rgb(0 0 0 / 35%);
+
+    --sk-bg-primary: var(--kitchen-wall);
+    --sk-bg-secondary: var(--kitchen-paper);
+    --sk-bg-elevated: #26302a;
+    --sk-bg-hover: var(--kitchen-soft-hover);
+    --sk-bg-inset: #151c18;
+    --sk-text-primary: var(--kitchen-ink);
+    --sk-text-body: #dcd6cc;
+    --sk-text-secondary: var(--kitchen-ink-2);
+    --sk-text-muted: #aab5ac;
+    --sk-text-label: #aab5ac;
+    --sk-accent: var(--kitchen-green);
+    --sk-accent-ink: #10251a;
+    --sk-accent-hover: #b3e3c2;
+    --sk-accent-subtle: #22392b;
+    --sk-blue: var(--kitchen-hand);
+    --sk-blue-subtle: #1f2a3a;
+    --sk-success: #7fd49c;
+    --sk-success-subtle: #1d3325;
+    --sk-warning: #f4c95e;
+    --sk-warning-subtle: #3a3320;
+    --sk-error: #ff8a80;
+    --sk-error-subtle: #3b1f1c;
+    --sk-review: #b69cf2;
+    --sk-review-ink: #c9b5f7;
+    --sk-purple: #b69cf2;
+    --sk-border: var(--kitchen-line);
+    --sk-border-hover: #567a62;
+    --sk-header-title: var(--kitchen-ink);
+    --sk-header-section: var(--kitchen-ink);
+    --sk-header-subsection: var(--kitchen-ink);
+    --sk-bg-code: #0f0e0d;
+    --sk-bg-code-header: #24221f;
+    --sk-border-checkbox: #567a62;
+    --sk-bg-checkbox: #151c18;
+    --sk-shadow-sm: 0 1px 0 #0b100d, 0 4px 10px rgb(0 0 0 / 30%);
+    --sk-shadow-lg: 0 14px 30px rgb(0 0 0 / 40%);
+    --sk-button-secondary-fg: var(--kitchen-ink);
+    --sk-button-secondary-bg: var(--kitchen-paper);
+    --sk-button-secondary-hover: var(--kitchen-soft);
+    --sk-fam-story: #9fb0ff;
+    --sk-fam-req: var(--kitchen-green);
+    --sk-fam-decision: #e59be0;
+    --sk-fam-task: #a9b8cc;
+    --sk-fam-data: #f0b37a;
+    --sk-fam-guard: #cfd47a;
+    --sk-id-fr-subtle: #22392b;
+    --sk-id-sc-subtle: #151c18;
+}
+
 /* The tiled wall. The host's inline background is the editor colour, so this one has to win. */
 .sk-viewer[data-skin='kitchen'],
 body.sk-viewer[data-skin='kitchen'] {
@@ -155,7 +240,7 @@ body.sk-viewer[data-skin='kitchen'] {
     background: var(--kitchen-paper);
     border-top: 10px solid var(--kitchen-iron);
     border-radius: 6px;
-    box-shadow: 0 1px 0 #b9d3bf, 0 12px 28px rgb(43 41 38 / 12%);
+    box-shadow: 0 1px 0 var(--kitchen-line), 0 12px 28px var(--kitchen-shadow);
     padding: 22px 36px 36px;
 }
 
@@ -336,8 +421,8 @@ body.sk-viewer[data-skin='kitchen'] {
 }
 
 .sk-viewer[data-skin='kitchen'] .rail-overview {
-    background: #eef6f0;
-    border: 1px solid #b9d3bf;
+    background: var(--kitchen-soft);
+    border: 1px solid var(--kitchen-line);
     border-radius: 12px;
     color: var(--kitchen-ink);
     font-weight: 700;
@@ -525,7 +610,7 @@ body.sk-viewer[data-skin='kitchen'] {
 
 .sk-viewer[data-skin='kitchen'] .actions button.primary {
     background: var(--kitchen-on-iron);
-    color: var(--kitchen-ink);
+    color: var(--kitchen-on-cream);
     border-color: var(--kitchen-on-iron);
 }
 
@@ -610,8 +695,8 @@ body.sk-viewer[data-skin='kitchen'] {
     gap: 12px;
     margin-top: 12px;
     padding: 12px 14px;
-    background: #eef6f0;
-    border: 1px solid #b9d3bf;
+    background: var(--kitchen-soft);
+    border: 1px solid var(--kitchen-line);
     border-radius: 12px;
     color: var(--kitchen-ink);
 }
@@ -770,13 +855,13 @@ body.sk-viewer[data-skin='kitchen'] {
 }
 
 .sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-clean { background: #2e6e44; }
-.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-clean .kitchen-plain { color: #e7f5eb; }
+.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-clean .kitchen-plain { color: var(--kitchen-on-done-2); }
 .sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-gaps { background: var(--kitchen-butter); }
 
 .sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-gaps .dossier-timing__name,
 .sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-gaps .dossier-timing__duration,
 .sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-gaps .kitchen-plain {
-    color: var(--kitchen-ink);
+    color: var(--kitchen-on-cream);
 }
 
 /* Size of the job: Snack, Supper or Holiday feast, the picked one in cast iron. */
@@ -788,7 +873,7 @@ body.sk-viewer[data-skin='kitchen'] {
     margin: 4px 0 8px;
     padding: 4px;
     list-style: none;
-    border: 1px solid #b9d3bf;
+    border: 1px solid var(--kitchen-line);
     border-radius: 12px;
     background: var(--kitchen-paper);
 }
@@ -817,7 +902,7 @@ body.sk-viewer[data-skin='kitchen'] {
 .sk-viewer[data-skin='kitchen'] .dossier-decision,
 .sk-viewer[data-skin='kitchen'] .dossier-coverage {
     background: var(--kitchen-paper);
-    border: 1px solid #b9d3bf;
+    border: 1px solid var(--kitchen-line);
     border-radius: 12px;
 }
 
@@ -840,11 +925,11 @@ body.sk-viewer[data-skin='kitchen'] {
 }
 
 .sk-viewer[data-skin='kitchen'] .dossier-evidence__row--stale {
-    background: #fff4d6;
+    background: var(--kitchen-stale);
 }
 
 .sk-viewer[data-skin='kitchen'] .dossier-evidence__stale {
-    color: #6b4a00;
+    color: var(--kitchen-note-ink);
     text-transform: none;
     letter-spacing: 0;
 }
@@ -856,14 +941,14 @@ body.sk-viewer[data-skin='kitchen'] {
 .sk-viewer[data-skin='kitchen'] .inline-comment {
     border-left: none;
     border-radius: 4px;
-    background: #fff4c9;
-    box-shadow: 0 1px 0 #e6d7a1, 0 4px 10px rgb(43 41 38 / 10%);
+    background: var(--kitchen-note);
+    box-shadow: 0 1px 0 var(--kitchen-note-edge), 0 4px 10px var(--kitchen-shadow);
     font-size: 13px;
 }
 
 .sk-viewer[data-skin='kitchen'] .inline-comment--applied {
     background: var(--kitchen-paper);
-    box-shadow: 0 0 0 1px #b9d3bf;
+    box-shadow: 0 0 0 1px var(--kitchen-line);
 }
 
 .sk-viewer[data-skin='kitchen'] .inline-comment .comment-text,
@@ -888,7 +973,7 @@ body.sk-viewer[data-skin='kitchen'] {
     display: inline-flex;
     align-items: baseline;
     gap: 6px;
-    color: #6b4a00;
+    color: var(--kitchen-note-ink);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0;

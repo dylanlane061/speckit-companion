@@ -673,3 +673,10 @@ export const K3KitchenHowItTurnedOut: Story = {
         </CaptureFrame>
     ),
 };
+
+export const K4KitchenAtNight: Story = {
+    name: 'K4 · Kitchen at night, the ingredients',
+    parameters: { skin: 'kitchen' },
+    globals: { vscodeTheme: 'monokai-black' },
+    render: K1KitchenIngredients.render,
+};

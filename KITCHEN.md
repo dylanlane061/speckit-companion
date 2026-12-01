@@ -208,6 +208,10 @@ A vintage Southern kitchen, not a cozy cliché: jadeite milk glass, cast iron, b
 | Burnt, error | #C0392B |
 | Gas flame | #5B8DEF |
 
+### Kitchen at night
+
+Dark and high-contrast VS Code themes get the same kitchen after dark, keyed off the webview's `vscode-dark` or `vscode-high-contrast` body class: wall #17211B with grout #1F2C24, card paper #1E2420, cast iron #0F0E0D, ink #EEE8DE, secondary ink #B7C2B9, green #8FD1A3, handwriting #A9C4F5, margin-note paper #3A3320 with butter ink. Text on the cream primary button and the butter converge tile stays #2B2926 in both. Every pairing was checked at WCAG AA.
+
 Green, yellow and red mean status and nothing else. Flame orange means running. Secondary ink is for metadata only, and every pairing meets WCAG AA.
 
 ### Type
