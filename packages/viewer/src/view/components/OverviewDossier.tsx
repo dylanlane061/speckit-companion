@@ -5,6 +5,43 @@ import { coverageState, isTraced } from '../../core/coverageState';
 import { STEP_NAMES } from '../../contract/specContext';
 import { safeUrl } from '../../core/markdown/inline';
 import { onAction } from '../host';
+import { navState } from '../signals';
+import { KITCHEN_SIZES, kitchenConvergeWord, kitchenOverviewWord, kitchenStepLabel } from '../../core/kitchen';
+
+const inKitchen = () => navState.value?.skin === 'kitchen';
+
+/** In the kitchen, the kitchen word with the plain one beside it; classic keeps the plain text alone. */
+function Words({ plain }: { plain: string }) {
+    const word = inKitchen() ? kitchenOverviewWord(plain) : null;
+    return word ? <>{word}<span class="kitchen-plain">{plain}</span></> : <>{plain}</>;
+}
+
+function PhaseName({ phase }: { phase: string }) {
+    const word = inKitchen() ? kitchenStepLabel(phase) : null;
+    return (
+        <span class="dossier-timing__name">
+            {word ?? capitalize(phase)}
+            {word && <span class="kitchen-plain">{capitalize(phase)}</span>}
+        </span>
+    );
+}
+
+/** The job size as the three kitchen sizes with the picked one marked; the plain line stays beneath. */
+function KitchenSize({ c }: { c: NonNullable<ViewerState['classification']> }) {
+    return (
+        <div class="kitchen-size">
+            <ul class="kitchen-size__options" aria-hidden="true">
+                {KITCHEN_SIZES.map(size => (
+                    <li key={size.verdict} class={size.verdict === c.verdict ? 'is-picked' : undefined}>
+                        {size.kitchen}
+                        <span class="kitchen-plain">{size.plain}</span>
+                    </li>
+                ))}
+            </ul>
+            <p>{sizingLine(c)}</p>
+        </div>
+    );
+}
 
 
 /**
@@ -54,7 +91,7 @@ export function OverviewTiming({ state }: { state: ViewerState }) {
     return (
         <section class="dossier-timing" aria-label="Run timing overview">
             <div class="dossier-timing__head">
-                <span class="dossier-kicker">Run overview</span>
+                <span class="dossier-kicker"><Words plain="Run overview" /></span>
                 {summary && <strong>{summary}</strong>}
             </div>
             <div class="dossier-timing__phases" role="list">
@@ -71,7 +108,14 @@ export function OverviewTiming({ state }: { state: ViewerState }) {
                                 {index > 0 && <span class="dossier-timing__connector" aria-hidden="true" />}
                                 <span class="dossier-timing__pill">
                                     <LoopIcon />
-                                    <span class="dossier-timing__name">Converge</span>
+                                    {inKitchen() ? (
+                                        <span class="dossier-timing__name">
+                                            {kitchenConvergeWord(pill.tone)}
+                                            <span class="kitchen-plain">Converge</span>
+                                        </span>
+                                    ) : (
+                                        <span class="dossier-timing__name">Converge</span>
+                                    )}
                                     <span class="dossier-timing__duration">{pill.label}</span>
                                 </span>
                             </div>
@@ -91,7 +135,7 @@ export function OverviewTiming({ state }: { state: ViewerState }) {
                         >
                             {index > 0 && <span class="dossier-timing__connector" aria-hidden="true" />}
                             <span class="dossier-timing__dot" aria-hidden="true" />
-                            <span class="dossier-timing__name">{capitalize(phase)}</span>
+                            <PhaseName phase={phase} />
                             {folded && (
                                 <span class="dossier-timing__duration dossier-timing__duration--folded">
                                     {anchor ? `folded into ${capitalize(anchor)}` : 'folded'}
@@ -260,7 +304,7 @@ function SectionHead({ kicker, title, count, tone }: {
     return (
         <header class="dossier-section__head">
             <div>
-                <p class="dossier-kicker">{kicker}</p>
+                <p class="dossier-kicker"><Words plain={kicker} /></p>
                 <h2 class="dossier-section__title">{title}</h2>
             </div>
             {count && (
@@ -346,7 +390,7 @@ export function IntentSection({ state }: { state: ViewerState }) {
                             {classification && (
                                 <>
                                     <span class="dossier-meta-label">Size</span>
-                                    <p>{sizingLine(classification)}</p>
+                                    {inKitchen() ? <KitchenSize c={classification} /> : <p>{sizingLine(classification)}</p>}
                                 </>
                             )}
                         </div>
@@ -374,7 +418,7 @@ export function ExpectationsSection({ state }: { state: ViewerState }) {
             <div class="dossier-fence-grid">
                 {constraints.length > 0 && (
                     <div class="dossier-fence dossier-fence--scope">
-                        <h3>Must stay true</h3>
+                        <h3><Words plain="Must stay true" /></h3>
                         <ul>
                             {constraints.map(item => <li key={item}>{item}</li>)}
                         </ul>
@@ -382,7 +426,7 @@ export function ExpectationsSection({ state }: { state: ViewerState }) {
                 )}
                 {outOfScope.length > 0 && (
                     <div class="dossier-fence dossier-fence--out">
-                        <h3>Deliberately out of scope</h3>
+                        <h3><Words plain="Deliberately out of scope" /></h3>
                         <ul>
                             {outOfScope.map(item => <li key={item}>{item}</li>)}
                         </ul>
@@ -405,9 +449,13 @@ export function VerifiedSection({ state }: { state: ViewerState }) {
     const reported = items.filter(v => v.source !== 'derived');
     const failed = checked.filter(v => v.exitCode !== undefined && v.exitCode !== 0).length;
     const stale = checked.some(v => (v.changedSince ?? 0) > 0);
-    const count = reported.length === 0
-        ? `${checked.length} checked`
-        : `${checked.length} checked · ${reported.length} reported`;
+    const count = inKitchen()
+        ? reported.length === 0
+            ? `${checked.length} taste-tested`
+            : `${checked.length} taste-tested · ${reported.length} took their word for it`
+        : reported.length === 0
+            ? `${checked.length} checked`
+            : `${checked.length} checked · ${reported.length} reported`;
     const raisedBy = risk?.raised && (risk.raised.by === 'ai' || risk.raised.by === 'agent' ? 'the agent' : risk.raised.by);
     const depth = risk && (risk.raised
         ? `Review depth: ${risk.tier} · raised by ${raisedBy}: "${risk.raised.reason}"`
@@ -432,7 +480,7 @@ export function VerifiedSection({ state }: { state: ViewerState }) {
             {reported.length > 0 && (
                 <>
                     {checked.length > 0 && (
-                        <p class="dossier-evidence__label">Reported — the run's own account</p>
+                        <p class="dossier-evidence__label"><Words plain="Reported — the run's own account" /></p>
                     )}
                     <EvidenceRows items={reported} />
                 </>
@@ -471,7 +519,7 @@ function EvidenceRows({ items }: { items: ViewerVerification[] }) {
                         <div class="dossier-evidence__body">
                             <h3>
                                 {v.what}
-                                {isStale && <span class="dossier-evidence__stale">OUT OF DATE</span>}
+                                {isStale && <span class="dossier-evidence__stale"><Words plain="OUT OF DATE" /></span>}
                             </h3>
                             {v.result && <p>{v.result}</p>}
                             {hasWarnings && (
@@ -632,7 +680,7 @@ export function CoverageSection({ state }: { state: ViewerState }) {
                 tone={rows.every(r => coverageState(r) === 'tested') ? 'good' : 'warn'}
             />
             <div class="dossier-coverage__head" aria-hidden="true">
-                <span>Requirement</span><span>Delivery</span><span>Evidence</span>
+                <span><Words plain="Requirement" /></span><span><Words plain="Delivery" /></span><span>Evidence</span>
             </div>
             <div class="dossier-coverage">
                 {ordered.slice(0, COVERAGE_SHOWN).map(row => <CoverageRow key={row.req} row={row} />)}

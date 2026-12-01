@@ -184,3 +184,34 @@ export function kitchenSectionLabel(heading: string): string | null {
 
 /** The switch at the foot of the rail that swaps kitchen words for the plain viewer. */
 export const KITCHEN_WORDS_TOGGLE = { label: 'Kitchen words', hint: 'Off shows plain Spec Kit terms' } as const;
+
+const OVERVIEW_WORDS: Record<string, string> = {
+    'Run overview': 'Cook times',
+    Expectations: 'Kitchen boundaries',
+    'Must stay true': 'Leave it be',
+    'Deliberately out of scope': 'Not on the menu',
+    Verified: 'Taste-tested',
+    Decisions: "Cook's calls",
+    Coverage: 'Every ingredient accounted for',
+    Requirement: 'Ingredient',
+    Delivery: 'Prep list',
+    'OUT OF DATE': 'Gone cold',
+    "Reported — the run's own account": 'Took their word for it',
+};
+
+/** The kitchen name for an Overview heading or label, by its plain wording; null keeps the plain one. */
+export function kitchenOverviewWord(plain: string): string | null {
+    return OVERVIEW_WORDS[plain] ?? null;
+}
+
+/** The three job sizes, smallest first, as the kitchen names them. */
+export const KITCHEN_SIZES: ReadonlyArray<{ verdict: 'simple' | 'normal' | 'oversized'; kitchen: string; plain: string }> = [
+    { verdict: 'simple', kitchen: 'Snack', plain: 'Simple' },
+    { verdict: 'normal', kitchen: 'Supper', plain: 'Normal' },
+    { verdict: 'oversized', kitchen: 'Holiday feast', plain: 'Oversized' },
+];
+
+/** The converge result in the cook times: clean matches the recipe, gaps put it back on the stove. */
+export function kitchenConvergeWord(tone: 'gaps' | 'clean'): string {
+    return tone === 'clean' ? 'Matches the recipe' : 'Back on the stove';
+}

@@ -326,7 +326,7 @@ body.sk-viewer[data-skin='kitchen'] {
 }
 
 .sk-viewer[data-skin='kitchen'] .step-tab-group .step-substeps {
-    padding-left: 66px;
+    padding-left: 52px;
 }
 
 .sk-viewer[data-skin='kitchen'] .step-tab-group .step-child:hover,
@@ -656,4 +656,191 @@ body.sk-viewer[data-skin='kitchen'] {
     border-radius: 50%;
     background: #ffffff;
     box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+}
+
+/* ============================================
+   The Overview: how it's going, how it turned out
+   ============================================ */
+
+.sk-viewer[data-skin='kitchen'] .dossier-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    color: var(--kitchen-ink);
+    font-family: var(--kitchen-font);
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-kicker .kitchen-plain {
+    display: inline;
+    color: var(--kitchen-ink-2);
+    font-size: 12px;
+    opacity: 1;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-section__title {
+    color: var(--kitchen-ink-2);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Cook times: a cast-iron panel with one tile per step. */
+.sk-viewer[data-skin='kitchen'] .dossier-timing {
+    padding: 18px 20px 20px;
+    border: none;
+    border-radius: 16px;
+    background: var(--kitchen-iron);
+    color: var(--kitchen-on-iron);
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__head .dossier-kicker,
+.sk-viewer[data-skin='kitchen'] .dossier-timing__head strong {
+    color: var(--kitchen-on-iron);
+    font-family: var(--kitchen-font);
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__head .dossier-kicker { font-size: 17px; }
+.sk-viewer[data-skin='kitchen'] .dossier-timing__head strong { font-size: 13px; }
+.sk-viewer[data-skin='kitchen'] .dossier-timing__head .kitchen-plain { color: var(--kitchen-on-iron-2); }
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__phases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__phase {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--kitchen-iron-lit);
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__connector,
+.sk-viewer[data-skin='kitchen'] .dossier-timing__dot,
+.sk-viewer[data-skin='kitchen'] .dossier-timing__pill svg {
+    display: none;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__name {
+    display: flex;
+    flex-direction: column;
+    color: var(--kitchen-on-iron);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__name .kitchen-plain { color: var(--kitchen-on-iron-2); }
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__duration {
+    color: var(--kitchen-on-iron);
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__duration--folded {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--kitchen-on-iron-2);
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__phase.is-in-flight {
+    box-shadow: inset 0 0 0 2px var(--kitchen-flame);
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__converge .dossier-timing__pill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-clean { background: var(--kitchen-done); }
+.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-clean .kitchen-plain { color: #e7f5eb; }
+.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-gaps { background: var(--kitchen-butter); }
+
+.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-gaps .dossier-timing__name,
+.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-gaps .dossier-timing__duration,
+.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-gaps .kitchen-plain {
+    color: var(--kitchen-ink);
+}
+
+/* Size of the job: Snack, Supper or Holiday feast, the picked one in cast iron. */
+.sk-viewer[data-skin='kitchen'] .kitchen-size__options {
+    display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 4px;
+    margin: 4px 0 8px;
+    padding: 4px;
+    list-style: none;
+    border: 1px solid #b9d3bf;
+    border-radius: 12px;
+    background: var(--kitchen-paper);
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-size__options li {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--kitchen-ink-2);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-size__options li.is-picked {
+    background: var(--kitchen-iron);
+    color: var(--kitchen-on-iron);
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-size__options li.is-picked .kitchen-plain { color: var(--kitchen-on-iron-2); }
+
+/* Boundaries, checks, calls and ingredients sit on paper cards. */
+.sk-viewer[data-skin='kitchen'] .dossier-fence,
+.sk-viewer[data-skin='kitchen'] .dossier-evidence,
+.sk-viewer[data-skin='kitchen'] .dossier-decision,
+.sk-viewer[data-skin='kitchen'] .dossier-coverage {
+    background: var(--kitchen-paper);
+    border: 1px solid #b9d3bf;
+    border-radius: 12px;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-fence h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 6px;
+    font-family: var(--kitchen-font);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-fence h3 .kitchen-plain,
+.sk-viewer[data-skin='kitchen'] .dossier-evidence__label .kitchen-plain,
+.sk-viewer[data-skin='kitchen'] .dossier-coverage__head .kitchen-plain,
+.sk-viewer[data-skin='kitchen'] .dossier-evidence__stale .kitchen-plain {
+    display: inline;
+    margin-left: 6px;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-evidence__row--stale {
+    background: #fff4d6;
+}
+
+.sk-viewer[data-skin='kitchen'] .dossier-evidence__stale {
+    color: #6b4a00;
+    text-transform: none;
+    letter-spacing: 0;
 }

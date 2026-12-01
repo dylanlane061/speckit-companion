@@ -903,6 +903,12 @@ try {
             if (await overview.isVisible().catch(() => false)) {
                 await overview.click();
                 await take('kitchen-overview');
+                for (const [region, name] of [['Expectations', 'boundaries'], ['Verified', 'verified'], ['Decisions', 'decisions'], ['Coverage', 'coverage']]) {
+                    const section = webview().locator(`.dossier-section[aria-label="${region}"]`).first();
+                    if (!(await section.count())) continue;
+                    await scrollTo(section, 'start', 24);
+                    await take(`kitchen-overview-${name}`);
+                }
             }
             await openRow('Bugs', null, 'cartTotal skips the first cart item');
             await kitchenOn();

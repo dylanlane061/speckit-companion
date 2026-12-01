@@ -267,6 +267,7 @@ The skin is one setting, `speckit.viewer.skin` (`classic` or `kitchen`, default 
 | Station pictures (cold, lit, done) | `packages/viewer/src/view/components/KitchenArt.tsx` |
 | Rail stations, Overview label, rail heading | `StepTab.tsx`, `NavigationBar.tsx` in `packages/viewer/src/view/components/` |
 | Status badge and questions button | `SpecHeader.tsx` |
+| Overview: Cook times panel, Snack/Supper/Holiday feast sizing, Kitchen boundaries, Taste-tested, Cook's calls, Every ingredient accounted for (`kitchenOverviewWord` by the plain label) | `OverviewDossier.tsx` |
 | Section headings in a document (Ingredients over Requirements): a `data-kitchen` attribute set after render, drawn by CSS, so the heading text that comment anchors and the contents read stays plain | `packages/viewer/src/view/App.tsx` |
 | Footer buttons and context line | `apps/vscode/webview/src/spec-viewer/components/footer/CatalogFooter.tsx` (`Button` takes a `sublabel`) |
 | Kitchen words switch on the rail; the `setSkin` message; the Toggle Kitchen Words command | `NavigationBar.tsx`, `messageHandlers.ts`, `apps/vscode/src/features/spec-viewer/skinSetting.ts` (writes where the value is set now, so a workspace value is never shadowed) |
