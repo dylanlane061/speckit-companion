@@ -1,6 +1,8 @@
 import { useRef, useEffect, useState } from 'preact/hooks';
 import type { LineType } from '../types';
 import { getContextActions } from '../editor/lineActions';
+import { navState } from '../signals';
+import { KITCHEN_NOTES } from 'speckit-viewer/core/kitchen';
 
 export type EditorMode = 'line' | 'row' | 'answer';
 
@@ -45,6 +47,7 @@ export function InlineEditor(props: InlineEditorProps) {
     };
 
     const editing = initialValue !== undefined;
+    const kitchen = navState.value?.skin === 'kitchen' && mode !== 'answer';
     const contextActions = mode === 'line' && !editing ? getContextActions(lineType) : [];
 
     const card = (
@@ -61,7 +64,9 @@ export function InlineEditor(props: InlineEditorProps) {
                     )
                 ) : (
                     <span class="editor-header-target">
-                        {editing ? `Editing comment on line ${lineNum}` : `Commenting on line ${lineNum}`}
+                        {kitchen && !editing
+                            ? `${KITCHEN_NOTES.jot} on line ${lineNum}`
+                            : editing ? `Editing comment on line ${lineNum}` : `Commenting on line ${lineNum}`}
                     </span>
                 )}
             </div>
@@ -91,7 +96,7 @@ export function InlineEditor(props: InlineEditorProps) {
                 </div>
                 <div class="editor-buttons">
                     <button class="editor-cancel" onClick={onCancel}>Cancel</button>
-                    <button class="editor-add" onClick={submitDraft}>{submitLabel ?? 'Add Comment'}</button>
+                    <button class="editor-add" onClick={submitDraft}>{submitLabel ?? (kitchen ? KITCHEN_NOTES.jot : 'Add Comment')}</button>
                 </div>
             </div>
         </div>

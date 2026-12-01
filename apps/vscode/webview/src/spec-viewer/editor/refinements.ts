@@ -10,6 +10,7 @@ import { detectLineType } from './lineActions';
 import { currentDoc } from './currentDoc';
 import { closeInlineEditor, openInlineEditor } from './editorHost';
 import { isReadOnly } from './readOnly';
+import { kitchenStirLabel } from 'speckit-viewer/core/kitchen';
 import { markStruckRows } from './callsStrike';
 import { InlineComment } from '../components/InlineComment';
 import { InlineEditor } from '../components/InlineEditor';
@@ -232,6 +233,14 @@ export function updateRefineButton(): void {
     if (btn) {
         btn.style.display = count > 0 ? 'inline-flex' : 'none';
         btn.textContent = count > 0 ? `✨ Refine (${count})` : '';
+        // The kitchen names it Stir in N notes, with the command it runs underneath like every footer button.
+        if (count > 0 && navState.value?.skin === 'kitchen') {
+            btn.textContent = kitchenStirLabel(count);
+            const plain = document.createElement('span');
+            plain.className = 'kitchen-plain';
+            plain.textContent = `Refine (${count})`;
+            btn.appendChild(plain);
+        }
     }
 }
 

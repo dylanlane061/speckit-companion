@@ -102,6 +102,7 @@ Sidebar groups: On the stove (Active), On the table (Completed), In the freezer 
 | Not stirred in yet | Pending comment |
 | Stirred in | Applied comment |
 | Stir in N notes | Refine (N) |
+| Stir in (on one note) | Refine |
 | Answer them | Clarify |
 | How it's going, How it turned out | Overview (running, finished) |
 | Cook times | Per-phase timing |
@@ -267,6 +268,7 @@ The skin is one setting, `speckit.viewer.skin` (`classic` or `kitchen`, default 
 | Station pictures (cold, lit, done) | `packages/viewer/src/view/components/KitchenArt.tsx` |
 | Rail stations, Overview label, rail heading | `StepTab.tsx`, `NavigationBar.tsx` in `packages/viewer/src/view/components/` |
 | Status badge and questions button | `SpecHeader.tsx` |
+| Margin notes: sticky-note comments in handwriting, Not stirred in yet and Stirred in, Jot a note, the Stir in N notes button | `InlineComment.tsx`, `InlineEditor.tsx`, `editor/refinements.ts` in `apps/vscode/webview/src/spec-viewer/` |
 | Overview: Cook times panel, Snack/Supper/Holiday feast sizing, Kitchen boundaries, Taste-tested, Cook's calls, Every ingredient accounted for (`kitchenOverviewWord` by the plain label) | `OverviewDossier.tsx` |
 | Section headings in a document (Ingredients over Requirements): a `data-kitchen` attribute set after render, drawn by CSS, so the heading text that comment anchors and the contents read stays plain | `packages/viewer/src/view/App.tsx` |
 | Footer buttons and context line | `apps/vscode/webview/src/spec-viewer/components/footer/CatalogFooter.tsx` (`Button` takes a `sublabel`) |

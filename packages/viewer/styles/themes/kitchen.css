@@ -309,7 +309,7 @@ body.sk-viewer[data-skin='kitchen'] {
 
 .sk-viewer[data-skin='kitchen'] .kitchen-station.in-flight .kitchen-station__state { color: var(--kitchen-glow); }
 .sk-viewer[data-skin='kitchen'] .kitchen-station.done .kitchen-station__state { color: var(--kitchen-done-light); }
-.sk-viewer[data-skin='kitchen'] .kitchen-station.locked .kitchen-station__state { color: #8e877e; }
+.sk-viewer[data-skin='kitchen'] .kitchen-station.locked .kitchen-station__state { color: #a39b90; }
 
 .sk-viewer[data-skin='kitchen'] .kitchen-station .step-tab__percent,
 .sk-viewer[data-skin='kitchen'] .kitchen-station .step-tab__elapsed,
@@ -765,7 +765,7 @@ body.sk-viewer[data-skin='kitchen'] {
     background: transparent;
 }
 
-.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-clean { background: var(--kitchen-done); }
+.sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-clean { background: #2e6e44; }
 .sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-clean .kitchen-plain { color: #e7f5eb; }
 .sk-viewer[data-skin='kitchen'] .dossier-timing__converge.is-gaps { background: var(--kitchen-butter); }
 
@@ -843,4 +843,82 @@ body.sk-viewer[data-skin='kitchen'] {
     color: #6b4a00;
     text-transform: none;
     letter-spacing: 0;
+}
+
+/* ============================================
+   Margin notes: review comments as sticky notes in handwriting
+   ============================================ */
+
+.sk-viewer[data-skin='kitchen'] .inline-comment {
+    border-left: none;
+    border-radius: 4px;
+    background: #fff4c9;
+    box-shadow: 0 1px 0 #e6d7a1, 0 4px 10px rgb(43 41 38 / 10%);
+    font-size: 13px;
+}
+
+.sk-viewer[data-skin='kitchen'] .inline-comment--applied {
+    background: var(--kitchen-paper);
+    box-shadow: 0 0 0 1px #b9d3bf;
+}
+
+.sk-viewer[data-skin='kitchen'] .inline-comment .comment-text,
+.sk-viewer[data-skin='kitchen'] .inline-comment .comment-body,
+.sk-viewer[data-skin='kitchen'] .inline-editor .editor-textarea {
+    font-family: var(--kitchen-hand-font);
+    font-size: 15px;
+    color: var(--kitchen-hand);
+}
+
+.sk-viewer[data-skin='kitchen'] .inline-comment--applied .comment-text,
+.sk-viewer[data-skin='kitchen'] .inline-comment--applied .comment-body {
+    color: var(--sk-success);
+    text-decoration: line-through;
+}
+
+.sk-viewer[data-skin='kitchen'] .inline-comment .comment-disclosure:hover {
+    background: rgb(43 41 38 / 5%);
+}
+
+.sk-viewer[data-skin='kitchen'] .inline-comment .comment-state {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: #6b4a00;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.sk-viewer[data-skin='kitchen'] .inline-comment--applied .comment-state {
+    color: var(--sk-success);
+}
+
+.sk-viewer[data-skin='kitchen'] .inline-comment .comment-state .kitchen-plain {
+    display: inline;
+    font-weight: 500;
+    color: var(--kitchen-ink-2);
+}
+
+.sk-viewer[data-skin='kitchen'] .inline-editor {
+    border: 2px solid var(--kitchen-iron);
+    border-radius: 10px;
+    background: var(--kitchen-paper);
+}
+
+.sk-viewer[data-skin='kitchen'] .inline-editor .editor-add {
+    background: var(--kitchen-iron);
+    color: var(--kitchen-on-iron);
+}
+
+/* Stir in N notes: the footer's review button, butter rim on cast iron. */
+.sk-viewer[data-skin='kitchen'] #refine-submit-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+}
+
+.sk-viewer[data-skin='kitchen'] #refine-submit-btn .kitchen-plain {
+    color: inherit;
 }

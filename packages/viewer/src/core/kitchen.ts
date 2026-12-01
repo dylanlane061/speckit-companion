@@ -123,7 +123,7 @@ export function kitchenFooterLabel(id: string, label: string): string | null {
             return /again/i.test(label) ? 'Check again' : 'Check against the recipe';
         case 'refine': {
             const n = countIn(label);
-            return n === null ? 'Stir in notes' : `Stir in ${n} note${n === 1 ? '' : 's'}`;
+            return n === null ? 'Stir in notes' : kitchenStirLabel(n);
         }
         case 'implement-gaps': {
             const n = countIn(label);
@@ -214,4 +214,17 @@ export const KITCHEN_SIZES: ReadonlyArray<{ verdict: 'simple' | 'normal' | 'over
 /** The converge result in the cook times: clean matches the recipe, gaps put it back on the stove. */
 export function kitchenConvergeWord(tone: 'gaps' | 'clean'): string {
     return tone === 'clean' ? 'Matches the recipe' : 'Back on the stove';
+}
+
+/** Margin notes: a review comment's states and the words around writing one. */
+export const KITCHEN_NOTES = {
+    pending: 'Not stirred in yet',
+    applied: 'Stirred in',
+    stirOne: 'Stir in',
+    jot: 'Jot a note',
+} as const;
+
+/** The footer's refine button: Stir in N notes. */
+export function kitchenStirLabel(count: number): string {
+    return `Stir in ${count} note${count === 1 ? '' : 's'}`;
 }

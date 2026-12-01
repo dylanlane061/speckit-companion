@@ -896,6 +896,19 @@ try {
                 await webview().locator('.step-tab[aria-current="page"]').nth(0).waitFor({ timeout: 15000 });
                 await take(`kitchen-${name}`);
             }
+            // Demo — Planned carries two pending review comments: margin notes and Stir in 2 notes.
+            await openRow('Specs', 'Active', 'Demo — Planned');
+            await kitchenOn();
+            for (const index of [0, 1]) {
+                await webview().locator('.step-tab').nth(index).click();
+                await page.waitForTimeout(1200);
+                const notes = webview().locator('.inline-comment');
+                if (!(await notes.count())) continue;
+                await scrollTo(notes.first(), 'center');
+                await notes.first().locator('.comment-disclosure').click();
+                await take('kitchen-notes');
+                break;
+            }
             await openRow('Specs', 'Completed', 'Profile photo upload');
             await kitchenOn();
             await take('kitchen-run-document');

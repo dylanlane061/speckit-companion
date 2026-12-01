@@ -1,5 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { Refinement } from '../types';
+import { navState } from '../signals';
+import { KITCHEN_NOTES } from 'speckit-viewer/core/kitchen';
 
 export type CommentMode = 'line' | 'row';
 
@@ -16,6 +18,7 @@ export interface InlineCommentProps {
 export function InlineComment({ refinement, mode, onDelete, onEdit, onRefine, readOnly }: InlineCommentProps) {
     const [expanded, setExpanded] = useState(false);
     const pending = refinement.status !== 'applied';
+    const kitchen = navState.value?.skin === 'kitchen';
 
     const inner = (
         <div
@@ -34,7 +37,14 @@ export function InlineComment({ refinement, mode, onDelete, onEdit, onRefine, re
                     aria-hidden="true"
                 />
                 <span class="comment-text">{refinement.comment}</span>
-                <span class="comment-state">{pending ? 'Pending' : 'Applied'}</span>
+                {kitchen ? (
+                    <span class="comment-state">
+                        {pending ? KITCHEN_NOTES.pending : KITCHEN_NOTES.applied}
+                        <span class="kitchen-plain">{pending ? 'Pending' : 'Applied'}</span>
+                    </span>
+                ) : (
+                    <span class="comment-state">{pending ? 'Pending' : 'Applied'}</span>
+                )}
                 <span
                     class={`comment-caret codicon codicon-chevron-${expanded ? 'up' : 'down'}`}
                     aria-hidden="true"
@@ -53,7 +63,7 @@ export function InlineComment({ refinement, mode, onDelete, onEdit, onRefine, re
                                     class="comment-action comment-action--refine"
                                     onClick={() => onRefine(refinement.id)}
                                 >
-                                    Refine
+                                    {kitchen ? KITCHEN_NOTES.stirOne : 'Refine'}
                                 </button>
                             )}
                             {onEdit && (
