@@ -874,8 +874,12 @@ try {
             await capture(name, { target });
             shots.push(name);
         };
-        const openRow = async (paneTitle, group, name) => {
+        // In the kitchen the panes and their groups carry kitchen names.
+        const KITCHEN_NAMES = { Specs: 'Recipe box', Bugs: 'Kitchen mishaps', Ideas: 'Cravings', Active: 'On the stove', Completed: 'On the table' };
+        const openRow = async (plainPane, plainGroup, name) => {
             await clear();
+            const paneTitle = KITCHEN_NAMES[plainPane];
+            const group = plainGroup && KITCHEN_NAMES[plainGroup];
             if (group) {
                 const folder = await row(paneTitle, group);
                 if ((await folder.getAttribute('aria-expanded')) === 'false') await folder.click();

@@ -286,7 +286,8 @@
       {
         "command": "speckit.viewer.toggleKitchenWords",
         "title": "Toggle Kitchen Words",
-        "category": "SpecKit"
+        "category": "SpecKit",
+        "icon": "$(coffee)"
       },
       {
         "command": "speckit.specs.resume",
@@ -564,6 +565,11 @@
     ],
     "menus": {
       "view/title": [
+        {
+          "command": "speckit.viewer.toggleKitchenWords",
+          "when": "view == speckit.views.explorer && config.speckit.viewer.skin == 'kitchen'",
+          "group": "navigation@9"
+        },
         {
           "command": "speckit.refresh",
           "when": "view == speckit.views.explorer",

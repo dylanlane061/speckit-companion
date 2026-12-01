@@ -13,6 +13,9 @@ import {
 import { resolveSpecDirectories, hasDuplicateNames, deriveChangeRoot, type SpecDirectoryInfo } from '../../core/specDirectoryResolver';
 import { SpecStatuses, WorkflowSteps, ConfigKeys } from '../../core/constants';
 import { getProjectRoot } from '../../core/projectRoot';
+import { readSkin } from '../spec-viewer/skinSetting';
+import { ideaPageFile } from '../ideas/ideaReports';
+import { KITCHEN_LINKS, kitchenGroupLabel, kitchenStatusLabel } from 'speckit-viewer/core/kitchen';
 import { readSpecContextSyncSafe } from './specContextReader';
 import type { SpecContext } from '../../core/types/specContext';
 import { featureSpecName, isFeatureSpecFile, resolveStepFile } from './featureSpecPath';
@@ -262,36 +265,39 @@ export class SpecExplorerProvider extends BaseTreeDataProvider<SpecItem> {
             // button only affects spec items, never groups.
             if (filteredActive.length > 0) {
                 const activeGroup = new SpecItem(
-                    `Active (${filteredActive.length})`,
+                    `${groupWord('active', 'Active')} (${filteredActive.length})`,
                     vscode.TreeItemCollapsibleState.Expanded,
                     'spec-group-active',
                     this.context
                 );
                 activeGroup.id = 'spec-group:active';
+                if (kitchenSidebar()) activeGroup.description = 'Active';
                 activeGroup.groupSpecs = filteredActive;
                 items.push(activeGroup);
             }
 
             if (filteredCompleted.length > 0) {
                 const completedGroup = new SpecItem(
-                    `Completed (${filteredCompleted.length})`,
+                    `${groupWord('completed', 'Completed')} (${filteredCompleted.length})`,
                     vscode.TreeItemCollapsibleState.Collapsed,
                     'spec-group-completed',
                     this.context
                 );
                 completedGroup.id = 'spec-group:completed';
+                if (kitchenSidebar()) completedGroup.description = 'Completed';
                 completedGroup.groupSpecs = filteredCompleted;
                 items.push(completedGroup);
             }
 
             if (filteredArchived.length > 0) {
                 const archivedGroup = new SpecItem(
-                    `Archived (${filteredArchived.length})`,
+                    `${groupWord('archived', 'Archived')} (${filteredArchived.length})`,
                     vscode.TreeItemCollapsibleState.Collapsed,
                     'spec-group-archived',
                     this.context
                 );
                 archivedGroup.id = 'spec-group:archived';
+                if (kitchenSidebar()) archivedGroup.description = 'Archived';
                 archivedGroup.groupSpecs = filteredArchived;
                 items.push(archivedGroup);
             }
@@ -696,7 +702,8 @@ class SpecItem extends vscode.TreeItem {
                 'Completed': 'Specs you marked complete',
                 'Archived': 'Archived specs',
             };
-            const baseLabel = label.split(' (')[0];
+            // The kitchen renames the group, so its icon and tooltip key off the context value, not the label.
+            const baseLabel = ({ 'spec-group-active': 'Active', 'spec-group-completed': 'Completed', 'spec-group-archived': 'Archived' } as Record<string, string>)[contextValue] ?? label.split(' (')[0];
             this.iconPath = groupIcons[baseLabel] ?? new vscode.ThemeIcon('pulse');
             this.tooltip = groupTooltips[baseLabel] || label;
         } else if (isSpecLifecycleItem(contextValue)) {
@@ -726,13 +733,21 @@ class SpecItem extends vscode.TreeItem {
             if (assistant) {
                 kept.push(assistant);
             }
+            const fromIdea = kitchenSidebar() && specCameFromIdea(specContext);
+            if (fromIdea) {
+                kept.push(KITCHEN_LINKS.fromIdea);
+            }
             if (kept.length > 0) {
                 this.description = kept.join(' · ');
             }
             const tooltipLines = [label];
             const friendly = specStatusLabel(specContext?.status);
+            const kitchenStatus = kitchenSidebar() ? kitchenStatusLabel(specContext?.status) : null;
             if (friendly) {
-                tooltipLines.push(`Status: ${friendly}`);
+                tooltipLines.push(kitchenStatus ? `Status: ${kitchenStatus} (${friendly})` : `Status: ${friendly}`);
+            }
+            if (fromIdea) {
+                tooltipLines.push(`${KITCHEN_LINKS.fromIdea}: ${specContext?.source}`);
             }
             if (lastTransition) {
                 const activity = lastTransition.relative
@@ -799,4 +814,17 @@ class SpecItem extends vscode.TreeItem {
             }
         }
     }
+}
+
+const kitchenSidebar = (): boolean => readSkin() === 'kitchen';
+
+function groupWord(id: string, plain: string): string {
+    return (kitchenSidebar() ? kitchenGroupLabel(id) : null) ?? plain;
+}
+
+/** A spec whose run record names an idea folder as its source. */
+function specCameFromIdea(context: SpecContext | undefined): boolean {
+    const root = getProjectRoot();
+    const source = typeof context?.source === 'string' ? context.source.trim() : '';
+    return Boolean(root && source && ideaPageFile(root, source));
 }

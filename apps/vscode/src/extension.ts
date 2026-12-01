@@ -19,7 +19,8 @@ import { registerPipelineBuildCommands, rebuildIfLost } from './features/specs/p
 import { registerPipelineBuilderCommands } from './features/pipeline-builder/builderPanel';
 import { registerSpecEditorCommands } from './features/spec-editor';
 import { registerSpecViewerCommands, isSpecDocument } from './features/spec-viewer';
-import { toggleKitchenWords } from './features/spec-viewer/skinSetting';
+import { readSkin, toggleKitchenWords } from './features/spec-viewer/skinSetting';
+import { KITCHEN_PANES } from 'speckit-viewer/core/kitchen';
 import { validateWorkflowsOnActivation, registerWorkflowConfigChangeListener } from './features/workflows';
 
 // SpecKit CLI integration
@@ -229,6 +230,16 @@ export async function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(trackPanelOpened(specsTreeView));
 
     const ideasView = vscode.window.createTreeView(Views.ideas, { treeDataProvider: ideasPane });
+    const bugsView = vscode.window.createTreeView(Views.bugs, { treeDataProvider: bugsPane });
+    // Spec Kitchen renames the three panes; classic never sets a title, so it keeps the contributed names.
+    const sidebarTitles = (initial: boolean) => {
+        const kitchen = readSkin() === 'kitchen';
+        if (initial && !kitchen) return;
+        specsTreeView.title = kitchen ? KITCHEN_PANES.Specs : 'Specs';
+        bugsView.title = kitchen ? KITCHEN_PANES.Bugs : 'Bugs';
+        ideasView.title = kitchen ? KITCHEN_PANES.Ideas : 'Ideas';
+    };
+    sidebarTitles(true);
     const syncIdeasDescription = () => {
         const root = getProjectRoot();
         ideasView.description = root ? ideasViewDescription(root) : undefined;
@@ -245,7 +256,7 @@ export async function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(
         vscode.window.registerTreeDataProvider(Views.settings, overviewProvider),
         specsTreeView,
-        vscode.window.registerTreeDataProvider(Views.bugs, bugsPane),
+        bugsView,
         ideasView,
         vscode.window.registerTreeDataProvider(Views.steering, steeringExplorer)
     );
@@ -288,6 +299,10 @@ export async function activate(context: vscode.ExtensionContext) {
             if (!e.affectsConfiguration('speckit.viewer.skin')) return;
             void specViewer.refreshOpenPanels();
             void specViewer.refreshReportPanels();
+            sidebarTitles(false);
+            specExplorer.refresh();
+            bugsPane.refresh();
+            ideasPane.refresh();
         }),
     );
 

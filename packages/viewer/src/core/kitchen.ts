@@ -228,3 +228,41 @@ export const KITCHEN_NOTES = {
 export function kitchenStirLabel(count: number): string {
     return `Stir in ${count} note${count === 1 ? '' : 's'}`;
 }
+
+/** The sidebar panes' kitchen names, by their plain view title. */
+export const KITCHEN_PANES: Readonly<Record<'Specs' | 'Bugs' | 'Ideas', string>> = {
+    Specs: 'Recipe box',
+    Bugs: 'Kitchen mishaps',
+    Ideas: 'Cravings',
+};
+
+const GROUP_WORDS: Record<string, string> = {
+    active: 'On the stove',
+    completed: 'On the table',
+    archived: 'In the freezer',
+    'to-fix': 'Still burnt',
+    'to-test': 'Needs a taste',
+    verified: 'Tastes right',
+    closed: 'Not a mishap',
+    assessing: 'Mulling it over',
+    decided: 'Decided',
+};
+
+/** The kitchen name for a sidebar group by its id (active, to-fix, assessing...), or null. */
+export function kitchenGroupLabel(id: string): string | null {
+    return GROUP_WORDS[id] ?? null;
+}
+
+const VERDICT_WORDS: Record<string, string> = {
+    go: 'Cook it',
+    'needs-clarification': 'Needs more info',
+    kill: 'Skip it',
+};
+
+/** An idea's decision in the kitchen: Cook it, Needs more info or Skip it. */
+export function kitchenVerdictLabel(verdict: string | null | undefined): string | null {
+    return verdict ? VERDICT_WORDS[verdict] ?? null : null;
+}
+
+/** The two ends of the idea-to-spec link. */
+export const KITCHEN_LINKS = { fromIdea: 'From a craving', toSpec: 'Became a recipe' } as const;

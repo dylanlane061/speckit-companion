@@ -3,6 +3,8 @@ import * as vscode from 'vscode';
 import { formatCommandForProvider } from '../../ai-providers/aiProvider';
 import type { ProcessPaneConfig } from '../processes/processPaneProvider';
 import { ConfigKeys } from '../../core/constants';
+import { readSkin } from '../spec-viewer/skinSetting';
+import { kitchenVerdictLabel } from 'speckit-viewer/core/kitchen';
 import { IDEAS_DIR, IDEA_SET, IdeaReport, IdeaStage, IdeaVerdict, ideasDir, readIdeaReports } from './ideaReports';
 
 const VERDICT_COLOURS: Record<IdeaVerdict, string> = {
@@ -20,7 +22,11 @@ export const ideasPaneConfig: ProcessPaneConfig<IdeaStage, IdeaReport> = {
         { id: 'decided', label: 'Decided', icon: 'law' },
     ],
     groupOf: idea => idea.state,
-    describe: idea => (idea.state === 'assessing' ? idea.latestStage : idea.verdict),
+    describe: idea => {
+        if (idea.state === 'assessing') return idea.latestStage;
+        const kitchen = readSkin() === 'kitchen' ? kitchenVerdictLabel(idea.verdict) : null;
+        return kitchen ? `${kitchen} (${idea.verdict})` : idea.verdict;
+    },
     icon: idea => {
         if (idea.state === 'assessing') return new vscode.ThemeIcon('lightbulb', new vscode.ThemeColor('charts.blue'));
         if (!idea.verdict) return new vscode.ThemeIcon('lightbulb');

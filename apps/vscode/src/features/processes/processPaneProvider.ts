@@ -3,6 +3,8 @@ import { Commands } from '../../core/constants';
 import { BaseTreeDataProvider } from '../../core/providers/BaseTreeDataProvider';
 import { getProjectRoot, hasSpecKitMarker } from '../../core/projectRoot';
 import type { ReportFile, ReportSet } from '../reports/reportSet';
+import { readSkin } from '../spec-viewer/skinSetting';
+import { kitchenGroupLabel } from 'speckit-viewer/core/kitchen';
 import { ProcessExtensionId, ProcessExtensionInfo, processExtensionInfo, processExtensionState } from '../../speckit/processExtensions';
 
 const VIEW_DOCUMENT_COMMAND = 'speckit.viewSpecDocument';
@@ -145,14 +147,20 @@ export class ProcessPaneProvider<K extends string, T extends ProcessItem<K>> ext
     }
 
     private groupRow(group: ProcessGroup, members: T[], readOnly: boolean): ProcessRow {
+        // In the kitchen the group takes its kitchen name and keeps the plain one as the row's description.
+        const kitchen = readSkin() === 'kitchen' ? kitchenGroupLabel(group.id) : null;
         const row = new ProcessRow(
-            `${group.label} (${members.length})${readOnly ? ' · read only' : ''}`,
+            `${kitchen ?? group.label} (${members.length})${readOnly ? ' · read only' : ''}`,
             vscode.TreeItemCollapsibleState.Expanded,
             'process-group',
             members.map(item => this.itemRow(item)),
         );
         row.id = `${this.config.set.id}:group:${group.id}`;
         row.iconPath = new vscode.ThemeIcon(group.icon);
+        if (kitchen && kitchen !== group.label) {
+            row.description = group.label;
+            row.tooltip = `${kitchen} (${group.label})`;
+        }
         return row;
     }
 
