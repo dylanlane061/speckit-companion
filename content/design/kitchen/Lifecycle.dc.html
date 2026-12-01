@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Status ladder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 700px; box-sizing: border-box; background: #DCEBDF; color: #2B2926; font-family: 'Bricolage Grotesque', system-ui, sans-serif; padding: 44px 48px; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 780; letter-spacing: -0.015em">What moves a dish along</h1>
+<p style="margin: 0; font-size: 16px; color: #4D5A50; max-width: 80ch">Every status, kitchen word on top and the real one below. The dark tickets between columns are the button or command that moves it on.</p>
+</div>
+
+<div style="display: flex; align-items: stretch; gap: 0">
+
+<div style="flex: 1; background: #FFFEFA; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="font-size: 13px; color: #4D5A50">Recipe card</span>
+<div style="border: 1px dashed #9CA89F; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">On a napkin</span><span style="font-size: 12px; color: #4D5A50">Draft</span></div>
+<div style="border: 2px solid #F06A2B; background: #FFF4EC; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Writing the recipe</span><span style="font-size: 12px; color: #8A3410">Specifying</span></div>
+<div style="border: 1px solid #CFE3D4; background: #F1F8F3; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Recipe written</span><span style="font-size: 12px; color: #1F4029">Specified</span></div>
+</div>
+
+<div style="width: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+<span style="background: #2B2926; color: #F7F3EA; border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; line-height: 1.15"><span style="font-size: 13px; font-weight: 700">Next up</span><span style="font-size: 11px; color: #BDB6AC">/plan</span></span>
+<svg width="70" height="14" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7h60M56 2l8 5-8 5" fill="none" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+
+<div style="flex: 1; background: #FFFEFA; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="font-size: 13px; color: #4D5A50">Meal plan</span>
+<div style="border: 2px solid #F06A2B; background: #FFF4EC; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Planning the meal</span><span style="font-size: 12px; color: #8A3410">Planning</span></div>
+<div style="border: 1px solid #CFE3D4; background: #F1F8F3; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Meal planned</span><span style="font-size: 12px; color: #1F4029">Planned</span></div>
+</div>
+
+<div style="width: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+<span style="background: #2B2926; color: #F7F3EA; border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; line-height: 1.15"><span style="font-size: 13px; font-weight: 700">Next up</span><span style="font-size: 11px; color: #BDB6AC">/tasks</span></span>
+<svg width="70" height="14" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7h60M56 2l8 5-8 5" fill="none" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+
+<div style="flex: 1; background: #FFFEFA; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="font-size: 13px; color: #4D5A50">Prep list</span>
+<div style="border: 2px solid #F06A2B; background: #FFF4EC; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Prepping</span><span style="font-size: 12px; color: #8A3410">Creating tasks</span></div>
+<div style="border: 1px solid #CFE3D4; background: #F1F8F3; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Ready to cook</span><span style="font-size: 12px; color: #1F4029">Tasks created</span></div>
+</div>
+
+<div style="width: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+<span style="background: #2B2926; color: #F7F3EA; border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; line-height: 1.15"><span style="font-size: 13px; font-weight: 700">Start cookin'</span><span style="font-size: 11px; color: #BDB6AC">/implement</span></span>
+<svg width="70" height="14" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7h60M56 2l8 5-8 5" fill="none" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+
+<div style="flex: 1; background: #FFFEFA; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="font-size: 13px; color: #4D5A50">Cooking</span>
+<div style="border: 2px solid #F06A2B; background: #FFF4EC; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Cookin'</span><span style="font-size: 12px; color: #8A3410">Implementing</span></div>
+<div style="border: 2px solid #D9A33A; background: #FFF8DC; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Out of the oven</span><span style="font-size: 12px; color: #6B4A12">Implemented, not confirmed</span></div>
+</div>
+
+<div style="width: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+<span style="background: #2B2926; color: #F7F3EA; border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; line-height: 1.15"><span style="font-size: 13px; font-weight: 700">Check it</span><span style="font-size: 11px; color: #BDB6AC">/converge</span></span>
+<svg width="70" height="14" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7h60M56 2l8 5-8 5" fill="none" stroke="#2B2926" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+
+<div style="flex: 0.8; background: #3F8F5A; color: #FFFFFF; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+<svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><ellipse cx="22" cy="18" rx="20" ry="10" fill="#FFFFFF"></ellipse><ellipse cx="22" cy="16" rx="11" ry="5" fill="#B7DDC3"></ellipse></svg>
+<span style="font-size: 22px; font-weight: 780">Served</span>
+<span style="font-size: 13px; color: #E3F0E6">Completed</span>
+</div>
+</div>
+
+<div style="display: flex; gap: 20px">
+<div style="flex: 1; display: flex; align-items: center; gap: 14px; background: #FFF8DC; border: 1px dashed #B7791F; border-radius: 12px; padding: 14px 18px">
+<svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M36 6H10a7 7 0 0 0 0 14h20" fill="none" stroke="#6B4A12" stroke-width="2.4" stroke-linecap="round"></path><path d="M26 15l5 5-5 5" fill="none" stroke="#6B4A12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-size: 15px; line-height: 1.45"><strong>Back on the stove.</strong> If the check against the recipe finds missing work, it adds tasks and the dish goes back to Cookin'. Set-it-and-forget-it mode (Auto) repeats this up to three times.</span>
+</div>
+<div style="flex: 1; display: flex; align-items: center; gap: 14px; background: #FFFEFA; border-radius: 12px; padding: 14px 18px; box-shadow: 0 1px 0 #B9D3BF">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="24" height="28" rx="4" fill="#E9F1F7" stroke="#2B2926" stroke-width="2"></rect><path d="M5 13h24" stroke="#2B2926" stroke-width="2"></path></svg>
+<span style="font-size: 15px; line-height: 1.45"><strong>In the freezer</strong> (Archived) from any finished dish. <strong>Reheat</strong> (Reactivate) brings it back to the stove.</span>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A craving, from napkin to recipe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#DCEBDF}
+button:focus-visible{outline:3px solid #F06A2B;outline-offset:3px}
+.say,.rattle{transform-box:fill-box}
+.draw{stroke-dasharray:70;stroke-dashoffset:70;animation:draw 3s linear infinite}
+@keyframes draw{0%{stroke-dashoffset:70}30%{stroke-dashoffset:0}92%{stroke-dashoffset:0}100%{stroke-dashoffset:70}}
+.bulb{animation:bulb 1.4s ease-in-out infinite}
+@keyframes bulb{0%,100%{filter:drop-shadow(0 0 1px rgba(244,211,94,.4))}50%{filter:drop-shadow(0 0 12px rgba(244,211,94,1))}}
+.rays{animation:rays 1.4s ease-in-out infinite}
+@keyframes rays{0%,100%{opacity:.2}50%{opacity:1}}
+.say{transform-origin:50% 100%;opacity:0;animation:say 2.1s ease-out infinite}
+@keyframes say{0%,8%{transform:scale(0);opacity:0}22%,72%{transform:scale(1);opacity:1}88%,100%{transform:scale(1);opacity:0}}
+.rattle{transform-origin:50% 100%;animation:rattle 1.8s ease-in-out infinite}
+@keyframes rattle{0%,45%,100%{transform:rotate(0) translateY(0)}8%{transform:rotate(-9deg) translateY(-4px)}16%{transform:rotate(8deg) translateY(-4px)}24%{transform:rotate(-5deg) translateY(-2px)}32%{transform:rotate(0) translateY(0)}}
+.sketch{stroke-dasharray:101;stroke-dashoffset:101;animation:sketch 3.2s ease-out infinite}
+@keyframes sketch{0%{stroke-dashoffset:101}22%{stroke-dashoffset:0}92%{stroke-dashoffset:0}100%{stroke-dashoffset:101}}
+.pick{stroke-dasharray:140;stroke-dashoffset:140;animation:pick 3.2s ease-out infinite}
+@keyframes pick{0%,50%{stroke-dashoffset:140}70%{stroke-dashoffset:0}92%{stroke-dashoffset:0}100%{stroke-dashoffset:140}}
+.tip{transform-box:view-box;transform-origin:75px 46px;animation:tip 1.3s ease-in-out infinite alternate}
+@keyframes tip{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.enter{animation:enter .6s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes enter{from{transform:translateY(28px) rotate(-2.5deg);opacity:0}to{transform:none;opacity:1}}
+.write{animation:write .55s ease-out both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.popin{animation:popin .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes popin{from{transform:scale(0)}to{transform:scale(1)}}
+.fly{animation:fly 1.3s cubic-bezier(.5,0,.3,1) both}
+@keyframes fly{0%{transform:none;opacity:1}60%{transform:translate(200px,-60px) rotate(14deg) scale(.7);opacity:1}100%{transform:translate(300px,10px) rotate(0) scale(.4);opacity:0}}
+.appear{animation:appear .6s .9s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes appear{from{transform:translateY(-40px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.tinbump{transform-origin:50% 100%;animation:tinbump .5s 1.35s ease-out both}
+@keyframes tinbump{0%,100%{transform:scale(1)}40%{transform:scale(1.06,.92)}}
+.knob{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.hint{animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%,100%{box-shadow:0 0 0 0 rgba(244,211,94,0)}50%{box-shadow:0 0 0 6px rgba(244,211,94,.55)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.draw,.sketch,.pick{stroke-dashoffset:0}.say{opacity:1}.fly{opacity:0}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; color: #2B2926; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; background: #DCEBDF">
+
+<section style="padding: 22px 32px 0; background-color: #DCEBDF; background-image: linear-gradient(#EAF4EC 3px, transparent 3px), linear-gradient(90deg, #EAF4EC 3px, transparent 3px); background-size: 72px 36px; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="24" rx="2" fill="#FFFFFF" stroke="#2B2926" stroke-width="2.5" transform="rotate(-5 20 21)"></rect><path d="M11 19q3-3 6 0t6 0t6 0" stroke="#2B4F8F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+<div style="display: flex; flex-direction: column; background: #FFFEFA; border-radius: 10px; padding: 6px 12px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="font-size: 13px; font-weight: 600; color: #4D5A50">A craving (idea)</span>
+<h1 style="margin: 0; font-family: 'Kalam', cursive; font-size: 28px; font-weight: 700; line-height: 1.15">Voice notes to spec</h1>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; background: {{badgeBg}}; border: 2px solid {{badgeBorder}}; border-radius: 999px; padding: 8px 18px 8px 12px">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: {{badgeDot}}"></span>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 16px; font-weight: 750">{{statusK}}</span><span style="font-size: 12px; color: #4D5A50">{{statusP}}</span></span>
+</div>
+</header>
+
+<div style="background: #2B2926; border-radius: 22px 22px 0 0; padding: 18px 18px 16px; box-shadow: inset 0 3px 0 #45413D; display: flex; flex-wrap: wrap; gap: 8px">
+
+<div style="flex: 1 1 160px; min-width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 6px 10px; border-radius: 16px; background: {{p0.cellBg}}">
+<div style="position: relative; width: 150px; height: 140px">
+<sc-if value="{{p0.cold}}" hint-placeholder-val="{{ true }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><rect x="30" y="56" width="90" height="66" rx="3" fill="#3A3734" stroke="#5A5550" stroke-width="3" transform="rotate(-4 75 89)"></rect><circle cx="75" cy="30" r="14" fill="#3A3734" stroke="#5A5550" stroke-width="3"></circle></svg></sc-if>
+<sc-if value="{{p0.lit}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true">
+<g transform="rotate(-4 75 89)"><rect x="30" y="56" width="90" height="66" rx="3" fill="#FFFFFF" stroke="#1E1C1A" stroke-width="3"></rect><path d="M75 58v62M32 89h86" stroke="#EFEAE2" stroke-width="2"></path><path class="draw" d="M40 78q8-8 16 0t16 0t16 0" stroke="#2B4F8F" stroke-width="3" fill="none" stroke-linecap="round"></path><path class="draw" style="animation-delay: 1.1s" d="M40 100q8-8 16 0t16 0" stroke="#2B4F8F" stroke-width="3" fill="none" stroke-linecap="round"></path></g>
+<path class="rays" d="M75 6v-4M56 14l-4-4M94 14l4-4M52 30h-6M98 30h6" stroke="#F4D35E" stroke-width="3" stroke-linecap="round"></path>
+<g class="bulb"><circle cx="75" cy="28" r="13" fill="#F4D35E" stroke="#1E1C1A" stroke-width="3"></circle><rect x="69" y="39" width="12" height="9" rx="2" fill="#BDB6AC" stroke="#1E1C1A" stroke-width="2"></rect></g>
+</svg></sc-if>
+<sc-if value="{{p0.done}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><g transform="rotate(-4 75 89)"><rect x="30" y="56" width="90" height="66" rx="3" fill="#FFFFFF" stroke="#1E1C1A" stroke-width="3"></rect><path d="M40 78q8-8 16 0t16 0t16 0M40 100q8-8 16 0t16 0" stroke="#2B4F8F" stroke-width="3" fill="none" stroke-linecap="round"></path></g><circle cx="75" cy="28" r="13" fill="#E9E4DA" stroke="#1E1C1A" stroke-width="3"></circle><rect x="69" y="39" width="12" height="9" rx="2" fill="#BDB6AC" stroke="#1E1C1A" stroke-width="2"></rect></svg><svg class="popin" width="32" height="32" viewBox="0 0 22 22" style="position: absolute; right: 8px; top: 10px" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+</div>
+<span class="knob" style="width: 42px; height: 42px; border-radius: 50%; background: #E9E4DA; border: 3px solid #1E1C1A; box-sizing: border-box; display: flex; justify-content: center; transform: {{p0.knob}}" aria-hidden="true"><span style="width: 5px; height: 14px; border-radius: 3px; margin-top: 3px; background: {{p0.mark}}"></span></span>
+<span style="display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2"><span style="font-size: 17px; font-weight: 750; color: #F7F3EA">Jot it down</span><span style="font-size: 12px; color: #BDB6AC">Intake</span><span style="font-size: 12px; font-weight: 600; margin-top: 4px; color: {{p0.stateColor}}">{{p0.stateText}}</span></span>
+</div>
+
+<div style="flex: 1 1 160px; min-width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 6px 10px; border-radius: 16px; background: {{p1.cellBg}}">
+<div style="position: relative; width: 150px; height: 140px">
+<sc-if value="{{p1.cold}}" hint-placeholder-val="{{ true }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><circle cx="38" cy="112" r="12" fill="#3A3734" stroke="#5A5550" stroke-width="3"></circle><circle cx="75" cy="116" r="12" fill="#3A3734" stroke="#5A5550" stroke-width="3"></circle><circle cx="112" cy="112" r="12" fill="#3A3734" stroke="#5A5550" stroke-width="3"></circle></svg></sc-if>
+<sc-if value="{{p1.lit}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true">
+<g class="say"><rect x="16" y="52" width="44" height="30" rx="11" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></rect><path d="M32 81l5 9 5-9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5" stroke-linejoin="round"></path><text x="38" y="74" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2926" font-family="Bricolage Grotesque, sans-serif">?</text></g>
+<g class="say" style="animation-delay: .7s"><rect x="53" y="40" width="44" height="30" rx="11" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></rect><path d="M70 69l5 9 5-9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5" stroke-linejoin="round"></path><text x="75" y="62" text-anchor="middle" font-size="20" font-weight="800" fill="#2B2926" font-family="Bricolage Grotesque, sans-serif">!</text></g>
+<g class="say" style="animation-delay: 1.4s"><rect x="90" y="52" width="44" height="30" rx="11" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></rect><path d="M106 81l5 9 5-9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5" stroke-linejoin="round"></path><path d="M101 67h4M110 67h4M119 67h4" stroke="#2B2926" stroke-width="4" stroke-linecap="round"></path></g>
+<circle cx="38" cy="112" r="12" fill="#E9E4DA" stroke="#1E1C1A" stroke-width="2.5"></circle><circle cx="75" cy="116" r="12" fill="#F4D35E" stroke="#1E1C1A" stroke-width="2.5"></circle><circle cx="112" cy="112" r="12" fill="#B9D3BF" stroke="#1E1C1A" stroke-width="2.5"></circle>
+</svg></sc-if>
+<sc-if value="{{p1.done}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><rect x="53" y="40" width="44" height="30" rx="11" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></rect><path d="M70 69l5 9 5-9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5" stroke-linejoin="round"></path><path d="M64 55l7 7 13-14" stroke="#3F8F5A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="38" cy="112" r="12" fill="#E9E4DA" stroke="#1E1C1A" stroke-width="2.5"></circle><circle cx="75" cy="116" r="12" fill="#F4D35E" stroke="#1E1C1A" stroke-width="2.5"></circle><circle cx="112" cy="112" r="12" fill="#B9D3BF" stroke="#1E1C1A" stroke-width="2.5"></circle></svg><svg class="popin" width="32" height="32" viewBox="0 0 22 22" style="position: absolute; right: 8px; top: 10px" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+</div>
+<span class="knob" style="width: 42px; height: 42px; border-radius: 50%; background: #E9E4DA; border: 3px solid #1E1C1A; box-sizing: border-box; display: flex; justify-content: center; transform: {{p1.knob}}" aria-hidden="true"><span style="width: 5px; height: 14px; border-radius: 3px; margin-top: 3px; background: {{p1.mark}}"></span></span>
+<span style="display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2"><span style="font-size: 17px; font-weight: 750; color: #F7F3EA">Ask around</span><span style="font-size: 12px; color: #BDB6AC">Research</span><span style="font-size: 12px; font-weight: 600; margin-top: 4px; color: {{p1.stateColor}}">{{p1.stateText}}</span></span>
+</div>
+
+<div style="flex: 1 1 160px; min-width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 6px 10px; border-radius: 16px; background: {{p2.cellBg}}">
+<div style="position: relative; width: 150px; height: 140px">
+<sc-if value="{{p2.cold}}" hint-placeholder-val="{{ true }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><ellipse cx="38" cy="100" rx="22" ry="9" fill="#3A3734" stroke="#5A5550" stroke-width="2.5"></ellipse><ellipse cx="75" cy="100" rx="22" ry="9" fill="#3A3734" stroke="#5A5550" stroke-width="2.5"></ellipse><ellipse cx="112" cy="100" rx="22" ry="9" fill="#3A3734" stroke="#5A5550" stroke-width="2.5"></ellipse></svg></sc-if>
+<sc-if value="{{p2.lit}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true">
+<circle cx="38" cy="58" r="12" fill="#E9E4DA" stroke="#1E1C1A" stroke-width="2.5"></circle><circle cx="75" cy="54" r="12" fill="#F4D35E" stroke="#1E1C1A" stroke-width="2.5"></circle><circle cx="112" cy="58" r="12" fill="#B9D3BF" stroke="#1E1C1A" stroke-width="2.5"></circle>
+<path d="M30 80v8M46 80v8M67 76v8M83 76v8M104 80v8M120 80v8" stroke="#1E1C1A" stroke-width="3" stroke-linecap="round"></path>
+<g class="rattle"><ellipse cx="38" cy="100" rx="22" ry="9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></ellipse><ellipse cx="38" cy="99" rx="12" ry="4.5" fill="none" stroke="#9CB8A3" stroke-width="2"></ellipse></g>
+<g class="rattle" style="animation-delay: .6s"><ellipse cx="75" cy="100" rx="22" ry="9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></ellipse><ellipse cx="75" cy="99" rx="12" ry="4.5" fill="none" stroke="#9CB8A3" stroke-width="2"></ellipse></g>
+<g class="rattle" style="animation-delay: 1.2s"><ellipse cx="112" cy="100" rx="22" ry="9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></ellipse><ellipse cx="112" cy="99" rx="12" ry="4.5" fill="none" stroke="#9CB8A3" stroke-width="2"></ellipse></g>
+<path d="M14 92l-6-4M14 104l-7 2M136 92l6-4M136 104l7 2" stroke="#F4D35E" stroke-width="2.5" stroke-linecap="round"></path>
+</svg></sc-if>
+<sc-if value="{{p2.done}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><circle cx="38" cy="58" r="12" fill="#E9E4DA" stroke="#1E1C1A" stroke-width="2.5"></circle><circle cx="75" cy="54" r="12" fill="#F4D35E" stroke="#1E1C1A" stroke-width="2.5"></circle><circle cx="112" cy="58" r="12" fill="#B9D3BF" stroke="#1E1C1A" stroke-width="2.5"></circle><ellipse cx="38" cy="100" rx="22" ry="9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></ellipse><ellipse cx="75" cy="100" rx="22" ry="9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></ellipse><ellipse cx="112" cy="100" rx="22" ry="9" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2.5"></ellipse></svg><svg class="popin" width="32" height="32" viewBox="0 0 22 22" style="position: absolute; right: 8px; top: 10px" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+</div>
+<span class="knob" style="width: 42px; height: 42px; border-radius: 50%; background: #E9E4DA; border: 3px solid #1E1C1A; box-sizing: border-box; display: flex; justify-content: center; transform: {{p2.knob}}" aria-hidden="true"><span style="width: 5px; height: 14px; border-radius: 3px; margin-top: 3px; background: {{p2.mark}}"></span></span>
+<span style="display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2"><span style="font-size: 17px; font-weight: 750; color: #F7F3EA">Who's hungry?</span><span style="font-size: 12px; color: #BDB6AC">Problem</span><span style="font-size: 12px; font-weight: 600; margin-top: 4px; color: {{p2.stateColor}}">{{p2.stateText}}</span></span>
+</div>
+
+<div style="flex: 1 1 160px; min-width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 6px 10px; border-radius: 16px; background: {{p3.cellBg}}">
+<div style="position: relative; width: 150px; height: 140px">
+<sc-if value="{{p3.cold}}" hint-placeholder-val="{{ true }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><rect x="16" y="40" width="118" height="80" rx="4" fill="#3A3734" stroke="#5A5550" stroke-width="3"></rect></svg></sc-if>
+<sc-if value="{{p3.lit}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true">
+<rect x="16" y="40" width="118" height="80" rx="4" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="3"></rect>
+<circle class="sketch" cx="40" cy="78" r="16" fill="none" stroke="#2B4F8F" stroke-width="3" stroke-dashoffset="101"></circle>
+<circle class="sketch" style="animation-delay: .4s" cx="75" cy="78" r="16" fill="none" stroke="#2B4F8F" stroke-width="3"></circle>
+<circle class="sketch" style="animation-delay: .8s" cx="110" cy="78" r="16" fill="none" stroke="#2B4F8F" stroke-width="3"></circle>
+<path class="pick" d="M52 78a23 23 0 1 0 46 0a23 23 0 1 0 -46 0" fill="none" stroke="#E46A6A" stroke-width="3.5" stroke-linecap="round"></path>
+<text x="40" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#4D5A50" font-family="Bricolage Grotesque, sans-serif">A</text><text x="75" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#4D5A50" font-family="Bricolage Grotesque, sans-serif">B</text><text x="110" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#4D5A50" font-family="Bricolage Grotesque, sans-serif">C</text>
+</svg></sc-if>
+<sc-if value="{{p3.done}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><rect x="16" y="40" width="118" height="80" rx="4" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="3"></rect><circle cx="40" cy="78" r="16" fill="none" stroke="#9CB8A3" stroke-width="3"></circle><circle cx="75" cy="78" r="16" fill="none" stroke="#2B4F8F" stroke-width="3"></circle><circle cx="110" cy="78" r="16" fill="none" stroke="#9CB8A3" stroke-width="3"></circle><path d="M52 78a23 23 0 1 0 46 0a23 23 0 1 0 -46 0" fill="none" stroke="#E46A6A" stroke-width="3.5"></path></svg><svg class="popin" width="32" height="32" viewBox="0 0 22 22" style="position: absolute; right: 4px; top: 22px" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+</div>
+<span class="knob" style="width: 42px; height: 42px; border-radius: 50%; background: #E9E4DA; border: 3px solid #1E1C1A; box-sizing: border-box; display: flex; justify-content: center; transform: {{p3.knob}}" aria-hidden="true"><span style="width: 5px; height: 14px; border-radius: 3px; margin-top: 3px; background: {{p3.mark}}"></span></span>
+<span style="display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2"><span style="font-size: 17px; font-weight: 750; color: #F7F3EA">Sketch the dish</span><span style="font-size: 12px; color: #BDB6AC">Concept</span><span style="font-size: 12px; font-weight: 600; margin-top: 4px; color: {{p3.stateColor}}">{{p3.stateText}}</span></span>
+</div>
+
+<div style="flex: 1 1 160px; min-width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 6px 10px; border-radius: 16px; background: {{p4.cellBg}}">
+<div style="position: relative; width: 150px; height: 140px">
+<sc-if value="{{p4.cold}}" hint-placeholder-val="{{ true }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><path d="M75 46v70M55 118h40M35 46h80" stroke="#5A5550" stroke-width="4" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{p4.lit}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true">
+<path d="M75 46v70M55 118h40" stroke="#E9E4DA" stroke-width="5" stroke-linecap="round"></path>
+<g class="tip"><path d="M33 46h84" stroke="#E9E4DA" stroke-width="5" stroke-linecap="round"></path><path d="M35 46v16M115 46v16" stroke="#E9E4DA" stroke-width="2"></path><path d="M20 62a15 8 0 0 0 30 0z" fill="#3F8F5A" stroke="#1E1C1A" stroke-width="2.5"></path><path d="M100 62a15 8 0 0 0 30 0z" fill="#D9A33A" stroke="#1E1C1A" stroke-width="2.5"></path></g>
+<circle cx="75" cy="44" r="6" fill="#F4D35E" stroke="#1E1C1A" stroke-width="2"></circle>
+</svg></sc-if>
+<sc-if value="{{p4.doneGo}}" hint-placeholder-val="{{ false }}"><svg class="popin" width="150" height="140" viewBox="0 0 150 140" role="img" aria-label="Verdict: cook it"><circle cx="75" cy="72" r="40" fill="#3F8F5A" stroke="#1E1C1A" stroke-width="3"></circle><path d="M56 73l13 13 25-27" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{p4.doneMore}}" hint-placeholder-val="{{ false }}"><svg class="popin" width="150" height="140" viewBox="0 0 150 140" role="img" aria-label="Verdict: needs more info"><circle cx="75" cy="72" r="40" fill="#D9A33A" stroke="#1E1C1A" stroke-width="3"></circle><text x="75" y="90" text-anchor="middle" font-size="52" font-weight="800" fill="#2B2926" font-family="Bricolage Grotesque, sans-serif">?</text></svg></sc-if>
+<sc-if value="{{p4.doneSkip}}" hint-placeholder-val="{{ false }}"><svg class="popin" width="150" height="140" viewBox="0 0 150 140" role="img" aria-label="Verdict: skip it"><circle cx="75" cy="72" r="40" fill="#6A756C" stroke="#1E1C1A" stroke-width="3"></circle><path d="M60 57l30 30M90 57l-30 30" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"></path></svg></sc-if>
+</div>
+<span class="knob" style="width: 42px; height: 42px; border-radius: 50%; background: #E9E4DA; border: 3px solid #1E1C1A; box-sizing: border-box; display: flex; justify-content: center; transform: {{p4.knob}}" aria-hidden="true"><span style="width: 5px; height: 14px; border-radius: 3px; margin-top: 3px; background: {{p4.mark}}"></span></span>
+<span style="display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2"><span style="font-size: 17px; font-weight: 750; color: #F7F3EA">Make it or skip it?</span><span style="font-size: 12px; color: #BDB6AC">Decision</span><span style="font-size: 12px; font-weight: 600; margin-top: 4px; color: {{p4.stateColor}}">{{p4.stateText}}</span></span>
+</div>
+
+</div>
+</section>
+
+<section style="flex: 1; padding: 26px 32px 40px; background-color: #C98F5A; background-image: repeating-linear-gradient(90deg, #C98F5A 0 64px, #BE844F 64px 66px, #D19A64 66px 150px, #BE844F 150px 152px, #C48A55 152px 230px, #BE844F 230px 232px); border-top: 10px solid #9C6A3D; display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start">
+
+<div style="flex: 999 1 600px; min-width: 0; min-height: 420px; display: flex; align-items: center; justify-content: center; position: relative">
+
+<sc-if value="{{showEmpty}}" hint-placeholder-val="{{ true }}">
+<div class="enter" style="width: 380px; max-width: 100%; background: #FFFFFF; border-radius: 4px; padding: 28px; transform: rotate(-2deg); box-shadow: 0 16px 30px rgba(60,35,10,.35); display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Kalam', cursive; font-size: 28px; line-height: 1.2; color: #2B4F8F">what if you could just talk a spec out loud?</span>
+<span style="font-size: 14px; color: #4D5A50">What you typed when you made the craving. Jot it down turns it into intake.md.</span>
+</div>
+</sc-if>
+
+<sc-for list="{{reports}}" as="r" hint-placeholder-count="0">
+<sc-if value="{{r.show}}" hint-placeholder-val="{{ false }}">
+<div class="enter" style="width: 580px; max-width: 100%; background: #FFFEFA; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 34px rgba(60,35,10,.35)">
+<div style="border-top: 10px solid #2B2926; padding: 18px 28px 10px; border-bottom: 2px solid #E46A6A; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<span style="font-size: 24px; font-weight: 780">{{r.k}}</span>
+<span style="font-size: 13px; color: #4D5A50">{{r.p}} ({{r.file}})</span>
+</div>
+<div style="padding: 14px 28px 22px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #D6E5F2 35px, #D6E5F2 36px); display: flex; flex-direction: column; gap: 4px">
+<span class="write" style="animation-delay: .35s; font-size: 16px; line-height: 2.25">{{r.l1}}</span>
+<span class="write" style="animation-delay: .8s; font-size: 16px; line-height: 2.25">{{r.l2}}</span>
+<span class="write" style="animation-delay: 1.25s; font-size: 16px; line-height: 2.25">{{r.l3}}</span>
+</div>
+</div>
+</sc-if>
+</sc-for>
+
+<sc-if value="{{showDecision}}" hint-placeholder-val="{{ false }}">
+<div class="enter" style="width: 580px; max-width: 100%; background: #FFFEFA; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 34px rgba(60,35,10,.35)">
+<div style="border-top: 10px solid {{vColor}}; padding: 18px 28px 12px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="font-size: 34px; font-weight: 800; color: {{vInk}}">{{vK}}</span>
+<span style="font-size: 14px; color: #4D5A50">Decision: {{vP}} (decision.md)</span>
+</div>
+<div style="padding: 0 28px 22px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 17px; line-height: 1.55">{{vWhy}}</p>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; font-size: 15px; border-top: 1px solid #E2DED6; padding-top: 12px">
+<span>Is the problem real?</span><strong>{{s1}}</strong>
+<span>Is there enough evidence?</span><strong>{{s2}}</strong>
+<span>Is a dish sketched?</span><strong>{{s3}}</strong>
+</div>
+<div style="background: {{vNoteBg}}; border-radius: 8px; padding: 10px 14px; font-size: 15px; line-height: 1.5"><strong>{{vNoteK}}</strong> <span style="color: #4D5A50">({{vNoteP}})</span> {{vNote}}</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{handing}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; width: 640px; max-width: 100%; height: 360px">
+<div class="fly" style="position: absolute; left: 20px; top: 110px; width: 230px; background: #FFFFFF; border-radius: 4px; padding: 20px; box-shadow: 0 14px 26px rgba(60,35,10,.35); transform: rotate(-3deg)"><span style="font-family: 'Kalam', cursive; font-size: 24px; color: #2B4F8F">Voice notes to spec</span></div>
+<div class="appear" style="position: absolute; right: 50px; top: 40px; width: 250px; background: #FFFEFA; border-radius: 6px; overflow: hidden; box-shadow: 0 14px 26px rgba(60,35,10,.35)"><div style="border-top: 8px solid #2B2926; padding: 14px 18px 8px; border-bottom: 2px solid #E46A6A; font-size: 18px; font-weight: 780">Voice Notes to Spec</div><div style="padding: 10px 18px 14px; font-size: 13px; color: #4D5A50">New recipe card (spec)</div></div>
+<svg class="tinbump" width="260" height="130" viewBox="0 0 260 130" aria-hidden="true" style="position: absolute; right: 45px; bottom: 0"><rect x="10" y="20" width="240" height="100" rx="10" fill="#2F5D3F" stroke="#1E1C1A" stroke-width="4"></rect><rect x="4" y="8" width="252" height="22" rx="6" fill="#3F7A52" stroke="#1E1C1A" stroke-width="4"></rect><rect x="80" y="54" width="100" height="34" rx="4" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="3"></rect><text x="130" y="77" text-anchor="middle" font-size="16" font-weight="800" fill="#2B2926" font-family="Bricolage Grotesque, sans-serif">Recipe box</text></svg>
+</div>
+</sc-if>
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}">
+<form class="enter" style="width: 580px; max-width: 100%; background: #FFFEFA; border-radius: 10px; padding: 22px 26px; box-shadow: 0 18px 34px rgba(60,35,10,.35); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-size: 24px; font-weight: 780">New recipe card</span><span style="font-size: 13px; color: #4D5A50">Create spec, filled in from the craving</span></div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700">Name<input type="text" value="Voice Notes to Spec" style="font: inherit; font-weight: 500; font-size: 16px; padding: 10px 12px; border: 1px solid #B9B2A8; border-radius: 8px; color: #2B2926"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700">What we're making and why<textarea rows="3" style="font: inherit; font-weight: 500; font-size: 15px; line-height: 1.5; padding: 10px 12px; border: 1px solid #B9B2A8; border-radius: 8px; color: #2B2926; resize: vertical">Let devs paste a voice transcript into Create Spec and get a first draft. Typing the first draft is the slow part for 5 of 8 devs we asked.</textarea></label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px"><span style="font-weight: 700">Comes from:</span><span style="display: flex; align-items: center; gap: 6px; background: #EEF6F0; border: 1px solid #9CB8A3; border-radius: 999px; padding: 4px 12px"><span style="font-family: 'Kalam', cursive; font-size: 16px">Voice notes to spec</span> (idea)</span><span style="color: #4D5A50">The recipe will link back to it.</span></div>
+</form>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div class="enter" style="width: 480px; max-width: 100%; background: #FFFEFA; border-radius: 12px; padding: 22px 26px; box-shadow: 0 18px 34px rgba(60,35,10,.35); display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 22px; font-weight: 780">Writing the recipe</span>
+<span style="font-size: 15px; line-height: 1.5">Voice Notes to Spec is in the recipe box, on the stove. From here it's a recipe like any other: meal plan, prep, cooking.</span>
+<span style="font-size: 14px; color: #4D5A50">This craving now lists it under "Recipes made from this".</span>
+</div>
+</sc-if>
+
+</div>
+
+<aside aria-label="What's happening" style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFEFA; border-radius: 14px; padding: 18px 20px; box-shadow: 0 10px 22px rgba(60,35,10,.3); display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #4D5A50">What's happening</span>
+<span style="font-size: 20px; font-weight: 750; line-height: 1.25">{{headline}}</span>
+<span style="font-size: 15px; line-height: 1.5">{{plainLine}}</span>
+</div>
+<sc-if value="{{canAct}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="hint" onClick="{{act}}" style="min-height: 64px; border: 0; border-radius: 16px; background: #2B2926; color: #F7F3EA; font: inherit; padding: 10px 18px; display: flex; align-items: center; gap: 14px; cursor: pointer; text-align: left">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #E9E4DA; border: 3px solid #F4D35E; box-sizing: border-box; display: flex; justify-content: center; flex: none"><span style="width: 5px; height: 13px; border-radius: 3px; background: #2B2926; margin-top: 3px"></span></span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 18px; font-weight: 750">{{actK}}</span><span style="font-size: 13px; color: #BDB6AC">{{actP}}</span></span>
+</button>
+</sc-if>
+<sc-if value="{{busy}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 64px; border-radius: 16px; background: rgba(43,41,38,.82); color: #F7F3EA; padding: 10px 18px; display: flex; align-items: center; gap: 12px; box-sizing: border-box">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #F06A2B; flex: none"></span>
+<span style="font-size: 15px; line-height: 1.4">Working on it. The next button shows up when this is done.</span>
+</div>
+</sc-if>
+<button type="button" onClick="{{reset}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid #2B2926; background: #FFFEFA; color: #2B2926; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Start over</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #2B2926; background: rgba(255,254,250,.85); border-radius: 10px; padding: 10px 12px">Try the other verdicts with the Verdict tweak.</p>
+</aside>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"verdict":{"editor":"enum","options":["go","needs-clarification","kill"],"default":"go","section":"Story"},"speed":{"editor":"range","default":1,"min":0.5,"max":2,"step":0.25,"section":"Motion"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: 0, running: false, phase: 'assess' };
+  }
+  componentWillUnmount() { if (this.t) clearTimeout(this.t); }
+  renderVals() {
+    const stages = [
+      { k: 'Jot it down', p: 'Intake', cmd: '/speckit.assess.intake', run: 'Jotting it down', runP: 'The cook is writing your raw idea up as intake.md.', done: 'Jotted down', file: 'intake.md',
+        l: ['Idea: talk a feature through and get a first recipe card', 'Where it came from: the team retro, 3 people asked', 'Points at: the Create Spec dialog'] },
+      { k: 'Ask around', p: 'Research', cmd: '/speckit.assess.research', run: 'Asking around', runP: 'Gathering evidence for and against: users, other tools, prior art.', done: 'Asked around', file: 'research.md',
+        l: ['5 of 8 devs say typing the first draft is the slow part', 'Two tools turn voice into tickets; none into specs', 'Against it: noisy offices and privacy worries'] },
+      { k: "Who's hungry?", p: 'Problem', cmd: '/speckit.assess.define', run: "Finding who's hungry", runP: 'Defining the problem: who has it, the goal, and the cost of doing nothing.', done: 'Problem defined', file: 'problem.md',
+        l: ['Who: devs starting a new spec', 'Goal: a first draft in under 2 minutes', 'Cost of doing nothing: specs stay thin or get skipped'] },
+      { k: 'Sketch the dish', p: 'Concept', cmd: '/speckit.assess.shape', run: 'Sketching the dish', runP: 'Shaping two or three options with their size and trade-offs.', done: 'Dish sketched', file: 'concept.md',
+        l: ['A. Record inside VS Code and transcribe there (medium)', 'B. Paste a transcript into Create Spec (small)', 'Recommended: B first, A later if people use it'] },
+      { k: 'Make it or skip it?', p: 'Decision', cmd: '/speckit.assess.decide', run: 'Deciding', runP: 'Scoring the idea and giving a verdict.', done: 'Decided', file: 'decision.md', l: ['', '', ''] }
+    ];
+    const V = {
+      'go': { k: 'Cook it', p: 'go', color: '#3F8F5A', ink: '#1F4029', why: 'The problem is real, the evidence holds up, and option B is small enough to try first.', s: ['Strong', 'Adequate', 'Yes'], noteK: 'Handoff', noteP: 'what the recipe starts with', note: 'Option B, the goal of a draft in 2 minutes, and the 5 of 8 finding.', noteBg: '#E3F0E6', act: 'Turn it into a recipe', actP: 'Create spec from this idea', badge: 'Cook it' },
+      'needs-clarification': { k: 'Needs more info', p: 'needs-clarification', color: '#D9A33A', ink: '#6B4A12', why: 'The problem looks real, but nothing shows people would rather talk than type.', s: ['Strong', 'Thin', 'Yes'], noteK: "What's blocking", noteP: 'the gap to fill', note: 'Ask five devs to try dictating one spec and report back.', noteBg: '#FFF8DC', act: 'Keep mulling it over', actP: 'Continue assessment', badge: 'Needs more info' },
+      'kill': { k: 'Skip it', p: 'kill', color: '#6A756C', ink: '#2B2926', why: 'Privacy rules out sending voice to a cloud service, and that is the only way that works well today.', s: ['Weak', 'Adequate', 'Yes'], noteK: 'Bring it back if', noteP: 'revisit trigger', note: 'Good transcription can run fully on the laptop.', noteBg: '#EDEBE6', act: 'Start from the napkin', actP: 'Reopen from intake', badge: 'Skip it' }
+    };
+    const verdict = V[this.props.verdict] ? this.props.verdict : 'go';
+    const v = V[verdict];
+    const speed = this.props.speed ?? 1;
+    const d = this.state.done;
+    const running = this.state.running;
+    const phase = this.state.phase;
+    const decided = d >= 5;
+
+    const cell = (s, i) => {
+      const isDone = i < d;
+      const isLit = i === d && running;
+      const isNext = i === d && !running && !decided;
+      return {
+        cold: !isDone && !isLit, lit: isLit, done: isDone,
+        doneGo: isDone && i === 4 && verdict === 'go', doneMore: isDone && i === 4 && verdict === 'needs-clarification', doneSkip: isDone && i === 4 && verdict === 'kill',
+        knob: isLit ? 'rotate(130deg)' : 'rotate(0deg)',
+        mark: isDone ? '#3F8F5A' : (isLit ? '#F06A2B' : '#2B2926'),
+        cellBg: isLit ? '#3A3734' : (isNext ? 'rgba(244,211,94,.10)' : 'transparent'),
+        stateText: isDone ? (i === 4 ? v.k : s.done) : (isLit ? s.run : (isNext ? 'Your move' : 'Waiting')),
+        stateColor: isDone ? (i === 4 && verdict !== 'go' ? '#F4D35E' : '#8FD1A3') : (isLit ? '#FFB27A' : (isNext ? '#F4D35E' : '#8E877E'))
+      };
+    };
+    const c = stages.map(cell);
+    const view = running ? d : d - 1;
+    const inAssess = phase === 'assess';
+    const reports = stages.slice(0, 4).map((s, i) => ({ show: inAssess && !decided && view === i, k: s.k, p: s.p, file: s.file, l1: s.l[0], l2: s.l[1], l3: s.l[2] }));
+
+    let headline, plainLine, statusK, statusP, badgeBg, badgeBorder, badgeDot, actK = '', actP = '';
+    if (phase === 'handing') {
+      headline = 'Napkin to recipe card.'; plainLine = 'The idea becomes a new spec, filled in from the decision.';
+      statusK = 'Cook it'; statusP = 'go'; badgeBg = '#E3F0E6'; badgeBorder = '#3F8F5A'; badgeDot = '#3F8F5A';
+    } else if (phase === 'form') {
+      headline = 'Check the new recipe card.'; plainLine = 'Edit anything, then write the recipe. It runs /specify like any new spec.';
+      statusK = 'Cook it'; statusP = 'go'; badgeBg = '#E3F0E6'; badgeBorder = '#3F8F5A'; badgeDot = '#3F8F5A';
+      actK = 'Write the recipe'; actP = 'Runs /specify';
+    } else if (phase === 'sent') {
+      headline = 'On the stove.'; plainLine = 'The spec exists and links back to this idea. Open it from the recipe box.';
+      statusK = 'Became a recipe'; statusP = 'go, spec created'; badgeBg = '#E3F0E6'; badgeBorder = '#3F8F5A'; badgeDot = '#3F8F5A';
+    } else if (decided) {
+      headline = v.k + '.'; plainLine = v.why;
+      statusK = v.badge; statusP = v.p; badgeBg = '#FFFEFA'; badgeBorder = v.color; badgeDot = v.color;
+      actK = v.act; actP = v.actP;
+    } else if (running) {
+      headline = stages[d].run + '...'; plainLine = stages[d].runP;
+      statusK = 'Mulling it over'; statusP = 'Assessing, ' + stages[d].p.toLowerCase(); badgeBg = '#FFF4EC'; badgeBorder = '#F06A2B'; badgeDot = '#F06A2B';
+    } else {
+      headline = d === 0 ? 'A fresh craving.' : stages[d - 1].done + '.';
+      plainLine = d === 0 ? 'Jot it down and the cook writes it up properly, so you can decide whether it is worth cooking.' : 'Read it over, then ' + ['jot it down', 'ask around', "find out who's hungry", 'sketch the dish', 'decide whether to make it'][d] + ' (' + stages[d].p + ').';
+      statusK = 'Mulling it over'; statusP = 'Assessing'; badgeBg = '#FFFEFA'; badgeBorder = '#9CA89F'; badgeDot = '#9CA89F';
+      actK = stages[d].k; actP = 'Runs ' + stages[d].cmd;
+    }
+
+    const act = () => {
+      const st = this.state;
+      if (st.running) return;
+      if (st.phase === 'form') { this.setState({ phase: 'sent' }); return; }
+      if (st.done >= 5) {
+        if (verdict === 'go') {
+          this.setState({ phase: 'handing' });
+          this.t = setTimeout(() => this.setState({ phase: 'form' }), 2000);
+        } else if (verdict === 'kill') {
+          this.setState({ done: 0, phase: 'assess' });
+        } else {
+          this.setState({ done: 3, phase: 'assess' });
+        }
+        return;
+      }
+      const step = st.done;
+      this.setState({ running: true });
+      this.t = setTimeout(() => this.setState({ running: false, done: step + 1 }), 2600 / speed);
+    };
+    const reset = () => { if (this.t) clearTimeout(this.t); this.setState({ done: 0, running: false, phase: 'assess' }); };
+
+    return {
+      p0: c[0], p1: c[1], p2: c[2], p3: c[3], p4: c[4],
+      reports,
+      showEmpty: inAssess && d === 0 && !running,
+      showDecision: inAssess && decided,
+      handing: phase === 'handing', showForm: phase === 'form', sent: phase === 'sent',
+      vK: v.k, vP: v.p, vColor: v.color, vInk: v.ink, vWhy: v.why, s1: v.s[0], s2: v.s[1], s3: v.s[2],
+      vNoteK: v.noteK, vNoteP: v.noteP, vNote: v.note, vNoteBg: v.noteBg,
+      headline, plainLine, statusK, statusP, badgeBg, badgeBorder, badgeDot, actK, actP,
+      canAct: !running && phase !== 'handing' && phase !== 'sent',
+      busy: running || phase === 'handing',
+      act, reset
+    };
+  }
+}
+</script>
+</body>
+</html>

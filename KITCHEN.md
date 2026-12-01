@@ -274,4 +274,38 @@ Rules for changing it:
 - A component asks `navState.value?.skin === 'kitchen'` and falls back to the classic markup; classic markup and class names stay exactly as upstream has them, so merges stay small.
 - Animations live only under `.kart[data-state='lit']`; a station that is waiting or done does not move.
 
-Not built yet: the Overview page, review margin notes, the Ideas and Bugs sidebar panes and the panel's labels, a dark "kitchen at night" palette, bundled Bricolage Grotesque and Kalam font files (the webview's content policy blocks Google Fonts, so system fallbacks show until the files are added), and the idea-to-spec handoff animation.
+## Design references
+
+The approved screens live in `content/design/kitchen/` as `.dc.html` design-tool files (the same format as the Workflow Builder mockups beside them). Read them for layout, markup, SVG and animation keyframes; they are references, not code to ship. Each file is plain HTML inside `<x-dc>` with a `renderVals()` script that drives its states.
+
+| File | What it shows |
+| --- | --- |
+| `Kitchen.dc.html` | The bold treatment: tile wall, the line of stations with one animation per step, the butcher-block counter where each step's output lands, the "What's happening" card and the knob button. The target look for the spec viewer. |
+| `Main.dc.html` | The spec viewer while the plan runs: header, vertical stove rail, recipe-card document, footer, Kitchen words toggle. |
+| `Cooking.dc.html` | The task list during implement: phases, batches (waves), line cooks, the doneness gauge. |
+| `Review.dc.html` | Margin notes: pending, being written, stirred in; the Stir in N notes footer. |
+| `Overview.dc.html` | How it turned out: cook times, Snack/Supper/Holiday feast, boundaries, taste-tested vs took their word, cook's calls, every ingredient accounted for. |
+| `Idea.dc.html` | An idea's five steps with their animations, the three verdicts, and the napkin-to-recipe-card handoff into a pre-filled Create Spec form. |
+| `Bug.dc.html` | A bug's three steps, the What happened timeline, the three outcomes, and the proposed Too big to patch? Write a recipe action. |
+| `Panel.dc.html` | The sidebar: Recipe box, Cravings, Kitchen mishaps, the links between them, the Kitchen words toggle. |
+| `Lifecycle.dc.html` | Every status in order and the button or command that moves it on. |
+
+## Remaining work
+
+What is built: the setting, the vocabulary module, the theme, the station pictures on the rail (specs, bugs and ideas), the header badge and questions button, the Overview label, and the footer labels. Everything below is still to do, roughly in this order. Each item keeps classic untouched and every word in the vocabulary above.
+
+1. **Verify what exists.** `npm ci`, the three check levels from `CLAUDE.md`, then F5 with `speckit.viewer.skin` set to `kitchen` on the demo fixtures in `specs/_0N_demo-*`. Run the regenerate steps the branch skipped: `npm run canvas:build`, `npm run mod:build`, `npm run clips:capture`, and commit their output. Fix anything that does not match the design references.
+2. **Fonts.** Bundle Bricolage Grotesque and Kalam (both SIL Open Font License) as `.woff2` files the webview can load under its content policy, with `@font-face` in `kitchen.css`, the `.vsix` packing rules from `CLAUDE.md`, and the licence files.
+3. **Kitchen words toggle.** A quick way to flip between kitchen and plain words without opening Settings (the design puts it at the foot of the panel and the rail), writing `speckit.viewer.skin`.
+4. **Overview page** in the kitchen, per `Overview.dc.html`, using the vocabulary's review-and-overview table.
+5. **Review margin notes**: handwritten notes, Not stirred in yet and Stirred in states, per `Review.dc.html`.
+6. **Stories.** A kitchen variant beside the existing stories for every component this skin touches, so the clip capture and the visual checks cover it.
+7. **The sidebar panes**: Recipe box, Cravings and Kitchen mishaps labels, groups and icons per `Panel.dc.html`, behind the same setting, including the From a craving and Became a recipe links.
+8. **Ideas and bugs pages**: verdict and outcome badges, the What happened timeline labels, per `Idea.dc.html` and `Bug.dc.html`.
+9. **The counter moment**: when a step finishes, its output lands on the counter with one entrance animation, as in `Kitchen.dc.html`; the served moment (cover lifts, bell rings) on completion.
+10. **The idea-to-spec handoff animation** from `Idea.dc.html`, played when Create spec from this idea runs.
+11. **Dark mode**: a "kitchen at night" palette for dark VS Code themes, meeting the same contrast rules.
+12. **Site docs**: one page under `apps/website/src/content/docs/` explaining the skin, per the one-owner table.
+13. **Later, separately**: the Too big to patch? Write a recipe bug-to-spec proposal is new behaviour, not a skin; build it only after the skin is done, and keep it behind its own decision.
+
+Done means: classic renders exactly as upstream; every kitchen screen matches its design reference; `npm run test:all` passes; reduced motion stops every animation; and contrast meets WCAG AA in light and dark.

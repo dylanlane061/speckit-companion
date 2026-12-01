@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spec viewer, plan simmering</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#DCEBDF}
+a{color:#2F5D3F}a:hover{color:#1F4029}
+button:focus-visible,a:focus-visible{outline:3px solid #F06A2B;outline-offset:2px}
+.glow{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 2px rgba(240,106,43,.55))}50%{filter:drop-shadow(0 0 12px rgba(240,106,43,.95))}}
+@media (prefers-reduced-motion: reduce){.glow{animation:none;filter:drop-shadow(0 0 8px rgba(240,106,43,.8))}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #DCEBDF; color: #2B2926; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; padding-bottom: 120px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px 32px; border-bottom: 1px solid #B9D3BF">
+<div style="display: flex; align-items: center; gap: 16px; min-width: 0">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 15h24v10a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#2B2926"></path><path d="M3 15h30" stroke="#2B2926" stroke-width="3" stroke-linecap="round"></path><path d="M13 10c0-2 2-2 2-4M18 10c0-2 2-2 2-4M23 10c0-2 2-2 2-4" stroke="#F06A2B" stroke-width="2" stroke-linecap="round" fill="none"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; font-weight: 600; color: #4D5A50">Spec Kitchen</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -0.01em; line-height: 1.1">Profile Photo Upload</h1>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; background: #FFF4EC; border: 1px solid #F3B48F; border-radius: 999px; padding: 6px 14px 6px 10px">
+<span class="glow" style="width: 10px; height: 10px; border-radius: 50%; background: #F06A2B"></span>
+<span style="display: flex; flex-direction: column; line-height: 1.1">
+<span style="font-size: 14px; font-weight: 700; color: #8A3410">{{L.badge}}</span>
+<sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; color: #8A3410">{{P.badge}}</span></sc-if>
+</span>
+</div>
+</div>
+<dl style="display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; font-size: 13px">
+<div style="display: flex; flex-direction: column"><dt style="color: #4D5A50">Branch</dt><dd style="margin: 0; font-weight: 600">042-profile-photo</dd></div>
+<div style="display: flex; flex-direction: column"><dt style="color: #4D5A50">{{L.cook}}</dt><dd style="margin: 0; font-weight: 600">Claude Code</dd></div>
+<div style="display: flex; flex-direction: column"><dt style="color: #4D5A50">Started</dt><dd style="margin: 0; font-weight: 600">Nov 30, 6:12 PM</dd></div>
+</dl>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; padding: 28px 32px; align-items: flex-start">
+
+<nav aria-label="Steps" style="flex: 1 1 260px; max-width: 300px; display: flex; flex-direction: column; gap: 14px">
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #EEF6F0; border: 1px solid #B9D3BF; text-decoration: none; color: #2B2926">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="19" rx="15" ry="9" fill="#FFFFFF" stroke="#2B2926" stroke-width="2"></ellipse><ellipse cx="17" cy="18" rx="9" ry="5" fill="none" stroke="#9CB8A3" stroke-width="2"></ellipse></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 16px; font-weight: 700">{{L.overview}}</span><sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #4D5A50">{{P.overview}}</span></sc-if></span>
+</a>
+
+<div style="background: #2B2926; border-radius: 18px; padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 0 0 3px #3A3734">
+<span style="font-size: 12px; color: #BDB6AC; padding: 0 6px 6px">The stove</span>
+
+<a href="#" aria-current="page" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: #3A3734; text-decoration: none; color: #F7F3EA">
+<span style="position: relative; display: flex">
+<svg width="52" height="52" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1E1C1A" stroke="#4A4642" stroke-width="2"></circle><circle cx="28" cy="28" r="19" fill="none" stroke="#5A5550" stroke-width="3"></circle><circle cx="28" cy="28" r="12" fill="none" stroke="#5A5550" stroke-width="3"></circle><circle cx="28" cy="28" r="5" fill="#5A5550"></circle></svg>
+<svg width="22" height="22" viewBox="0 0 22 22" style="position: absolute; right: -4px; bottom: -2px" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0"><span style="font-size: 16px; font-weight: 700">{{L.spec}}</span><sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #BDB6AC">{{P.spec}}</span></sc-if></span>
+<span style="font-size: 12px; color: #BDB6AC; font-variant-numeric: tabular-nums">2m 04s</span>
+</a>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; text-decoration: none; color: #F7F3EA">
+<svg class="glow" width="52" height="52" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1E1C1A" stroke="#4A4642" stroke-width="2"></circle><circle cx="28" cy="28" r="19" fill="none" stroke="#F06A2B" stroke-width="3"></circle><circle cx="28" cy="28" r="12" fill="none" stroke="#F58A4E" stroke-width="3"></circle><circle cx="28" cy="28" r="5" fill="#FFB27A"></circle></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0"><span style="font-size: 16px; font-weight: 700">{{L.plan}}</span><sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #BDB6AC">{{P.plan}}</span></sc-if><span style="font-size: 12px; color: #FFB27A; margin-top: 2px">{{L.simmer}}</span></span>
+<span style="font-size: 12px; color: #FFB27A; font-variant-numeric: tabular-nums">1m 18s</span>
+</a>
+<div style="display: flex; flex-direction: column; gap: 2px; padding-left: 74px">
+<span style="font-size: 13px; color: #8E877E">{{P.research}}</span>
+<span style="font-size: 13px; color: #8E877E">{{P.datamodel}}</span>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; color: #8E877E">
+<svg width="52" height="52" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1E1C1A" stroke="#4A4642" stroke-width="2"></circle><circle cx="28" cy="28" r="19" fill="none" stroke="#45413D" stroke-width="3"></circle><circle cx="28" cy="28" r="12" fill="none" stroke="#45413D" stroke-width="3"></circle><circle cx="28" cy="28" r="5" fill="#45413D"></circle></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 16px; font-weight: 700">{{L.tasks}}</span><sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px">{{P.tasks}}</span></sc-if><span style="font-size: 12px; margin-top: 2px">{{L.cold}}</span></span>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #EEF6F0; border: 1px solid #B9D3BF">
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 14px; font-weight: 700">Kitchen words</span><span style="font-size: 12px; color: #4D5A50">Off shows plain Spec Kit terms</span></span>
+<button type="button" onClick="{{togglePlain}}" aria-pressed="{{kitchenOn}}" aria-label="Kitchen words" style="width: 52px; height: 30px; border-radius: 999px; border: 0; padding: 3px; background: {{toggleBg}}; display: flex; justify-content: {{toggleJustify}}; cursor: pointer"><span style="width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; max-width: 780px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: #4D5A50">
+<span><strong style="color: #2B2926">4</strong> ingredients</span>
+<span><strong style="color: #2B2926">0 of 4</strong> on the prep list</span>
+<span><strong style="color: #2B2926">3m 22s</strong> on the stove</span>
+</div>
+
+<article style="background: #FFFEFA; border-radius: 6px; box-shadow: 0 1px 0 #B9D3BF, 0 12px 28px rgba(43,41,38,.12); overflow: hidden">
+<div style="border-top: 10px solid #2B2926; padding: 28px 40px 8px; border-bottom: 2px solid #E46A6A">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<span style="font-family: 'Kalam', cursive; font-size: 20px; color: #2F5D3F">From the kitchen of: Dylan</span>
+<span style="font-size: 12px; color: #4D5A50">{{L.spec}}<sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}">, spec.md</sc-if></span>
+</div>
+<h2 style="margin: 6px 0 12px; font-size: 34px; font-weight: 780; letter-spacing: -0.015em; line-height: 1.1">Profile Photo Upload</h2>
+</div>
+<div style="padding: 20px 40px 36px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #D6E5F2 31px, #D6E5F2 32px); display: flex; flex-direction: column; gap: 28px">
+
+<p style="margin: 0; font-size: 17px; line-height: 1.75; max-width: 64ch">Members want their own face next to their comments instead of a grey circle. This lets a member upload a photo, crop it square, and see it everywhere their name shows.</p>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; gap: 10px"><h3 style="margin: 0; font-size: 21px; font-weight: 750">{{L.ingredients}}</h3><sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #4D5A50">{{P.ingredients}}</span></sc-if></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<li style="display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.5"><span style="flex: none; font-size: 12px; font-weight: 700; color: #2F5D3F; background: #E3F0E6; border-radius: 4px; padding: 2px 7px; font-variant-numeric: tabular-nums">FR-001</span><span>A member can upload a JPG or PNG up to 5 MB from their profile page.</span></li>
+<li style="display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.5"><span style="flex: none; font-size: 12px; font-weight: 700; color: #2F5D3F; background: #E3F0E6; border-radius: 4px; padding: 2px 7px; font-variant-numeric: tabular-nums">FR-002</span><span>The member crops the photo to a square before it saves.</span></li>
+<li style="display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.5"><span style="flex: none; font-size: 12px; font-weight: 700; color: #2F5D3F; background: #E3F0E6; border-radius: 4px; padding: 2px 7px; font-variant-numeric: tabular-nums">FR-003</span><span>A new photo replaces the old one; the old file is deleted.</span></li>
+<li style="display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.5"><span style="flex: none; font-size: 12px; font-weight: 700; color: #2F5D3F; background: #E3F0E6; border-radius: 4px; padding: 2px 7px; font-variant-numeric: tabular-nums">FR-004</span><span>Members without a photo show their initials on a colored circle.</span></li>
+</ul>
+</section>
+
+<section style="border: 2px solid #2B2926; border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; background: #FFFEFA">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; align-items: baseline; gap: 10px"><h3 style="margin: 0; font-size: 19px; font-weight: 750">{{L.course}}</h3><sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #4D5A50">{{P.course}}</span></sc-if></div>
+<span style="font-size: 12px; font-weight: 700; color: #2B2926; background: #F4D35E; border-radius: 999px; padding: 3px 10px">P1</span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">As a member, I set my own profile photo so people recognize me in threads.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 15px; font-weight: 700">{{L.taste}}</span><sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #4D5A50">{{P.taste}}</span></sc-if></div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 12px; font-size: 15px; line-height: 1.5">
+<span style="font-weight: 700; color: #2F5D3F">Given</span><span>I'm signed in with no photo</span>
+<span style="font-weight: 700; color: #2F5D3F">When</span><span>I upload a 2 MB PNG and crop it</span>
+<span style="font-weight: 700; color: #2F5D3F">Then</span><span>my square photo shows on my profile and my comments</span>
+</div>
+<span style="font-size: 13px; color: #4D5A50">2 more taste tests</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 10px"><h3 style="margin: 0; font-size: 21px; font-weight: 750">{{L.notMenu}}</h3><sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #4D5A50">{{P.notMenu}}</span></sc-if></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">Animated GIFs, team logos, and pulling photos from Gravatar.</p>
+</section>
+
+<section style="background: #FFF8DC; border: 1px dashed #B7791F; border-radius: 10px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 280px">
+<div style="display: flex; align-items: baseline; gap: 10px"><h3 style="margin: 0; font-size: 18px; font-weight: 750">{{L.grandma}}</h3><sc-if value="{{showSub}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #6B4A12">{{P.grandma}}</span></sc-if></div>
+<p style="margin: 0; font-family: 'Kalam', cursive; font-size: 19px; line-height: 1.4; color: #4A3410">Should a member be able to remove their photo and go back to initials?</p>
+</div>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid #2B2926; background: #FFFEFA; color: #2B2926; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{L.settle}}</button>
+</section>
+
+</div>
+</article>
+</div>
+
+<aside aria-label="On this card" style="flex: 1 1 180px; max-width: 220px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; padding-top: 34px">
+<span style="font-weight: 700">On this card</span>
+<a href="#" style="text-decoration: none">Why we're making it</a>
+<a href="#" style="text-decoration: none">{{L.ingredients}}</a>
+<a href="#" style="text-decoration: none">{{L.course}}</a>
+<a href="#" style="text-decoration: none">{{L.notMenu}}</a>
+<a href="#" style="text-decoration: none">{{L.grandma}}</a>
+</aside>
+</main>
+</div>
+
+<div style="position: fixed; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; padding: 0 16px; pointer-events: none">
+<div style="pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; background: rgba(43,41,38,.94); color: #F7F3EA; border-radius: 18px; padding: 12px 12px 12px 20px; box-shadow: 0 14px 30px rgba(43,41,38,.3); max-width: 960px">
+<span class="glow" style="width: 12px; height: 12px; border-radius: 50%; background: #F06A2B; flex: none"></span>
+<span style="font-size: 15px; flex: 1 1 280px">{{L.footerRun}}</span>
+<button type="button" disabled="" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #5A5550; background: transparent; color: #BDB6AC; font: inherit; font-size: 15px; font-weight: 600">{{L.other}}</button>
+<button type="button" disabled="" style="min-height: 44px; padding: 0 20px; border-radius: 12px; border: 0; background: #5A5550; color: #D8D2C8; font: inherit; font-size: 15px; font-weight: 700">{{L.next}}</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"plain":{"editor":"boolean","default":false,"section":"Labels"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { plain: null };
+  }
+  renderVals() {
+    const K = {
+      badge: 'Planning the meal', cook: 'Cook', overview: "How it's going", spec: 'Recipe card', plan: 'Meal plan',
+      research: 'Research', datamodel: 'Data model', tasks: 'Prep list', ingredients: 'Ingredients',
+      course: "The diner's order", taste: 'How it should taste', notMenu: 'Not on the menu', grandma: 'Questions for the chef',
+      footerRun: 'Let it simmer. Buttons come back when the plan comes off the stove.', next: 'Next up: Prep',
+      other: 'More actions', simmer: 'Simmering', cold: 'Waits for the plan', settle: 'Answer them'
+    };
+    const P = {
+      badge: 'Planning', cook: 'Assistant', overview: 'Overview', spec: 'Specification', plan: 'Plan',
+      research: 'Research', datamodel: 'Data model', tasks: 'Tasks', ingredients: 'Requirements',
+      course: 'User story', taste: 'Acceptance scenarios', notMenu: 'Non-goals', grandma: 'Open questions',
+      footerRun: 'Step running, actions unlock when it settles.', next: 'Next: Tasks',
+      other: 'Other actions', simmer: 'Running', cold: 'Not started', settle: 'Clarify'
+    };
+    const plain = this.state.plain === null ? !!this.props.plain : this.state.plain;
+    return {
+      L: plain ? P : K,
+      P: P,
+      showSub: !plain,
+      kitchenOn: plain ? 'false' : 'true',
+      toggleBg: plain ? '#9CA89F' : '#2F5D3F',
+      toggleJustify: plain ? 'flex-start' : 'flex-end',
+      togglePlain: () => this.setState({ plain: !plain })
+    };
+  }
+}
+</script>
+</body>
+</html>

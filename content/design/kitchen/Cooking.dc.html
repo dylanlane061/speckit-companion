@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prep list, cooking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#DCEBDF}
+a{color:#2F5D3F}a:hover{color:#1F4029}
+button:focus-visible,a:focus-visible{outline:3px solid #F06A2B;outline-offset:2px}
+.glow{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 2px rgba(240,106,43,.55))}50%{filter:drop-shadow(0 0 12px rgba(240,106,43,.95))}}
+@media (prefers-reduced-motion: reduce){.glow{animation:none;filter:drop-shadow(0 0 8px rgba(240,106,43,.8))}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #DCEBDF; color: #2B2926; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; padding-bottom: 120px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px 32px; border-bottom: 1px solid #B9D3BF">
+<div style="display: flex; align-items: center; gap: 16px; min-width: 0">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 15h24v10a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#2B2926"></path><path d="M3 15h30" stroke="#2B2926" stroke-width="3" stroke-linecap="round"></path><path d="M13 10c0-2 2-2 2-4M18 10c0-2 2-2 2-4M23 10c0-2 2-2 2-4" stroke="#F06A2B" stroke-width="2" stroke-linecap="round" fill="none"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; font-weight: 600; color: #4D5A50">Spec Kitchen</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -0.01em; line-height: 1.1">Profile Photo Upload</h1>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; background: #FFF4EC; border: 1px solid #F3B48F; border-radius: 999px; padding: 6px 14px 6px 10px">
+<span class="glow" style="width: 10px; height: 10px; border-radius: 50%; background: #F06A2B"></span>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 14px; font-weight: 700; color: #8A3410">Cookin'</span><span style="font-size: 11px; color: #8A3410">Implementing</span></span>
+</div>
+</div>
+<dl style="display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; font-size: 13px">
+<div style="display: flex; flex-direction: column"><dt style="color: #4D5A50">Line cooks</dt><dd style="margin: 0; font-weight: 600">2 working</dd></div>
+<div style="display: flex; flex-direction: column"><dt style="color: #4D5A50">Cook</dt><dd style="margin: 0; font-weight: 600">Claude Code</dd></div>
+<div style="display: flex; flex-direction: column"><dt style="color: #4D5A50">Last done</dt><dd style="margin: 0; font-weight: 600">T002, 40s ago</dd></div>
+</dl>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; padding: 28px 32px; align-items: flex-start">
+
+<nav aria-label="Steps" style="flex: 1 1 260px; max-width: 300px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #2B2926; border-radius: 18px; padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 0 0 3px #3A3734">
+<span style="font-size: 12px; color: #BDB6AC; padding: 0 6px 6px">The stove</span>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; text-decoration: none; color: #F7F3EA">
+<span style="position: relative; display: flex"><svg width="44" height="44" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1E1C1A" stroke="#4A4642" stroke-width="2"></circle><circle cx="28" cy="28" r="19" fill="none" stroke="#5A5550" stroke-width="3"></circle><circle cx="28" cy="28" r="12" fill="none" stroke="#5A5550" stroke-width="3"></circle></svg><svg width="20" height="20" viewBox="0 0 22 22" style="position: absolute; right: -4px; bottom: -2px" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="display: flex; flex-direction: column; line-height: 1.2; flex: 1"><span style="font-size: 15px; font-weight: 700">Recipe card</span><span style="font-size: 12px; color: #BDB6AC">Specification</span></span>
+</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; text-decoration: none; color: #F7F3EA">
+<span style="position: relative; display: flex"><svg width="44" height="44" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1E1C1A" stroke="#4A4642" stroke-width="2"></circle><circle cx="28" cy="28" r="19" fill="none" stroke="#5A5550" stroke-width="3"></circle><circle cx="28" cy="28" r="12" fill="none" stroke="#5A5550" stroke-width="3"></circle></svg><svg width="20" height="20" viewBox="0 0 22 22" style="position: absolute; right: -4px; bottom: -2px" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="display: flex; flex-direction: column; line-height: 1.2; flex: 1"><span style="font-size: 15px; font-weight: 700">Meal plan</span><span style="font-size: 12px; color: #BDB6AC">Plan</span></span>
+</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: #3A3734; text-decoration: none; color: #F7F3EA">
+<svg class="glow" width="52" height="52" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1E1C1A" stroke="#4A4642" stroke-width="2"></circle><circle cx="28" cy="28" r="19" fill="none" stroke="#F06A2B" stroke-width="3"></circle><circle cx="28" cy="28" r="12" fill="none" stroke="#F58A4E" stroke-width="3"></circle><circle cx="28" cy="28" r="5" fill="#FFB27A"></circle></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.2; flex: 1"><span style="font-size: 16px; font-weight: 700">Prep list</span><span style="font-size: 12px; color: #BDB6AC">Tasks</span><span style="font-size: 12px; color: #FFB27A; margin-top: 2px">Cookin', 50%</span></span>
+</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; max-width: 1000px; display: flex; flex-direction: column; gap: 20px">
+
+<section aria-label="Doneness" style="background: #FFFEFA; border-radius: 14px; padding: 22px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 36px; box-shadow: 0 1px 0 #B9D3BF">
+<svg width="220" height="128" viewBox="0 0 220 128" role="img" aria-label="Doneness gauge at 50 percent">
+<path d="M20 110 A90 90 0 0 1 80 26" fill="none" stroke="#F3B48F" stroke-width="18"></path>
+<path d="M80 26 A90 90 0 0 1 140 26" fill="none" stroke="#F06A2B" stroke-width="18"></path>
+<path d="M140 26 A90 90 0 0 1 200 110" fill="none" stroke="#E2DED6" stroke-width="18"></path>
+<line x1="110" y1="110" x2="110" y2="34" stroke="#2B2926" stroke-width="5" stroke-linecap="round"></line>
+<circle cx="110" cy="110" r="10" fill="#2B2926"></circle>
+<text x="20" y="126" font-size="12" fill="#4D5A50" font-family="Bricolage Grotesque">Raw</text>
+<text x="172" y="126" font-size="12" fill="#4D5A50" font-family="Bricolage Grotesque">Done</text>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 260px">
+<span style="font-size: 14px; color: #4D5A50">Meat thermometer (task progress)</span>
+<span style="font-size: 44px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">Halfway there</span>
+<span style="font-size: 16px">4 of 8 tasks done. 2 line cooks are working on the diner's order.</span>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #2B2926; background: #2B2926; color: #F7F3EA; font: inherit; font-size: 14px; font-weight: 600">All dishes</button>
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #9CB8A3; background: transparent; color: #2B2926; font: inherit; font-size: 14px; font-weight: 600">Hide what's done</button>
+</div>
+</section>
+
+<section style="background: #FFFEFA; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 #B9D3BF">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 18px 26px; border-bottom: 1px solid #E2DED6">
+<div style="display: flex; align-items: baseline; gap: 10px"><h2 style="margin: 0; font-size: 20px; font-weight: 750">Phase 1: Shared setup</h2><span style="font-size: 13px; color: #4D5A50">What every dish needs first</span></div>
+<span style="font-size: 14px; font-weight: 600; color: #3F8F5A">4 of 4 done</span>
+</div>
+<div style="padding: 18px 26px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #4D5A50">Batch 1 (wave 1)</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="border: 1px solid #CFE3D4; background: #F1F8F3; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 22 22" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg><span style="font-size: 12px; font-weight: 700; color: #2F5D3F">T001</span></div>
+<span style="font-size: 15px">Add an avatar_url column to members</span>
+<span style="font-size: 13px; color: #4D5A50">Touched db/migrations/0042_avatar.sql</span>
+</div>
+<div style="border: 1px solid #CFE3D4; background: #F1F8F3; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 22 22" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg><span style="font-size: 12px; font-weight: 700; color: #2F5D3F">T002</span></div>
+<span style="font-size: 15px">Storage bucket and upload size limit</span>
+<span style="font-size: 13px; color: #4D5A50">Touched infra/storage.ts</span>
+</div>
+</div>
+</div>
+<span style="font-size: 13px; color: #4D5A50">Batch 2 (wave 2): 2 done, folded</span>
+</div>
+</section>
+
+<section style="background: #FFFEFA; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 #B9D3BF">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 18px 26px; border-bottom: 1px solid #E2DED6">
+<div style="display: flex; align-items: baseline; gap: 10px"><h2 style="margin: 0; font-size: 20px; font-weight: 750">Phase 2: The diner's order</h2><span style="font-size: 13px; color: #4D5A50">User story P1</span></div>
+<span style="font-size: 14px; font-weight: 600; color: #8A3410">0 of 4 done</span>
+</div>
+<div style="padding: 18px 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #4D5A50">Batch 1 (wave 1), cooked together</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="border: 2px solid #F06A2B; background: #FFF4EC; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="glow" style="width: 12px; height: 12px; border-radius: 50%; background: #F06A2B"></span><span style="font-size: 12px; font-weight: 700; color: #8A3410">T005</span><span style="font-size: 12px; color: #8A3410">Line cook 1 is on it</span></div>
+<span style="font-size: 15px">Upload endpoint with type and size checks</span>
+<span style="font-size: 13px; color: #6B3A1E">Builds FR-001</span>
+</div>
+<div style="border: 2px solid #F06A2B; background: #FFF4EC; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="glow" style="width: 12px; height: 12px; border-radius: 50%; background: #F06A2B"></span><span style="font-size: 12px; font-weight: 700; color: #8A3410">T006</span><span style="font-size: 12px; color: #8A3410">Line cook 2 is on it</span></div>
+<span style="font-size: 15px">Square crop dialog on the profile page</span>
+<span style="font-size: 13px; color: #6B3A1E">Builds FR-002</span>
+</div>
+</div>
+<span style="font-size: 13px; color: #4D5A50; margin-top: 8px">Batch 2 (wave 2), waits for batch 1</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="border: 1px dashed #B9B2A8; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; color: #4D5A50">
+<span style="font-size: 12px; font-weight: 700">T007</span>
+<span style="font-size: 15px; color: #2B2926">Delete the old file on replace</span>
+</div>
+<div style="border: 1px dashed #B9B2A8; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; color: #4D5A50">
+<span style="font-size: 12px; font-weight: 700">T008</span>
+<span style="font-size: 15px; color: #2B2926">Initials fallback avatar</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+<div style="position: fixed; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; padding: 0 16px; pointer-events: none">
+<div style="pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; background: rgba(43,41,38,.94); color: #F7F3EA; border-radius: 18px; padding: 12px 12px 12px 20px; box-shadow: 0 14px 30px rgba(43,41,38,.3); max-width: 960px">
+<span class="glow" style="width: 12px; height: 12px; border-radius: 50%; background: #F06A2B; flex: none"></span>
+<span style="font-size: 15px; flex: 1 1 280px">Don't open the oven door. Tasks tick off here as they finish.</span>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #8E877E; background: transparent; color: #F7F3EA; font: inherit; font-size: 15px; font-weight: 600">Peek in the oven (status)</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

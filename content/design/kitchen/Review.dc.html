@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Margin notes, review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#DCEBDF}
+a{color:#2F5D3F}a:hover{color:#1F4029}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #F06A2B;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #DCEBDF; color: #2B2926; font-family: 'Bricolage Grotesque', system-ui, sans-serif; padding: 32px 32px 140px; display: flex; flex-direction: column; align-items: center; gap: 20px">
+
+<div style="width: 100%; max-width: 1180px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; font-weight: 600; color: #4D5A50">Recipe card (Specification), ready for a look</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -0.01em">Profile Photo Upload</h1>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; background: #EEF6F0; border: 1px solid #9CB8A3; border-radius: 999px; padding: 6px 14px 6px 10px">
+<svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#3F8F5A"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 14px; font-weight: 700; color: #1F4029">Recipe written</span><span style="font-size: 11px; color: #1F4029">Specified</span></span>
+</div>
+</div>
+
+<div style="width: 100%; max-width: 1180px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+
+<article style="flex: 999 1 560px; min-width: 0; background: #FFFEFA; border-radius: 6px; box-shadow: 0 1px 0 #B9D3BF, 0 12px 28px rgba(43,41,38,.12); overflow: hidden">
+<div style="border-top: 10px solid #2B2926; padding: 24px 40px 10px; border-bottom: 2px solid #E46A6A">
+<h2 style="margin: 0; font-size: 24px; font-weight: 750">Ingredients <span style="font-size: 14px; font-weight: 500; color: #4D5A50">(Requirements)</span></h2>
+</div>
+<div style="padding: 16px 40px 32px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #D6E5F2 31px, #D6E5F2 32px); display: flex; flex-direction: column; gap: 6px">
+
+<div style="display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.6; padding: 6px 8px; border-radius: 6px; background: rgba(244,211,94,.35)">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2B2926; color: #F7F3EA; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
+<span style="flex: none; font-size: 12px; font-weight: 700; color: #2F5D3F; background: #E3F0E6; border-radius: 4px; padding: 2px 7px">FR-001</span>
+<span>A member can upload a JPG or PNG up to 5 MB from their profile page.</span>
+</div>
+
+<div style="display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.6; padding: 6px 8px">
+<span style="flex: none; width: 24px"></span>
+<span style="flex: none; font-size: 12px; font-weight: 700; color: #2F5D3F; background: #E3F0E6; border-radius: 4px; padding: 2px 7px">FR-002</span>
+<span>The member crops the photo to a square before it saves.</span>
+</div>
+
+<div style="display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.6; padding: 6px 8px; border-radius: 6px; background: rgba(63,143,90,.14)">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #3F8F5A; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+<span style="flex: none; font-size: 12px; font-weight: 700; color: #2F5D3F; background: #E3F0E6; border-radius: 4px; padding: 2px 7px">FR-003</span>
+<span>A new photo replaces the old one, and the old file is deleted within 24 hours.</span>
+</div>
+
+<div style="display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.6; padding: 6px 8px; border-radius: 6px; background: rgba(244,211,94,.35)">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #2B2926; color: #F7F3EA; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+<span style="flex: none; font-size: 12px; font-weight: 700; color: #2F5D3F; background: #E3F0E6; border-radius: 4px; padding: 2px 7px">FR-004</span>
+<span>Members without a photo show their initials on a colored circle.</span>
+</div>
+
+<div style="margin: 8px 0 0 38px; border: 2px solid #2B2926; border-radius: 10px; background: #FFFEFA; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<label for="note" style="font-size: 14px; font-weight: 700">Jot a note on FR-004</label>
+<textarea id="note" rows="3" style="font-family: 'Kalam', cursive; font-size: 19px; line-height: 1.4; border: 1px solid #B9B2A8; border-radius: 8px; padding: 10px 12px; resize: vertical; color: #2B2926; background: #FFFEFA">Pick the circle color from the member's name so it stays the same</textarea>
+<div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #B9B2A8; background: transparent; color: #2B2926; font: inherit; font-size: 15px; font-weight: 600">Cancel</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #2B2926; color: #F7F3EA; font: inherit; font-size: 15px; font-weight: 700">Save note</button>
+</div>
+</div>
+
+</div>
+</article>
+
+<aside aria-label="Margin notes" style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 750">Margin notes <span style="font-size: 13px; font-weight: 500; color: #4D5A50">(review comments)</span></h2>
+</div>
+
+<div style="background: #FFF8DC; border-radius: 4px; padding: 14px 16px 16px; box-shadow: 0 2px 0 #E8D79A, 0 8px 18px rgba(43,41,38,.1); transform: rotate(-0.6deg); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="width: 22px; height: 22px; border-radius: 50%; background: #2B2926; color: #F7F3EA; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
+<span style="font-size: 13px; font-weight: 700; color: #6B4A12">Not stirred in yet</span>
+<span style="font-size: 12px; color: #6B4A12">Pending, not sent yet</span>
+</div>
+<p style="margin: 0; font-family: 'Kalam', cursive; font-size: 19px; line-height: 1.35; color: #3A2A0C">HEIC too. Every iPhone photo is HEIC and folks will just get an error.</p>
+<span style="font-size: 12px; color: #6B4A12">Dylan, 2 min ago</span>
+</div>
+
+<div style="background: #FFFEFA; border: 1px solid #CFE3D4; border-radius: 4px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="width: 22px; height: 22px; border-radius: 50%; background: #3F8F5A; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+<span style="font-size: 13px; font-weight: 700; color: #1F4029">Stirred in</span>
+<span style="font-size: 12px; color: #1F4029">Applied to the card</span>
+</div>
+<p style="margin: 0; font-family: 'Kalam', cursive; font-size: 19px; line-height: 1.35; color: #4D5A50; text-decoration: line-through; text-decoration-color: #3F8F5A">Say when the old file goes away. Don't leave orphans in the bucket.</p>
+<span style="font-size: 13px; color: #1F4029">Changed FR-003: "deleted within 24 hours"</span>
+</div>
+
+<div style="background: #FFF8DC; border-radius: 4px; padding: 14px 16px 16px; box-shadow: 0 2px 0 #E8D79A, 0 8px 18px rgba(43,41,38,.1); transform: rotate(0.5deg); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="width: 22px; height: 22px; border-radius: 50%; background: #2B2926; color: #F7F3EA; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+<span style="font-size: 13px; font-weight: 700; color: #6B4A12">Not stirred in yet</span>
+<span style="font-size: 12px; color: #6B4A12">Being written</span>
+</div>
+<p style="margin: 0; font-family: 'Kalam', cursive; font-size: 19px; line-height: 1.35; color: #3A2A0C">Pick the circle color from the member's name so it stays the same</p>
+</div>
+
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4D5A50">Notes wait until you stir them in. Stirring sends them all to the cook at once, and each one turns green once the recipe changes.</p>
+</aside>
+</div>
+
+<div style="position: fixed; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; padding: 0 16px; pointer-events: none">
+<div style="pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; background: rgba(43,41,38,.94); color: #F7F3EA; border-radius: 18px; padding: 12px 12px 12px 20px; box-shadow: 0 14px 30px rgba(43,41,38,.3); max-width: 1000px">
+<span style="font-size: 15px; flex: 1 1 240px">2 notes not stirred in yet. Stir them in, or move on to the meal plan.</span>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #8E877E; background: transparent; color: #F7F3EA; font: inherit; font-size: 15px; font-weight: 600">More actions</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 2px solid #F4D35E; background: transparent; color: #F4D35E; font: inherit; font-size: 15px; font-weight: 700; display: flex; flex-direction: column; justify-content: center; line-height: 1.1"><span>Stir in 2 notes</span><span style="font-size: 11px; font-weight: 500">Refine (2)</span></button>
+<button type="button" style="min-height: 44px; padding: 0 20px; border-radius: 12px; border: 0; background: #F7F3EA; color: #2B2926; font: inherit; font-size: 15px; font-weight: 700; display: flex; flex-direction: column; justify-content: center; line-height: 1.1"><span>Next up: Meal plan</span><span style="font-size: 11px; font-weight: 500">Next: Plan</span></button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

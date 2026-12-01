@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A kitchen mishap, find to fix</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#DCEBDF}
+button:focus-visible{outline:3px solid #F06A2B;outline-offset:3px}
+.smoke,.shrink,.tick,.twinkle{transform-box:fill-box;transform-origin:50% 50%}
+.smoke{opacity:0;animation:smoke 2.6s ease-out infinite}
+@keyframes smoke{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:.85}100%{transform:translateY(-44px) scale(1.5);opacity:0}}
+.peer{animation:peer 1.6s ease-in-out infinite alternate}
+@keyframes peer{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+.scrape{animation:scrape .5s ease-in-out infinite alternate}
+@keyframes scrape{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.shrink{animation:shrink 2.4s ease-in infinite}
+@keyframes shrink{0%{transform:scale(1);opacity:1}80%{transform:scale(.25);opacity:.2}100%{transform:scale(.25);opacity:0}}
+.twinkle{opacity:0;animation:twinkle 1.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.dip{animation:dip 1.6s ease-in-out infinite}
+@keyframes dip{0%,100%{transform:translateY(0)}35%{transform:translateY(12px)}55%{transform:translateY(12px)}}
+.tick{opacity:0;animation:tick 1.6s ease-out infinite}
+@keyframes tick{0%,55%{opacity:0;transform:scale(.4)}70%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.enter{animation:enter .6s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes enter{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.popin{animation:popin .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes popin{from{transform:scale(0)}to{transform:scale(1)}}
+.dots{animation:dots 1s steps(4) infinite}
+@keyframes dots{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.knob{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.hint{animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%,100%{box-shadow:0 0 0 0 rgba(244,211,94,0)}50%{box-shadow:0 0 0 6px rgba(244,211,94,.55)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.smoke{opacity:.6}.tick{opacity:1}.twinkle{opacity:1}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; color: #2B2926; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; background: #DCEBDF">
+
+<section style="padding: 22px 32px 0; background-color: #DCEBDF; background-image: linear-gradient(#EAF4EC 3px, transparent 3px), linear-gradient(90deg, #EAF4EC 3px, transparent 3px); background-size: 72px 36px; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 24h12" stroke="#8A5A33" stroke-width="4" stroke-linecap="round"></path><path d="M3 22h24l-2 6a3 3 0 0 1-3 2H8a3 3 0 0 1-3-2z" fill="#5A5550" stroke="#2B2926" stroke-width="2"></path><circle cx="12" cy="12" r="4" fill="#9C968C"></circle><circle cx="18" cy="8" r="3" fill="#BDB6AC"></circle></svg>
+<div style="display: flex; flex-direction: column; background: #FFFEFA; border-radius: 10px; padding: 6px 12px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="font-size: 13px; font-weight: 600; color: #4D5A50">A kitchen mishap (bug)</span>
+<h1 style="margin: 0; font-size: 24px; font-weight: 780; line-height: 1.15">Callback token expires early</h1>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; background: {{badgeBg}}; border: 2px solid {{badgeBorder}}; border-radius: 999px; padding: 8px 18px 8px 12px">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: {{badgeDot}}"></span>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 16px; font-weight: 750">{{statusK}}</span><span style="font-size: 12px; color: #4D5A50">{{statusP}}</span></span>
+</div>
+</header>
+
+<div style="background: #2B2926; border-radius: 22px 22px 0 0; padding: 18px 18px 16px; box-shadow: inset 0 3px 0 #45413D; display: flex; flex-wrap: wrap; gap: 8px">
+
+<div style="flex: 1 1 200px; min-width: 170px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 6px 10px; border-radius: 16px; background: {{p0.cellBg}}">
+<div style="position: relative; width: 150px; height: 140px">
+<sc-if value="{{p0.cold}}" hint-placeholder-val="{{ true }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><path d="M100 98h40" stroke="#45413D" stroke-width="8" stroke-linecap="round"></path><path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#3A3734" stroke="#5A5550" stroke-width="3"></path></svg></sc-if>
+<sc-if value="{{p0.lit}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true">
+<circle class="smoke" cx="50" cy="74" r="8" fill="#9C968C"></circle>
+<circle class="smoke" style="animation-delay: .8s" cx="64" cy="70" r="9" fill="#BDB6AC"></circle>
+<circle class="smoke" style="animation-delay: 1.6s" cx="74" cy="76" r="7" fill="#9C968C"></circle>
+<path d="M100 98h40" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"></path>
+<path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#5A5550" stroke="#1E1C1A" stroke-width="3"></path>
+<ellipse cx="60" cy="90" rx="24" ry="6" fill="#2A1E15"></ellipse>
+<path d="M16 92h90" stroke="#8E877E" stroke-width="4" stroke-linecap="round"></path>
+<g class="peer"><circle cx="64" cy="40" r="15" fill="rgba(244,211,94,.25)" stroke="#E9E4DA" stroke-width="4"></circle><path d="M75 51l12 12" stroke="#E9E4DA" stroke-width="7" stroke-linecap="round"></path></g>
+</svg></sc-if>
+<sc-if value="{{p0.done}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><path d="M100 98h40" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"></path><path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#5A5550" stroke="#1E1C1A" stroke-width="3"></path><ellipse cx="60" cy="90" rx="24" ry="6" fill="#2A1E15"></ellipse><path d="M16 92h90" stroke="#8E877E" stroke-width="4" stroke-linecap="round"></path><ellipse cx="60" cy="88" rx="34" ry="14" fill="none" stroke="#E46A6A" stroke-width="3" stroke-dasharray="7 5"></ellipse></svg><svg class="popin" width="32" height="32" viewBox="0 0 22 22" style="position: absolute; right: 6px; top: 30px" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+</div>
+<span class="knob" style="width: 42px; height: 42px; border-radius: 50%; background: #E9E4DA; border: 3px solid #1E1C1A; box-sizing: border-box; display: flex; justify-content: center; transform: {{p0.knob}}" aria-hidden="true"><span style="width: 5px; height: 14px; border-radius: 3px; margin-top: 3px; background: {{p0.mark}}"></span></span>
+<span style="display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2"><span style="font-size: 17px; font-weight: 750; color: #F7F3EA">Find what burned</span><span style="font-size: 12px; color: #BDB6AC">Assess</span><span style="font-size: 12px; font-weight: 600; margin-top: 4px; color: {{p0.stateColor}}">{{p0.stateText}}</span></span>
+</div>
+
+<div style="flex: 1 1 200px; min-width: 170px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 6px 10px; border-radius: 16px; background: {{p1.cellBg}}">
+<div style="position: relative; width: 150px; height: 140px">
+<sc-if value="{{p1.cold}}" hint-placeholder-val="{{ true }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><path d="M100 98h40" stroke="#45413D" stroke-width="8" stroke-linecap="round"></path><path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#3A3734" stroke="#5A5550" stroke-width="3"></path><path d="M70 40l-16 44" stroke="#45413D" stroke-width="5" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{p1.lit}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true">
+<path d="M100 98h40" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"></path>
+<path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#5A5550" stroke="#1E1C1A" stroke-width="3"></path>
+<ellipse class="shrink" cx="60" cy="90" rx="24" ry="6" fill="#2A1E15"></ellipse>
+<path d="M16 92h90" stroke="#8E877E" stroke-width="4" stroke-linecap="round"></path>
+<g class="scrape"><path d="M76 34l-18 50" stroke="#C98F5A" stroke-width="6" stroke-linecap="round"></path><rect x="44" y="82" width="26" height="9" rx="2" fill="#E9E4DA" stroke="#1E1C1A" stroke-width="2"></rect></g>
+<path class="twinkle" d="M110 50l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F4D35E"></path>
+<path class="twinkle" style="animation-delay: .6s" d="M26 54l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#F4D35E"></path>
+</svg></sc-if>
+<sc-if value="{{p1.done}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><path d="M100 98h40" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"></path><path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#5A5550" stroke="#1E1C1A" stroke-width="3"></path><ellipse cx="60" cy="89" rx="22" ry="6" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2"></ellipse><circle cx="60" cy="87" r="6" fill="#F4D35E" stroke="#1E1C1A" stroke-width="1.5"></circle><path d="M16 92h90" stroke="#8E877E" stroke-width="4" stroke-linecap="round"></path></svg><svg class="popin" width="32" height="32" viewBox="0 0 22 22" style="position: absolute; right: 6px; top: 30px" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+</div>
+<span class="knob" style="width: 42px; height: 42px; border-radius: 50%; background: #E9E4DA; border: 3px solid #1E1C1A; box-sizing: border-box; display: flex; justify-content: center; transform: {{p1.knob}}" aria-hidden="true"><span style="width: 5px; height: 14px; border-radius: 3px; margin-top: 3px; background: {{p1.mark}}"></span></span>
+<span style="display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2"><span style="font-size: 17px; font-weight: 750; color: #F7F3EA">Fix the dish</span><span style="font-size: 12px; color: #BDB6AC">Fix</span><span style="font-size: 12px; font-weight: 600; margin-top: 4px; color: {{p1.stateColor}}">{{p1.stateText}}</span></span>
+</div>
+
+<div style="flex: 1 1 200px; min-width: 170px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 6px 10px; border-radius: 16px; background: {{p2.cellBg}}">
+<div style="position: relative; width: 150px; height: 140px">
+<sc-if value="{{p2.cold}}" hint-placeholder-val="{{ true }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><path d="M100 98h40" stroke="#45413D" stroke-width="8" stroke-linecap="round"></path><path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#3A3734" stroke="#5A5550" stroke-width="3"></path><path d="M88 30l-18 44" stroke="#45413D" stroke-width="5" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{p2.lit}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true">
+<path d="M100 98h40" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"></path>
+<path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#5A5550" stroke="#1E1C1A" stroke-width="3"></path>
+<ellipse cx="56" cy="89" rx="22" ry="6" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2"></ellipse><circle cx="56" cy="87" r="6" fill="#F4D35E" stroke="#1E1C1A" stroke-width="1.5"></circle>
+<path d="M16 92h90" stroke="#8E877E" stroke-width="4" stroke-linecap="round"></path>
+<g class="dip"><path d="M92 26l-16 42" stroke="#E9E4DA" stroke-width="5" stroke-linecap="round"></path><ellipse cx="74" cy="72" rx="9" ry="5" fill="#E9E4DA" stroke="#1E1C1A" stroke-width="2"></ellipse></g>
+<path class="tick" d="M108 40l6 6 12-13" stroke="#8FD1A3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg></sc-if>
+<sc-if value="{{p2.doneGood}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><path d="M100 98h40" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"></path><path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#5A5550" stroke="#1E1C1A" stroke-width="3"></path><ellipse cx="56" cy="89" rx="22" ry="6" fill="#FFFEFA" stroke="#1E1C1A" stroke-width="2"></ellipse><circle cx="56" cy="87" r="6" fill="#F4D35E" stroke="#1E1C1A" stroke-width="1.5"></circle><path d="M16 92h90" stroke="#8E877E" stroke-width="4" stroke-linecap="round"></path><path d="M120 60l-26 26" stroke="#E9E4DA" stroke-width="5" stroke-linecap="round"></path><ellipse cx="91" cy="89" rx="8" ry="5" fill="#E9E4DA" stroke="#1E1C1A" stroke-width="2"></ellipse></svg><svg class="popin" width="32" height="32" viewBox="0 0 22 22" style="position: absolute; right: 6px; top: 30px" role="img" aria-label="Tastes right"><circle cx="11" cy="11" r="10" fill="#3F8F5A" stroke="#2B2926" stroke-width="2"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{p2.doneBad}}" hint-placeholder-val="{{ false }}"><svg width="150" height="140" viewBox="0 0 150 140" aria-hidden="true"><circle class="smoke" cx="54" cy="74" r="8" fill="#9C968C"></circle><circle class="smoke" style="animation-delay: 1.2s" cx="68" cy="72" r="8" fill="#BDB6AC"></circle><path d="M100 98h40" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"></path><path d="M18 92h86l-6 16a6 6 0 0 1-6 4H30a6 6 0 0 1-6-4z" fill="#5A5550" stroke="#1E1C1A" stroke-width="3"></path><ellipse cx="60" cy="90" rx="24" ry="6" fill="#2A1E15"></ellipse><path d="M16 92h90" stroke="#8E877E" stroke-width="4" stroke-linecap="round"></path></svg><svg class="popin" width="32" height="32" viewBox="0 0 22 22" style="position: absolute; right: 6px; top: 30px" role="img" aria-label="Still burnt"><circle cx="11" cy="11" r="10" fill="#C0392B" stroke="#2B2926" stroke-width="2"></circle><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg></sc-if>
+</div>
+<span class="knob" style="width: 42px; height: 42px; border-radius: 50%; background: #E9E4DA; border: 3px solid #1E1C1A; box-sizing: border-box; display: flex; justify-content: center; transform: {{p2.knob}}" aria-hidden="true"><span style="width: 5px; height: 14px; border-radius: 3px; margin-top: 3px; background: {{p2.mark}}"></span></span>
+<span style="display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2"><span style="font-size: 17px; font-weight: 750; color: #F7F3EA">Taste it again</span><span style="font-size: 12px; color: #BDB6AC">Test</span><span style="font-size: 12px; font-weight: 600; margin-top: 4px; color: {{p2.stateColor}}">{{p2.stateText}}</span></span>
+</div>
+
+</div>
+</section>
+
+<section style="flex: 1; padding: 26px 32px 40px; background-color: #C98F5A; background-image: repeating-linear-gradient(90deg, #C98F5A 0 64px, #BE844F 64px 66px, #D19A64 66px 150px, #BE844F 150px 152px, #C48A55 152px 230px, #BE844F 230px 232px); border-top: 10px solid #9C6A3D; display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start">
+
+<article style="flex: 999 1 600px; min-width: 0; max-width: 760px; background: #FFFEFA; border-radius: 10px; box-shadow: 0 18px 34px rgba(60,35,10,.35); padding: 24px 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 22px; font-weight: 780">What happened <span style="font-size: 13px; font-weight: 500; color: #4D5A50">(Story)</span></h2>
+<span style="font-size: 13px; color: #4D5A50">Severity high. From GitHub issue #1234.</span>
+</div>
+<p style="margin: 0; font-size: 26px; font-weight: 750; line-height: 1.25">{{storyLine}}</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; border-left: 3px solid #E2DED6; margin-left: 10px">
+<sc-for list="{{timeline}}" as="e" hint-placeholder-count="0">
+<sc-if value="{{e.show}}" hint-placeholder-val="{{ false }}">
+<li class="enter" style="position: relative; padding: 0 0 18px 26px; display: flex; flex-direction: column; gap: 4px">
+<span style="position: absolute; left: -11px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: {{e.dot}}; border: 3px solid #FFFEFA"></span>
+<span style="font-size: 17px; font-weight: 750">{{e.k}} <span style="font-size: 13px; font-weight: 500; color: #4D5A50">({{e.p}}, {{e.file}})</span></span>
+<sc-if value="{{e.writing}}" hint-placeholder-val="{{ false }}"><span class="dots" style="font-size: 16px; color: #8A3410; display: inline-block; width: max-content">Being written....</span></sc-if>
+<sc-if value="{{e.ready}}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; line-height: 1.55">{{e.text}}</span></sc-if>
+</li>
+</sc-if>
+</sc-for>
+</ol>
+<sc-if value="{{showBig}}" hint-placeholder-val="{{ false }}">
+<div class="enter" style="border: 2px dashed #9C6A3D; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; background: #FBF5EC">
+<span style="font-size: 12px; font-weight: 800; color: #6B4A12; background: #F7E7B0; border-radius: 999px; padding: 2px 10px; align-self: flex-start">New idea, not in Companion today</span>
+<span style="font-size: 16px; font-weight: 750">Too big to patch? Write a recipe.</span>
+<span style="font-size: 15px; line-height: 1.5">When the assessment says the fix is large, offer to start a spec instead of a patch. Create Spec opens with the assessment filled in, and the new recipe links back to this mishap, the same way a craving does.</span>
+</div>
+</sc-if>
+</article>
+
+<aside aria-label="What's happening" style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFEFA; border-radius: 14px; padding: 18px 20px; box-shadow: 0 10px 22px rgba(60,35,10,.3); display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #4D5A50">What's happening</span>
+<span style="font-size: 20px; font-weight: 750; line-height: 1.25">{{headline}}</span>
+<span style="font-size: 15px; line-height: 1.5">{{plainLine}}</span>
+</div>
+<sc-if value="{{canAct}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="hint" onClick="{{act}}" style="min-height: 64px; border: 0; border-radius: 16px; background: #2B2926; color: #F7F3EA; font: inherit; padding: 10px 18px; display: flex; align-items: center; gap: 14px; cursor: pointer; text-align: left">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #E9E4DA; border: 3px solid #F4D35E; box-sizing: border-box; display: flex; justify-content: center; flex: none"><span style="width: 5px; height: 13px; border-radius: 3px; background: #2B2926; margin-top: 3px"></span></span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 18px; font-weight: 750">{{actK}}</span><span style="font-size: 13px; color: #BDB6AC">{{actP}}</span></span>
+</button>
+</sc-if>
+<sc-if value="{{showBigBtn}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleBig}}" style="min-height: 48px; border-radius: 14px; border: 2px dashed #2B2926; background: #FFFEFA; color: #2B2926; font: inherit; font-size: 15px; font-weight: 700; padding: 8px 16px; cursor: pointer; text-align: left">Too big to patch? Write a recipe</button>
+</sc-if>
+<sc-if value="{{running}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 64px; border-radius: 16px; background: rgba(43,41,38,.82); color: #F7F3EA; padding: 10px 18px; display: flex; align-items: center; gap: 12px; box-sizing: border-box">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #F06A2B; flex: none"></span>
+<span style="font-size: 15px; line-height: 1.4">Working on it. The next button shows up when this is done.</span>
+</div>
+</sc-if>
+<button type="button" onClick="{{reset}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid #2B2926; background: #FFFEFA; color: #2B2926; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Start over</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #2B2926; background: rgba(255,254,250,.85); border-radius: 10px; padding: 10px 12px">Try other endings with the Outcome tweak: tastes right, still burnt, or not a mishap.</p>
+</aside>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"outcome":{"editor":"enum","options":["tastes-right","still-burnt","not-a-mishap"],"default":"tastes-right","section":"Story"},"speed":{"editor":"range","default":1,"min":0.5,"max":2,"step":0.25,"section":"Motion"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: 0, running: false, big: false };
+  }
+  componentWillUnmount() { if (this.t) clearTimeout(this.t); }
+  renderVals() {
+    const steps = [
+      { k: 'Find what burned', p: 'Assess', cmd: '/speckit.bug.assess', run: 'Finding what burned', runP: 'Reading the report, checking it is a real bug, finding the code and proposing a fix.', done: 'Found it', file: 'assessment.md' },
+      { k: 'Fix the dish', p: 'Fix', cmd: '/speckit.bug.fix', run: 'Fixing the dish', runP: 'Applying the proposed fix and writing down what changed. This is the only step that edits code.', done: 'Fixed', file: 'fix.md' },
+      { k: 'Taste it again', p: 'Test', cmd: '/speckit.bug.test', run: 'Tasting it again', runP: 'Running the reproduction and the new tests again.', done: 'Tasted', file: 'test.md' }
+    ];
+    const outcome = ['tastes-right', 'still-burnt', 'not-a-mishap'].indexOf(this.props.outcome) >= 0 ? this.props.outcome : 'tastes-right';
+    const invalid = outcome === 'not-a-mishap';
+    const bad = outcome === 'still-burnt';
+    const speed = this.props.speed ?? 1;
+    const d = this.state.done;
+    const running = this.state.running;
+    const closed = invalid && d >= 1;
+    const finished = d >= 3 || closed;
+
+    const cell = (s, i) => {
+      const skipped = closed && i > 0;
+      const isDone = i < d && !skipped;
+      const isLit = i === d && running;
+      const isNext = i === d && !running && !finished;
+      let stateText = isDone ? s.done : (isLit ? s.run : (isNext ? 'Your move' : 'Waiting'));
+      let stateColor = isDone ? '#8FD1A3' : (isLit ? '#FFB27A' : (isNext ? '#F4D35E' : '#8E877E'));
+      if (skipped) { stateText = 'Skipped'; stateColor = '#8E877E'; }
+      if (isDone && i === 2) { stateText = bad ? 'Still burnt' : 'Tastes right'; stateColor = bad ? '#F2A69B' : '#8FD1A3'; }
+      if (isDone && i === 0 && invalid) { stateText = 'Not a mishap'; stateColor = '#BDB6AC'; }
+      return {
+        cold: (!isDone && !isLit) || skipped, lit: isLit, done: isDone && i < 2,
+        doneGood: isDone && i === 2 && !bad, doneBad: isDone && i === 2 && bad,
+        knob: isLit ? 'rotate(130deg)' : 'rotate(0deg)',
+        mark: isDone ? (i === 2 && bad ? '#C0392B' : '#3F8F5A') : (isLit ? '#F06A2B' : '#2B2926'),
+        cellBg: isLit ? '#3A3734' : (isNext ? 'rgba(244,211,94,.10)' : 'transparent'),
+        stateText, stateColor
+      };
+    };
+    const c = steps.map(cell);
+
+    const texts = [
+      invalid ? 'Not a bug: the token is meant to expire after 30 minutes of no activity. Closed as invalid.' : 'The refresh job reads the time the token was issued instead of its expiry, so tokens die 30 minutes early. Suspect: auth/refresh.ts.',
+      'Read expires_at from the token instead. Changed auth/refresh.ts and added one test.',
+      bad ? 'The reproduction still fails after 30 minutes. The fix did not hold.' : 'The reproduction passes, and all 14 auth tests pass.'
+    ];
+    const timeline = steps.map((s, i) => ({
+      show: (i < d && !(closed && i > 0)) || (i === d && running),
+      writing: i === d && running, ready: i < d,
+      k: s.k, p: s.p, file: s.file, text: texts[i],
+      dot: i < d ? (i === 2 && bad ? '#C0392B' : '#3F8F5A') : '#F06A2B'
+    }));
+
+    let storyLine, headline, plainLine, statusK, statusP, badgeBg, badgeBorder, badgeDot, actK = '', actP = '';
+    if (running) {
+      storyLine = steps[d].run + '.'; headline = steps[d].run + '...'; plainLine = steps[d].runP;
+      statusK = steps[d].run; statusP = steps[d].p + ', running'; badgeBg = '#FFF4EC'; badgeBorder = '#F06A2B'; badgeDot = '#F06A2B';
+    } else if (closed) {
+      storyLine = 'Not a mishap. Closed as invalid.'; headline = 'Not a mishap.'; plainLine = 'Nothing was wrong, so there is nothing to fix. Assess it again if new details turn up.';
+      statusK = 'Not a mishap'; statusP = 'Closed'; badgeBg = '#FFFEFA'; badgeBorder = '#9CA89F'; badgeDot = '#9CA89F';
+      actK = 'Assess again'; actP = 'Runs /speckit.bug.assess';
+    } else if (d === 0) {
+      storyLine = 'Reported, not looked at yet.'; headline = 'Something burned.'; plainLine = 'A bug came in from GitHub. Find what burned and the cook checks whether it is real and where it lives.';
+      statusK = 'Reported'; statusP = 'Bug'; badgeBg = '#FFFEFA'; badgeBorder = '#9CA89F'; badgeDot = '#9CA89F';
+      actK = steps[0].k; actP = 'Runs ' + steps[0].cmd;
+    } else if (d === 1) {
+      storyLine = 'Found what burned. Not fixed yet.'; headline = 'Found it.'; plainLine = 'The cause and a proposed fix are written up. Read them, then fix the dish.';
+      statusK = 'Still burnt'; statusP = 'To fix'; badgeBg = '#FFFEFA'; badgeBorder = '#C0392B'; badgeDot = '#C0392B';
+      actK = steps[1].k; actP = 'Runs ' + steps[1].cmd;
+    } else if (d === 2) {
+      storyLine = 'Fixed, not tasted yet.'; headline = 'Fixed, needs a taste.'; plainLine = 'The code changed. Taste it again to prove the fix holds.';
+      statusK = 'Needs a taste'; statusP = 'Waiting for a test'; badgeBg = '#FFFEFA'; badgeBorder = '#D9A33A'; badgeDot = '#D9A33A';
+      actK = steps[2].k; actP = 'Runs ' + steps[2].cmd;
+    } else if (bad) {
+      storyLine = 'The fix did not hold.'; headline = 'Still burnt.'; plainLine = 'The test failed after the fix. Fix it again with what the test found.';
+      statusK = 'Still burnt'; statusP = 'To fix, fix did not hold'; badgeBg = '#FFFEFA'; badgeBorder = '#C0392B'; badgeDot = '#C0392B';
+      actK = 'Fix it again'; actP = 'Runs ' + steps[1].cmd;
+    } else {
+      storyLine = 'Fixed and tasted.'; headline = 'Tastes right.'; plainLine = 'The fix holds and the tests pass. The bug moves to Tastes right (Verified).';
+      statusK = 'Tastes right'; statusP = 'Verified'; badgeBg = '#E3F0E6'; badgeBorder = '#3F8F5A'; badgeDot = '#3F8F5A';
+    }
+
+    const act = () => {
+      const st = this.state;
+      if (st.running) return;
+      if (invalid && st.done >= 1) { this.setState({ done: 0, big: false }); return; }
+      if (st.done >= 3) { if (bad) this.setState({ done: 1 }); return; }
+      const step = st.done;
+      this.setState({ running: true });
+      this.t = setTimeout(() => this.setState({ running: false, done: step + 1 }), 2600 / speed);
+    };
+    const reset = () => { if (this.t) clearTimeout(this.t); this.setState({ done: 0, running: false, big: false }); };
+    const toggleBig = () => this.setState({ big: !this.state.big });
+
+    return {
+      p0: c[0], p1: c[1], p2: c[2],
+      timeline, storyLine, headline, plainLine, statusK, statusP, badgeBg, badgeBorder, badgeDot, actK, actP,
+      running,
+      canAct: !running && !(d >= 3 && !bad),
+      showBigBtn: !running && !invalid && d === 1,
+      showBig: this.state.big && d >= 1 && !invalid,
+      toggleBig, act, reset
+    };
+  }
+}
+</script>
+</body>
+</html>

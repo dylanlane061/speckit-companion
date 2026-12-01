@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How it turned out, run overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#DCEBDF}
+a{color:#2F5D3F}a:hover{color:#1F4029}
+button:focus-visible,a:focus-visible{outline:3px solid #F06A2B;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #DCEBDF; color: #2B2926; font-family: 'Bricolage Grotesque', system-ui, sans-serif; padding: 32px 32px 64px; display: flex; flex-direction: column; align-items: center">
+<div style="width: 100%; max-width: 1040px; display: flex; flex-direction: column; gap: 36px">
+
+<header style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="font-size: 14px; font-weight: 700">How it turned out</span>
+<span style="font-size: 13px; color: #4D5A50">(Overview)</span>
+<span style="display: flex; align-items: center; gap: 6px; background: #EEF6F0; border: 1px solid #9CB8A3; border-radius: 999px; padding: 4px 12px 4px 8px"><svg width="14" height="14" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#3F8F5A"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg><span style="font-size: 13px; font-weight: 700; color: #1F4029">Served</span><span style="font-size: 12px; color: #1F4029">Completed</span></span>
+</div>
+<p style="margin: 0; font-size: 40px; font-weight: 780; letter-spacing: -0.02em; line-height: 1.12; max-width: 24ch">A member can set their own square profile photo.</p>
+<blockquote style="margin: 0; padding: 0 0 0 16px; border-left: 3px solid #9CB8A3; display: flex; flex-direction: column; gap: 4px; max-width: 66ch">
+<span style="font-size: 13px; color: #4D5A50">The original order, word for word</span>
+<span style="font-family: 'Kalam', cursive; font-size: 20px; line-height: 1.4">let people upload a profile pic instead of the grey circle, crop it square</span>
+</blockquote>
+</header>
+
+<section aria-label="Cook times" style="background: #2B2926; color: #F7F3EA; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 18px; font-weight: 750">Cook times <span style="font-size: 13px; font-weight: 500; color: #BDB6AC">(per-phase timing)</span></h2>
+<span style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums">12m 41s on the stove</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<div style="background: #3A3734; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Recipe card</span><span style="font-size: 12px; color: #BDB6AC">Specify</span><span style="font-size: 20px; font-weight: 750; margin-top: 6px; font-variant-numeric: tabular-nums">2m 04s</span></div>
+<div style="background: #3A3734; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Meal plan</span><span style="font-size: 12px; color: #BDB6AC">Plan</span><span style="font-size: 20px; font-weight: 750; margin-top: 6px; font-variant-numeric: tabular-nums">3m 11s</span></div>
+<div style="background: #3A3734; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Prep list</span><span style="font-size: 12px; color: #BDB6AC">Tasks</span><span style="font-size: 20px; font-weight: 750; margin-top: 6px; font-variant-numeric: tabular-nums">0m 48s</span></div>
+<div style="background: #3A3734; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Cookin'</span><span style="font-size: 12px; color: #BDB6AC">Implement</span><span style="font-size: 20px; font-weight: 750; margin-top: 6px; font-variant-numeric: tabular-nums">6m 38s</span></div>
+<div style="background: #3F8F5A; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Matches the recipe</span><span style="font-size: 12px; color: #E3F0E6">Converge: nothing missing</span><span style="font-size: 20px; font-weight: 750; margin-top: 6px; font-variant-numeric: tabular-nums">1 pass</span></div>
+</div>
+</section>
+
+<section aria-label="Size of the job" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 200px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 750">Size of the job</h2>
+<span style="font-size: 13px; color: #4D5A50">Sizing: simple, normal or oversized</span>
+</div>
+<div role="group" aria-label="Size" style="display: flex; background: #FFFEFA; border-radius: 14px; padding: 4px; gap: 4px; box-shadow: 0 1px 0 #B9D3BF; flex-wrap: wrap">
+<span style="padding: 10px 16px; border-radius: 10px; display: flex; flex-direction: column; line-height: 1.15; color: #6A756C"><span style="font-size: 15px; font-weight: 700">Snack</span><span style="font-size: 12px">Simple</span></span>
+<span style="padding: 10px 16px; border-radius: 10px; display: flex; flex-direction: column; line-height: 1.15; background: #2B2926; color: #F7F3EA"><span style="font-size: 15px; font-weight: 700">Supper</span><span style="font-size: 12px; color: #D8D2C8">Normal</span></span>
+<span style="padding: 10px 16px; border-radius: 10px; display: flex; flex-direction: column; line-height: 1.15; color: #6A756C"><span style="font-size: 15px; font-weight: 700">Holiday feast</span><span style="font-size: 12px">Oversized</span></span>
+</div>
+<span style="font-size: 15px">6 files, 8 tasks. Touches stored data, so it got the full prep.</span>
+</section>
+
+<section aria-label="Kitchen boundaries" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 750">Kitchen boundaries <span style="font-size: 13px; font-weight: 500; color: #4D5A50">(Expectations)</span></h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div style="background: #FFFEFA; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="font-size: 15px; font-weight: 700">Leave it be <span style="font-weight: 500; color: #4D5A50; font-size: 13px">(must stay true)</span></span>
+<span style="font-size: 15px; line-height: 1.5">Existing avatars from SSO keep showing until a member uploads their own.</span>
+<span style="font-size: 15px; line-height: 1.5">Upload never blocks saving the rest of the profile.</span>
+</div>
+<div style="background: #FFFEFA; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="font-size: 15px; font-weight: 700">Not on the menu <span style="font-weight: 500; color: #4D5A50; font-size: 13px">(non-goals)</span></span>
+<span style="font-size: 15px; line-height: 1.5">Animated GIFs and team logos.</span>
+<span style="font-size: 15px; line-height: 1.5">Pulling photos from Gravatar.</span>
+</div>
+</div>
+</section>
+
+<section aria-label="Verified" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 22px; font-weight: 750">Taste-tested <span style="font-size: 13px; font-weight: 500; color: #4D5A50">(Verified)</span></h2>
+<span style="font-size: 14px">2 tasted, 1 took their word for it</span>
+</div>
+<div style="background: #FFFEFA; border-radius: 12px; box-shadow: 0 1px 0 #B9D3BF; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 18px; border-bottom: 1px solid #E2DED6">
+<svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="Ran"><circle cx="11" cy="11" r="10" fill="#3F8F5A"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg>
+<span style="font-size: 15px; font-weight: 700; flex: 1 1 200px">Unit tests pass</span>
+<code style="font-size: 13px; background: #F1EFEA; border-radius: 4px; padding: 3px 8px">npm test, exit 0</code>
+<span style="font-size: 13px; color: #4D5A50">We tasted it, at 4f2c9a1</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 18px; border-bottom: 1px solid #E2DED6; background: #FFF8DC">
+<svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="Out of date"><circle cx="11" cy="11" r="10" fill="#B7791F"></circle><path d="M11 6v6M11 15.5v.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-size: 15px; font-weight: 700; flex: 1 1 200px">Upload size limit rejects 6 MB</span>
+<code style="font-size: 13px; background: #F4E9C2; border-radius: 4px; padding: 3px 8px">npm run test:upload</code>
+<span style="font-size: 13px; font-weight: 700; color: #6B4A12">Gone cold: 2 files changed since. Taste it again.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 18px">
+<svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="Reported only"><circle cx="11" cy="11" r="10" fill="none" stroke="#6A756C" stroke-width="2"></circle><path d="M7.5 9.5h3v3l-1.5 2M12 9.5h3v3l-1.5 2" fill="none" stroke="#6A756C" stroke-width="1.6" stroke-linecap="round"></path></svg>
+<span style="font-size: 15px; font-weight: 700; flex: 1 1 200px">Crop dialog works on mobile Safari</span>
+<span style="font-size: 13px; color: #4D5A50">Took their word for it. Nothing was run; the cook says it's fine.</span>
+</div>
+</div>
+</section>
+
+<section aria-label="Decisions" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 750">Cook's calls <span style="font-size: 13px; font-weight: 500; color: #4D5A50">(Decisions)</span></h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="background: #FFFEFA; border-radius: 12px; padding: 14px 18px; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="grid-row: span 3; font-size: 22px; font-weight: 800; color: #2F5D3F">1</span>
+<span style="font-size: 16px; font-weight: 700">Crop in the browser, store one 512px square</span>
+<span style="font-size: 14px; line-height: 1.5">Why: one size covers every place a face shows, and the server never handles raw uploads.</span>
+<span style="font-size: 14px; color: #4D5A50">Passed on: storing the original and resizing on request</span>
+</li>
+<li style="background: #FFFEFA; border-radius: 12px; padding: 14px 18px; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; box-shadow: 0 1px 0 #B9D3BF">
+<span style="grid-row: span 3; font-size: 22px; font-weight: 800; color: #2F5D3F">2</span>
+<span style="font-size: 16px; font-weight: 700">Members can remove a photo and go back to initials</span>
+<span style="font-size: 14px; line-height: 1.5">You answered this one when the cook asked the chef.</span>
+<span style="font-size: 14px; color: #4D5A50">Passed on: no remove button</span>
+</li>
+</ol>
+</section>
+
+<section aria-label="Coverage" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 22px; font-weight: 750">Every ingredient accounted for <span style="font-size: 13px; font-weight: 500; color: #4D5A50">(Coverage: requirement, task, test)</span></h2>
+<span style="font-size: 14px; font-weight: 700; color: #1F4029">4 of 4 traced</span>
+</div>
+<div style="overflow-x: auto; background: #FFFEFA; border-radius: 12px; box-shadow: 0 1px 0 #B9D3BF">
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px">
+<thead><tr style="text-align: left; color: #4D5A50; font-size: 13px"><th style="padding: 12px 18px; font-weight: 600">Ingredient</th><th style="padding: 12px 18px; font-weight: 600">Prep list</th><th style="padding: 12px 18px; font-weight: 600">Tasted by</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #E2DED6"><td style="padding: 12px 18px"><strong style="color: #2F5D3F">FR-001</strong> Upload JPG or PNG up to 5 MB</td><td style="padding: 12px 18px">T002, T005</td><td style="padding: 12px 18px">3 tests</td></tr>
+<tr style="border-top: 1px solid #E2DED6"><td style="padding: 12px 18px"><strong style="color: #2F5D3F">FR-002</strong> Crop to a square</td><td style="padding: 12px 18px">T006</td><td style="padding: 12px 18px">2 tests</td></tr>
+<tr style="border-top: 1px solid #E2DED6"><td style="padding: 12px 18px"><strong style="color: #2F5D3F">FR-003</strong> Replace and delete old file</td><td style="padding: 12px 18px">T007</td><td style="padding: 12px 18px">1 test</td></tr>
+<tr style="border-top: 1px solid #E2DED6"><td style="padding: 12px 18px"><strong style="color: #2F5D3F">FR-004</strong> Initials fallback</td><td style="padding: 12px 18px">T008</td><td style="padding: 12px 18px">2 tests</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
