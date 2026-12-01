@@ -1047,3 +1047,82 @@ body.sk-viewer[data-skin='kitchen'] {
         opacity: 0;
     }
 }
+
+/* The idea-to-spec handoff: napkin flies, turns into a recipe card, drops into the recipe box. */
+@keyframes kitchen-napkin-fly {
+    0% { transform: translate(-50%, -50%) rotate(-4deg); opacity: 1; }
+    45% { transform: translate(-10%, -80%) rotate(12deg) scale(0.85); opacity: 1; }
+    55% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+@keyframes kitchen-card-drop {
+    0%, 45% { transform: translate(-10%, -80%) rotate(12deg) scale(0.85); opacity: 0; }
+    55% { opacity: 1; }
+    75% { transform: translate(60%, -30%) rotate(0) scale(0.7); opacity: 1; }
+    100% { transform: translate(85%, 40%) scale(0.35); opacity: 0; }
+}
+
+@keyframes kitchen-box-in {
+    0% { transform: translateY(20px); opacity: 0; }
+    25%, 85% { transform: none; opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-handoff {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-handoff__napkin,
+.sk-viewer[data-skin='kitchen'] .kitchen-handoff__card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 260px;
+    padding: 18px 20px;
+    border-radius: 4px;
+    box-shadow: 0 14px 30px rgb(43 41 38 / 22%);
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-handoff__napkin {
+    background: #ffffff;
+    color: var(--kitchen-hand);
+    font-size: 22px;
+    animation: kitchen-napkin-fly 1.4s ease-in-out both;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-handoff__card {
+    overflow: hidden;
+    padding-top: 22px;
+    background:
+        linear-gradient(var(--kitchen-red-rule) 0 0) 0 10px / 100% 2px no-repeat,
+        var(--kitchen-paper);
+    color: var(--kitchen-ink);
+    font-size: 17px;
+    font-weight: 750;
+    animation: kitchen-card-drop 1.4s ease-in-out both;
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-handoff__band {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 10px;
+    background: var(--kitchen-iron);
+}
+
+.sk-viewer[data-skin='kitchen'] .kitchen-handoff__box {
+    position: absolute;
+    right: 12%;
+    bottom: 16%;
+    width: 120px;
+    animation: kitchen-box-in 1.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk-viewer[data-skin='kitchen'] .kitchen-handoff {
+        display: none;
+    }
+}

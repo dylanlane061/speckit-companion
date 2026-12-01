@@ -8,6 +8,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { render } from 'preact';
+import { act } from 'preact/test-utils';
 import { buildBugStory } from '../../../../../src/features/reports/bugStory';
 import { BugStoryPage } from '../BugStoryPage';
 import { ReportFooter } from '../../components/footer/ReportFooter';
@@ -63,5 +64,48 @@ describe('report pages in the kitchen', () => {
         const header = draw(<SpecHeader />);
         expect(header.querySelector('.spec-badge')?.innerHTML).toBe('VERIFIED');
         expect(header.querySelector('.spec-header-title')?.className).toBe('spec-header-title');
+    });
+});
+
+describe('the idea-to-spec handoff', () => {
+    it('plays the napkin-to-card handoff once when Turn it into a recipe runs, and still sends the action', () => {
+        jest.useFakeTimers();
+        const post = jest.fn();
+        (globalThis as { vscode?: { postMessage: (m: unknown) => void } }).vscode = { postMessage: post };
+        nav({ skin: 'kitchen', specContextName: 'Saved filters', reportActions: [{ id: 'idea.createSpec', label: 'Create spec from this idea', primary: true }] } as unknown as Partial<NavState>);
+        const host = document.createElement('div');
+        act(() => { render(<ReportFooter />, host); });
+        act(() => { host.querySelector('button')!.click(); });
+        act(() => { host.querySelector('button')!.click(); });
+        expect(host.querySelector('.kitchen-handoff')?.getAttribute('aria-hidden')).toBe('true');
+        expect(host.querySelector('.kitchen-handoff__napkin')?.textContent).toBe('Saved filters');
+        expect(post).not.toHaveBeenCalled();
+        act(() => { jest.advanceTimersByTime(1250); });
+        expect(post).toHaveBeenCalledTimes(1);
+        expect(post).toHaveBeenCalledWith({ type: 'reportAction', id: 'idea.createSpec' });
+        act(() => { jest.advanceTimersByTime(300); });
+        expect(host.querySelector('.kitchen-handoff')).toBeNull();
+        jest.useRealTimers();
+    });
+
+    it('sends at once with no handoff when reduced motion is on', () => {
+        const post = jest.fn();
+        (globalThis as { vscode?: { postMessage: (m: unknown) => void } }).vscode = { postMessage: post };
+        window.matchMedia = ((query: string) => ({ matches: query.includes('reduce') })) as unknown as typeof window.matchMedia;
+        nav({ skin: 'kitchen', reportActions: [{ id: 'idea.createSpec', label: 'Create spec from this idea', primary: true }] } as unknown as Partial<NavState>);
+        const host = document.createElement('div');
+        act(() => { render(<ReportFooter />, host); });
+        act(() => { host.querySelector('button')!.click(); });
+        expect(post).toHaveBeenCalledWith({ type: 'reportAction', id: 'idea.createSpec' });
+        expect(host.querySelector('.kitchen-handoff')).toBeNull();
+        delete (window as { matchMedia?: unknown }).matchMedia;
+    });
+
+    it('plays nothing in classic', () => {
+        nav({ reportActions: [{ id: 'idea.createSpec', label: 'Create spec from this idea', primary: true }] } as unknown as Partial<NavState>);
+        const host = document.createElement('div');
+        act(() => { render(<ReportFooter />, host); });
+        act(() => { host.querySelector('button')!.click(); });
+        expect(host.querySelector('.kitchen-handoff')).toBeNull();
     });
 });

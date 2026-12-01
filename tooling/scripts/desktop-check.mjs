@@ -947,6 +947,14 @@ try {
                 throw new Error(`the Toggle Kitchen Words command did not bring the kitchen back; settings read ${JSON.parse(readFileSync(settings, 'utf8'))['speckit.viewer.skin']}`);
             });
             shots.push('switch and command both flip the skin');
+            // Last, because it also opens Create Spec: the napkin-to-recipe-card handoff mid-flight.
+            await openRow('Ideas', null, 'Saved filters');
+            await kitchenOn();
+            await command('Notifications: Clear All Notifications').catch(() => undefined);
+            await webview().locator('footer.actions button.primary').click();
+            await page.waitForTimeout(650);
+            await capture('kitchen-handoff', { target: 'editor', keepPointer: true });
+            shots.push('kitchen-handoff');
         } finally {
             writeFileSync(settings, before);
             await page.waitForTimeout(1000);

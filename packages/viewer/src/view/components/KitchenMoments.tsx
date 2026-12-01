@@ -37,3 +37,26 @@ export function KitchenServed() {
         </span>
     );
 }
+
+/**
+ * The idea-to-spec handoff: the napkin with the idea's name flies across, turns into a recipe card
+ * and drops into the recipe box. Played once when Turn it into a recipe runs. Decoration only.
+ */
+export function KitchenHandoff({ title }: { title: string }) {
+    return (
+        <div class="kitchen-handoff" aria-hidden="true">
+            <div class="kitchen-handoff__napkin">
+                <span class="kitchen-hand">{title}</span>
+            </div>
+            <div class="kitchen-handoff__card">
+                <span class="kitchen-handoff__band" />
+                <span>{title}</span>
+            </div>
+            <svg class="kitchen-handoff__box" viewBox="0 0 120 80" focusable="false">
+                <path d="M8 26h104v46a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#C98F5A" stroke="#2B2926" stroke-width="3" />
+                <path d="M4 18h112v10H4z" fill="#9C6A3D" stroke="#2B2926" stroke-width="3" />
+                <rect x="42" y="44" width="36" height="14" rx="2" fill="#FFFEFA" stroke="#2B2926" stroke-width="2" />
+            </svg>
+        </div>
+    );
+}
