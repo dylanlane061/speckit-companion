@@ -219,6 +219,7 @@ export default defineConfig({
           items: [
             { label: 'Workflow Builder and hooks', slug: 'docs/customize/workflow-builder' },
             { label: 'Custom workflows and commands', slug: 'docs/customize/your-own-workflow' },
+            { label: 'Spec Kitchen', slug: 'docs/customize/spec-kitchen' },
           ],
         },
         {

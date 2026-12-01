@@ -1,0 +1,67 @@
+---
+title: Spec Kitchen
+description: A skin for the spec viewer that tells the spec-driven workflow as a Southern kitchen, with the plain Spec Kit term under every kitchen word.
+---
+
+import DocFigure from '../../../../components/journey/DocFigure.astro';
+
+Spec Kitchen is a skin for the viewer. The workflow, the files and the commands stay exactly the same; the viewer tells them as one meal, from the recipe card to the served plate. Every kitchen word sits over the plain Spec Kit term, so nothing has to be decoded.
+
+<DocFigure
+  src="kitchen-plan-on-the-stove.png"
+  alt="Profile photo upload in Spec Kitchen while the plan runs. The badge reads Planning the meal over Planning. The cast-iron rail shows Recipe card done with a green check, Meal plan lit with Planning the meal and 1m 18s, and Prep list waiting. The spec reads as an index card with a red rule and blue lines."
+  caption="The meal plan on the stove: each step is a station on a cast-iron rail, and the running one moves."
+/>
+
+## Turn it on
+
+Set **SpecKit › Viewer: Skin** to `kitchen` (the setting is listed on the [settings page](/docs/reference/configuration)). Open viewers change at once, without reopening.
+
+To flip back and forth without opening Settings, use the **Kitchen words** switch at the foot of the rail, the cup button in the Specs pane's title bar, or **SpecKit: Toggle Kitchen Words** from the Command Palette. Off is the standard viewer.
+
+## How it reads
+
+Each step is a station with its own picture. A station is dim while it waits, moves while its step runs, and sits still with a green check once it's done. Underneath each name is the plain term and what the station is doing.
+
+| In the kitchen | In Spec Kit |
+| --- | --- |
+| Recipe card, Meal plan, Prep list | Spec, Plan, Tasks |
+| Cooking, Check it | Implement, Converge |
+| Ingredients, The diner's order, How it should taste | Requirements, User story, Acceptance scenarios |
+| On a napkin, Cookin', Out of the oven, Served | Draft, Implementing, Implemented, Completed |
+| Margin notes, Stir in N notes | Review comments, Refine (N) |
+| Recipe box, Cravings, Kitchen mishaps | The Specs, Ideas and Bugs panes |
+
+Buttons name the step they run underneath, such as **Plan the meal** over **Plan**. Hover any label for its plain term.
+
+<DocFigure
+  src="kitchen-ingredients.png"
+  alt="The spec of Profile photo upload in Spec Kitchen, scrolled to Ingredients over Functional Requirements, with the four requirement rows on a ruled index card."
+  caption="Section names get a kitchen word too: Ingredients over Requirements."
+/>
+
+## The Overview
+
+The Overview reads **How it's going** while a spec runs and **How it turned out** once it's done. Per-phase timing becomes **Cook times**, the job size shows as Snack, Supper or Holiday feast, and the checks read **Taste-tested** when a command ran and **Took their word for it** when nothing did.
+
+<DocFigure
+  src="kitchen-how-it-turned-out.png"
+  alt="The Overview of a finished run in Spec Kitchen: How it turned out on the rail, Cook times as a dark panel with Recipe card, Meal plan, Prep list and Cooking tiles, each with its duration."
+  caption="How it turned out: cook times per step, then the boundaries, checks, calls and coverage."
+/>
+
+## Bugs and ideas
+
+A bug's steps are **Find what burned**, **Fix the dish** and **Taste it again**, and its badge reads **Tastes right**, **Still burnt** or **Not a mishap**. An idea's steps run from **Jot it down** to **Make it or skip it?**, and the decision reads **Cook it**, **Needs more info** or **Skip it**. **Turn it into a recipe** on a go idea plays a short handoff, then opens Create Spec filled in from the idea.
+
+## Motion and contrast
+
+Pictures move only while a step runs, plus once as a step finishes or a spec is served. With reduced motion turned on in your system, every picture shows its final frame and nothing moves. Dark and high-contrast VS Code themes get a night version of the kitchen, and every color pairing meets WCAG AA in both.
+
+<DocFigure
+  src="kitchen-at-night.png"
+  alt="Spec Kitchen in a dark VS Code theme: a deep green wall, a black cast-iron rail, a dark index card with light text and a red rule."
+  caption="The kitchen at night, for dark themes."
+/>
+
+Docs pictures and screenshots use the standard viewer, so the plain terms there match what Spec Kit prints.

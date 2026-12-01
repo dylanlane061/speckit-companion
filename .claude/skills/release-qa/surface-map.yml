@@ -23,6 +23,7 @@ checks:
   popups: { kind: scripted, run: "npm run check:desktop", steps: [create-issues-confirm, create-issues-cancel, popup-provider-changed], what: "the messages the scripted flows raise appear once and their buttons act; a message the diff touches that no step raises gets one desktop check of its own (grep the changed files for `showInformationMessage|showWarningMessage|showErrorMessage`)" }
   provider-dispatch: { kind: scripted, run: "npm run check:desktop", steps: [provider-dispatch, bug-next-step, converge-sends], what: "a footer button, Fix bug and Converge each reach the terminal with their command; the first-start provider picker is captured by `npm run shots`" }
   builder: { kind: scripted, run: "npm run check:desktop", steps: [builder-phase-menu, builder-add-step, builder-narrow, builder-move-to-phase], what: "a phase menu opens, Add step opens its form, the builder holds one column at a narrow width, Move to phase moves a node" }
+  kitchen: { kind: scripted, run: "npm run shots -- --only shot-kitchen", steps: [shot-kitchen], themes: both, what: "with speckit.viewer.skin on kitchen, every demo spec, the Overview, margin notes, a bug, an idea and the sidebar wear Spec Kitchen, the Kitchen words switch and command flip the skin, and the handoff plays; compare the pictures in .shots with content/design/kitchen/" }
   process-panes: { kind: scripted, run: "npm run check:desktop", steps: [sidebar-panes, bug-story, bug-report-tab, idea-decision, idea-assessing, new-bug], what: "the Bugs and Ideas panes list their groups, a bug opens on its Story and its raw report, ideas open decided or assessing, New Bug opens the create screen; the install row in a project without the extensions rides on the stock-workspace check" }
 
   # desktop: needs eyes, so it is on the Claude Desktop handoff or looked at by Claude Code. `recipe` names the section of SKILL.md that says how (`## Recipe: ...`, then `### ...`).
@@ -62,6 +63,10 @@ surfaces:
   - name: Claude Code mod
     paths: ["apps/claude-mod/**", ".claude-plugin/**", "apps/copilot-canvas/com.github.copilot/extensions/speckit-companion/spec-rules.mjs"]
     checks: [mod-tests, mod-terminal]
+
+  - name: Spec Kitchen
+    paths: ["packages/viewer/src/core/kitchen.ts", "packages/viewer/styles/themes/kitchen.css", "packages/viewer/styles/fonts/**", "packages/viewer/src/view/components/Kitchen*.tsx", "apps/vscode/src/features/spec-viewer/skinSetting.ts", "content/design/kitchen/**", "KITCHEN.md"]
+    checks: [jest, clips-check, kitchen, themes]
 
   - name: website
     paths: ["apps/website/**"]
